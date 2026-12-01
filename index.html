@@ -816,7 +816,7 @@
 
     <script>
         // =========================================================================
-        // MENUS SUSPENSOS (DASHBOARDS & AUTOMAÇÕES) E NAVEGAÇÃO DIRETA
+        // MENUS SUSPENSOS (DASHBOARDS & AUTOMAÇÕES) E ABERTURA DIRETA
         // =========================================================================
         function fecharTodosDropdowns() {
             document.querySelectorAll('.nav-dropdown-menu').forEach(menu => {
@@ -850,10 +850,12 @@
                 const posicaoX = cardAlvo.offsetLeft - carrossel.offsetLeft;
                 carrossel.scrollTo({ left: posicaoX, behavior: 'smooth' });
 
-                cardAlvo.classList.add('ring-2', 'ring-teal-500');
                 setTimeout(() => {
-                    cardAlvo.classList.remove('ring-2', 'ring-teal-500');
-                }, 1800);
+                    const btnAmpliar = cardAlvo.querySelector('button[onclick*="ampliarBI"]');
+                    if (btnAmpliar) {
+                        ampliarBI(btnAmpliar);
+                    }
+                }, 350);
             }
         }
 
