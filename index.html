@@ -111,9 +111,14 @@
             flex: 0 0 100%;
             scroll-snap-align: start;
         }
-        @media (min-width: 1024px) {
+        @media (min-width: 640px) {
             .bi-slide {
-                flex: 0 0 calc(50% - 1rem); /* Mostra 2 BIs lado a lado e rola os próximos */
+                flex: 0 0 calc(50% - 1rem);
+            }
+        }
+        @media (min-width: 880px) {
+            .bi-slide {
+                flex: 0 0 calc((100% - 4rem) / 3); /* Mostra 3 BIs lado a lado e rola os próximos */
             }
         }
         .badge {
