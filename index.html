@@ -186,18 +186,18 @@
 
     <!-- Navigation -->
     <nav class="fixed w-full z-40 bg-white/85 backdrop-blur-md border-b border-slate-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8">
             <div class="flex items-center justify-center h-16">
-                <div class="flex items-center space-x-5 sm:space-x-8">
-                    <a href="#home" class="text-slate-600 hover:text-teal-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">Início</a>
+                <div class="flex items-center space-x-1 sm:space-x-6">
+                    <a href="#home" class="text-slate-600 hover:text-teal-600 px-2 sm:px-3 py-2 rounded-md text-xs sm:text-sm font-medium transition-colors">Início</a>
                     
-                    <!-- Menu Portfólio com Lista Suspensa -->
-                    <div class="relative">
-                        <button id="btnMenuPortfolio" onclick="toggleMenuPortfolio(event)" class="text-slate-600 hover:text-teal-600 px-3 py-2 rounded-md text-sm font-medium transition-colors flex items-center gap-1.5">
-                            Portfólio <i class="fa-solid fa-chevron-down text-[10px]"></i>
+                    <!-- Menu Dashboards com Lista Suspensa -->
+                    <div class="relative nav-dropdown-wrapper">
+                        <button onclick="toggleMenuDropdown(event, 'dropdownDashboards')" class="text-slate-600 hover:text-teal-600 px-2 sm:px-3 py-2 rounded-md text-xs sm:text-sm font-medium transition-colors flex items-center gap-1">
+                            Dashboards <i class="fa-solid fa-chevron-down text-[9px] sm:text-[10px]"></i>
                         </button>
 
-                        <div id="dropdownPortfolio" class="hidden absolute left-1/2 -translate-x-1/2 mt-2 w-72 sm:w-80 bg-white border border-slate-200 rounded-xl shadow-xl py-2 z-50 text-left">
+                        <div id="dropdownDashboards" class="nav-dropdown-menu hidden absolute left-0 sm:left-1/2 sm:-translate-x-1/2 mt-2 w-72 sm:w-80 bg-white border border-slate-200 rounded-xl shadow-xl py-2 z-50 text-left">
                             <div class="px-3.5 py-1.5 text-[10px] font-mono uppercase tracking-wider text-slate-400">
                                 Dashboards & Visualização
                             </div>
@@ -221,14 +221,50 @@
 
                             <div class="my-1.5 border-t border-slate-100"></div>
 
-                            <a href="#portfolio" onclick="document.getElementById('dropdownPortfolio').classList.add('hidden')" class="block px-3.5 py-2 text-xs font-mono text-teal-600 hover:bg-slate-50 transition-colors">
-                                Ver seção completa →
+                            <a href="#dashboards-section" onclick="fecharTodosDropdowns()" class="block px-3.5 py-2 text-xs font-mono text-teal-600 hover:bg-slate-50 transition-colors">
+                                Ver todos os dashboards →
                             </a>
                         </div>
                     </div>
 
-                    <a href="#skills" class="text-slate-600 hover:text-teal-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">Skills</a>
-                    <a href="#contact" class="text-slate-600 hover:text-teal-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">Contato</a>
+                    <!-- Menu Automações com Lista Suspensa -->
+                    <div class="relative nav-dropdown-wrapper">
+                        <button onclick="toggleMenuDropdown(event, 'dropdownAutomacoes')" class="text-slate-600 hover:text-teal-600 px-2 sm:px-3 py-2 rounded-md text-xs sm:text-sm font-medium transition-colors flex items-center gap-1">
+                            Automações <i class="fa-solid fa-chevron-down text-[9px] sm:text-[10px]"></i>
+                        </button>
+
+                        <div id="dropdownAutomacoes" class="nav-dropdown-menu hidden absolute right-0 sm:left-1/2 sm:right-auto sm:-translate-x-1/2 mt-2 w-72 sm:w-80 bg-white border border-slate-200 rounded-xl shadow-xl py-2 z-50 text-left">
+                            <div class="px-3.5 py-1.5 text-[10px] font-mono uppercase tracking-wider text-slate-400">
+                                Automações & Simulações
+                            </div>
+
+                            <button onclick="irParaAutomacao('pipeline')" class="w-full text-left px-3.5 py-2.5 text-xs text-slate-700 hover:bg-amber-50 hover:text-amber-700 flex items-center justify-between gap-2 transition-colors">
+                                <span class="font-medium truncate">Abastecimento & Telemetria</span>
+                                <span class="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-200">Python</span>
+                            </button>
+
+                            <button onclick="irParaAutomacao('antt')" class="w-full text-left px-3.5 py-2.5 text-xs text-slate-700 hover:bg-orange-50 hover:text-orange-700 flex items-center justify-between gap-2 transition-colors">
+                                <span class="font-medium truncate">Robô de Multas & Auditoria ANTT</span>
+                                <span class="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-orange-50 text-orange-700 border border-orange-200">RPA</span>
+                            </button>
+
+                            <button onclick="irParaAutomacao('n8n')" class="w-full text-left px-3.5 py-2.5 text-xs text-slate-700 hover:bg-pink-50 hover:text-pink-700 flex items-center justify-between gap-2 transition-colors">
+                                <span class="font-medium truncate">Relatório de Custo Operacional</span>
+                                <span class="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-pink-50 text-pink-700 border border-pink-200">n8n</span>
+                            </button>
+
+                            <!-- Quando criar uma nova automação, copie um <button> acima com a chave correspondente -->
+
+                            <div class="my-1.5 border-t border-slate-100"></div>
+
+                            <a href="#automacoes-section" onclick="fecharTodosDropdowns()" class="block px-3.5 py-2 text-xs font-mono text-purple-600 hover:bg-slate-50 transition-colors">
+                                Ver todas as automações →
+                            </a>
+                        </div>
+                    </div>
+
+                    <a href="#skills" class="text-slate-600 hover:text-teal-600 px-2 sm:px-3 py-2 rounded-md text-xs sm:text-sm font-medium transition-colors">Skills</a>
+                    <a href="#contact" class="text-slate-600 hover:text-teal-600 px-2 sm:px-3 py-2 rounded-md text-xs sm:text-sm font-medium transition-colors">Contato</a>
                 </div>
             </div>
         </div>
@@ -273,7 +309,7 @@
             </div>
 
             <!-- Categoria 1: BI Dashboards (Carrossel Lateral) -->
-            <div class="mb-24">
+            <div id="dashboards-section" class="mb-24 scroll-mt-24">
                 <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
                     <h3 class="text-2xl font-semibold flex items-center gap-3 text-slate-800">
                         <i class="fa-solid fa-chart-pie text-teal-600"></i> Dashboards & Visualização de Dados
@@ -421,7 +457,7 @@
             </div>
 
             <!-- Categoria 2: Engenharia e Automação -->
-            <div>
+            <div id="automacoes-section" class="scroll-mt-24">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-8">
                     <h3 class="text-2xl font-semibold flex items-center gap-3 text-slate-800">
                         <i class="fa-solid fa-gears text-purple-600"></i> Automações & Processos Operacionais
@@ -780,18 +816,28 @@
 
     <script>
         // =========================================================================
-        // MENU SUSPENSO DE PORTFÓLIO & NAVEGAÇÃO DIRETA PARA OS DASHBOARDS
+        // MENUS SUSPENSOS (DASHBOARDS & AUTOMAÇÕES) E NAVEGAÇÃO DIRETA
         // =========================================================================
-        function toggleMenuPortfolio(event) {
+        function fecharTodosDropdowns() {
+            document.querySelectorAll('.nav-dropdown-menu').forEach(menu => {
+                menu.classList.add('hidden');
+            });
+        }
+
+        function toggleMenuDropdown(event, menuId) {
             event.stopPropagation();
-            const menu = document.getElementById('dropdownPortfolio');
-            menu.classList.toggle('hidden');
+            const menuAlvo = document.getElementById(menuId);
+            const estavaOculto = menuAlvo.classList.contains('hidden');
+            fecharTodosDropdowns();
+            if (estavaOculto) {
+                menuAlvo.classList.remove('hidden');
+            }
         }
 
         function irParaDashboard(indice) {
-            document.getElementById('dropdownPortfolio').classList.add('hidden');
+            fecharTodosDropdowns();
 
-            const secao = document.getElementById('portfolio');
+            const secao = document.getElementById('dashboards-section');
             if (secao) {
                 secao.scrollIntoView({ behavior: 'smooth' });
             }
@@ -811,11 +857,22 @@
             }
         }
 
+        function irParaAutomacao(chave) {
+            fecharTodosDropdowns();
+
+            const secao = document.getElementById('automacoes-section');
+            if (secao) {
+                secao.scrollIntoView({ behavior: 'smooth' });
+            }
+
+            setTimeout(() => {
+                abrirFluxo(chave);
+            }, 350);
+        }
+
         document.addEventListener('click', function (e) {
-            const menu = document.getElementById('dropdownPortfolio');
-            const btn = document.getElementById('btnMenuPortfolio');
-            if (menu && btn && !menu.contains(e.target) && !btn.contains(e.target)) {
-                menu.classList.add('hidden');
+            if (!e.target.closest('.nav-dropdown-wrapper')) {
+                fecharTodosDropdowns();
             }
         });
 
