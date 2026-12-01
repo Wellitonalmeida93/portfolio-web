@@ -896,16 +896,33 @@
             const btnPainel = document.getElementById('tabBtnPainel');
             const btnArq = document.getElementById('tabBtnArquitetura');
 
+            // Esconde todos os containers primeiro para não sobrar espaço em branco
+            iframeContainer.classList.add('hidden');
+            imagemContainer.classList.add('hidden');
+            imagemContainer.classList.remove('flex');
+            arqContainer.classList.add('hidden');
+
             if (aba === 'arquitetura') {
-                iframeContainer.classList.add('hidden');
-                imagemContainer.classList.add('hidden');
-                imagemContainer.classList.remove('flex');
                 arqContainer.classList.remove('hidden');
 
                 btnArq.classList.add('bg-white', 'text-teal-700', 'font-semibold', 'shadow-sm');
                 btnArq.classList.remove('text-slate-600');
                 btnPainel.classList.remove('bg-white', 'text-teal-700', 'font-semibold', 'shadow-sm');
                 btnPainel.classList.add('text-slate-600');
+            } else {
+                if (dashboardTipoAtual === 'iframe') {
+                    iframeContainer.classList.remove('hidden');
+                } else {
+                    imagemContainer.classList.remove('hidden');
+                    imagemContainer.classList.add('flex');
+                }
+
+                btnPainel.classList.add('bg-white', 'text-teal-700', 'font-semibold', 'shadow-sm');
+                btnPainel.classList.remove('text-slate-600');
+                btnArq.classList.remove('bg-white', 'text-teal-700', 'font-semibold', 'shadow-sm');
+                btnArq.classList.add('text-slate-600');
+            }
+        }
             } else {
                 arqContainer.classList.add('hidden');
                 if (dashboardTipoAtual === 'iframe') {
