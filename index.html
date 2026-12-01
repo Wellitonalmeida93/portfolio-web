@@ -188,9 +188,45 @@
     <nav class="fixed w-full z-40 bg-white/85 backdrop-blur-md border-b border-slate-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-center h-16">
-                <div class="flex items-baseline space-x-6 sm:space-x-8">
+                <div class="flex items-center space-x-5 sm:space-x-8">
                     <a href="#home" class="text-slate-600 hover:text-teal-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">Início</a>
-                    <a href="#portfolio" class="text-slate-600 hover:text-teal-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">Portfólio</a>
+                    
+                    <!-- Menu Portfólio com Lista Suspensa -->
+                    <div class="relative">
+                        <button id="btnMenuPortfolio" onclick="toggleMenuPortfolio(event)" class="text-slate-600 hover:text-teal-600 px-3 py-2 rounded-md text-sm font-medium transition-colors flex items-center gap-1.5">
+                            Portfólio <i class="fa-solid fa-chevron-down text-[10px]"></i>
+                        </button>
+
+                        <div id="dropdownPortfolio" class="hidden absolute left-1/2 -translate-x-1/2 mt-2 w-72 sm:w-80 bg-white border border-slate-200 rounded-xl shadow-xl py-2 z-50 text-left">
+                            <div class="px-3.5 py-1.5 text-[10px] font-mono uppercase tracking-wider text-slate-400">
+                                Dashboards & Visualização
+                            </div>
+
+                            <button onclick="irParaDashboard(0)" class="w-full text-left px-3.5 py-2.5 text-xs text-slate-700 hover:bg-teal-50 hover:text-teal-700 flex items-center justify-between gap-2 transition-colors">
+                                <span class="font-medium truncate">Abastecimento, Telemetria e Frota</span>
+                                <span class="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-teal-50 text-teal-700 border border-teal-200">Power BI</span>
+                            </button>
+
+                            <button onclick="irParaDashboard(1)" class="w-full text-left px-3.5 py-2.5 text-xs text-slate-700 hover:bg-teal-50 hover:text-teal-700 flex items-center justify-between gap-2 transition-colors">
+                                <span class="font-medium truncate">Painel Logístico 360º (OTIF & Fretes)</span>
+                                <span class="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-teal-50 text-teal-700 border border-teal-200">Power BI</span>
+                            </button>
+
+                            <button onclick="irParaDashboard(2)" class="w-full text-left px-3.5 py-2.5 text-xs text-slate-700 hover:bg-teal-50 hover:text-teal-700 flex items-center justify-between gap-2 transition-colors">
+                                <span class="font-medium truncate">DRE Gerencial, Margem & Caixa</span>
+                                <span class="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">Excel</span>
+                            </button>
+
+                            <!-- Quando criar o 4º dashboard, copie um <button> acima e mude para irParaDashboard(3) -->
+
+                            <div class="my-1.5 border-t border-slate-100"></div>
+
+                            <a href="#portfolio" onclick="document.getElementById('dropdownPortfolio').classList.add('hidden')" class="block px-3.5 py-2 text-xs font-mono text-teal-600 hover:bg-slate-50 transition-colors">
+                                Ver seção completa →
+                            </a>
+                        </div>
+                    </div>
+
                     <a href="#skills" class="text-slate-600 hover:text-teal-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">Skills</a>
                     <a href="#contact" class="text-slate-600 hover:text-teal-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">Contato</a>
                 </div>
@@ -258,7 +294,8 @@
                 </div>
                 
                 <!-- CONTAINER COM ROLAGEM LATERAL (Todo novo Dashboard colado aqui entra na fila) -->
-                <div id="biCarousel" class="bi-carousel items-stretch">    
+                <div id="biCarousel" class="bi-carousel items-stretch">
+                    
                     <!-- =================================================================== -->
                     <!-- DASHBOARD 1 (CAPA LIMPA DO BI - SÓ COLAR O IFRAME AQUI DENTRO)       -->
                     <!-- =================================================================== -->
@@ -382,6 +419,7 @@
 
                 </div>
             </div>
+
             <!-- Categoria 2: Engenharia e Automação -->
             <div>
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-8">
@@ -741,6 +779,46 @@
     </div>
 
     <script>
+        // =========================================================================
+        // MENU SUSPENSO DE PORTFÓLIO & NAVEGAÇÃO DIRETA PARA OS DASHBOARDS
+        // =========================================================================
+        function toggleMenuPortfolio(event) {
+            event.stopPropagation();
+            const menu = document.getElementById('dropdownPortfolio');
+            menu.classList.toggle('hidden');
+        }
+
+        function irParaDashboard(indice) {
+            document.getElementById('dropdownPortfolio').classList.add('hidden');
+
+            const secao = document.getElementById('portfolio');
+            if (secao) {
+                secao.scrollIntoView({ behavior: 'smooth' });
+            }
+
+            const carrossel = document.getElementById('biCarousel');
+            const cards = carrossel ? carrossel.querySelectorAll('.bi-slide') : [];
+            const cardAlvo = cards[indice];
+
+            if (carrossel && cardAlvo) {
+                const posicaoX = cardAlvo.offsetLeft - carrossel.offsetLeft;
+                carrossel.scrollTo({ left: posicaoX, behavior: 'smooth' });
+
+                cardAlvo.classList.add('ring-2', 'ring-teal-500');
+                setTimeout(() => {
+                    cardAlvo.classList.remove('ring-2', 'ring-teal-500');
+                }, 1800);
+            }
+        }
+
+        document.addEventListener('click', function (e) {
+            const menu = document.getElementById('dropdownPortfolio');
+            const btn = document.getElementById('btnMenuPortfolio');
+            if (menu && btn && !menu.contains(e.target) && !btn.contains(e.target)) {
+                menu.classList.add('hidden');
+            }
+        });
+
         // =========================================================================
         // CARROSSEL LATERAL E AMPLIAÇÃO AUTOMÁTICA DOS CARDS DE DASHBOARD
         // =========================================================================
