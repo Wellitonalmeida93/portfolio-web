@@ -455,7 +455,7 @@
                                 <button onclick="ampliarBI(this)" class="px-3.5 py-2 rounded-lg bg-teal-600 hover:bg-teal-700 text-white transition-colors flex items-center gap-1.5 shadow-sm">
                                     <i class="fa-solid fa-expand"></i> Ampliar painel aqui
                                 </button>
-                                <a href="https://github.com/Wellitonalmeida93-GITHUB/dre-gerencial-excel-sql" target="_blank" rel="noopener noreferrer" class="text-slate-600 hover:text-teal-700 flex items-center gap-1.5 underline decoration-slate-300 hover:decoration-teal-600">
+                                <a href="https://github.com/SEU-USUARIO-GITHUB/dre-gerencial-excel-sql" target="_blank" rel="noopener noreferrer" class="text-slate-600 hover:text-teal-700 flex items-center gap-1.5 underline decoration-slate-300 hover:decoration-teal-600">
                                     Ver no GitHub <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
                                 </a>
                             </div>
@@ -669,7 +669,7 @@
                 </div>
                 <div class="badge bg-slate-50 px-6 py-3 rounded-xl flex items-center gap-3 cursor-default border border-slate-200">
                     <i class="fa-solid fa-file-excel text-emerald-600 text-2xl"></i>
-                    <span class="font-medium text-slate-800">Excel & OpenPyXL</span>
+                    <span class="font-medium text-slate-800">Excel, Power Query & VBA</span>
                 </div>
                 <div class="badge bg-slate-50 px-6 py-3 rounded-xl flex items-center gap-3 cursor-default border border-slate-200">
                     <i class="fa-solid fa-file-pdf text-red-500 text-2xl"></i>
@@ -889,7 +889,7 @@
         let dashboardAtualIdx = 0;
         let dashboardTipoAtual = 'iframe';
 
- function alternarAbaBI(aba) {
+        function alternarAbaBI(aba) {
             const iframeContainer = document.getElementById('biIframeContainer');
             const imagemContainer = document.getElementById('biImagemContainer');
             const arqContainer = document.getElementById('biArquiteturaContainer');
@@ -910,21 +910,6 @@
                 btnPainel.classList.remove('bg-white', 'text-teal-700', 'font-semibold', 'shadow-sm');
                 btnPainel.classList.add('text-slate-600');
             } else {
-                if (dashboardTipoAtual === 'iframe') {
-                    iframeContainer.classList.remove('hidden');
-                } else {
-                    imagemContainer.classList.remove('hidden');
-                    imagemContainer.classList.add('flex');
-                }
-
-                btnPainel.classList.add('bg-white', 'text-teal-700', 'font-semibold', 'shadow-sm');
-                btnPainel.classList.remove('text-slate-600');
-                btnArq.classList.remove('bg-white', 'text-teal-700', 'font-semibold', 'shadow-sm');
-                btnArq.classList.add('text-slate-600');
-            }
-        }
-            } else {
-                arqContainer.classList.add('hidden');
                 if (dashboardTipoAtual === 'iframe') {
                     iframeContainer.classList.remove('hidden');
                 } else {
