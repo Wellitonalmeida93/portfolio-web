@@ -725,7 +725,7 @@
                 <div>
                     Visitas registradas: <span id="contadorVisitasValor" class="text-slate-600 font-semibold">—</span>
                 </div>
-                <button type="button" id="btnIgnorarEu" onclick="alternarModoEu()" class="text-[11px] underline hover:text-teal-600 transition-colors">
+                <button type="button" id="btnIgnorarEu" onclick="alternarModoEu()" class="hidden text-[11px] underline hover:text-teal-600 transition-colors">
                     Marcar este navegador como meu
                 </button>
             </div>
@@ -1659,9 +1659,19 @@
             atualizarTextoBotaoEu();
         }
 
+        function modoAdminAtivo() {
+            const params = new URLSearchParams(window.location.search);
+            return params.get("admin") === "1";
+        }
+
         function atualizarTextoBotaoEu() {
             const btn = document.getElementById("btnIgnorarEu");
             if (!btn) return;
+            if (modoAdminAtivo()) {
+                btn.classList.remove("hidden");
+            } else {
+                btn.classList.add("hidden");
+            }
             btn.textContent = ehVoce()
                 ? "Este navegador: IGNORADO (não conta)"
                 : "Marcar este navegador como meu";
