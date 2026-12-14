@@ -720,6 +720,15 @@
             <p class="text-slate-400 text-sm font-mono">
                 © 2026 Welliton Almeida. Todos os direitos reservados.
             </p>
+
+            <div class="mt-4 flex flex-col items-center gap-1.5 text-xs font-mono text-slate-400">
+                <div>
+                    Visitas registradas: <span id="contadorVisitasValor" class="text-slate-600 font-semibold">—</span>
+                </div>
+                <button type="button" id="btnIgnorarEu" onclick="alternarModoEu()" class="text-[11px] underline hover:text-teal-600 transition-colors">
+                    Marcar este navegador como meu
+                </button>
+            </div>
         </div>
     </section>
 
@@ -1614,6 +1623,91 @@
                 fecharModal();
             }
         }
+    </script>
+
+    <!-- CONTADOR SIMPLES DE VISITAS (EXCLUINDO O SEU NAVEGADOR) -->
+    <script>
+    (function () {
+        const STORAGE_KEY = "welliton_portfolio_ignorar_eu";
+        const NAMESPACE = "welliton_almeida_portfolio";
+        const KEY = "visitas_gerais";
+
+        function jaContouNestaSessao() {
+            return sessionStorage.getItem("welliton_visitou_sessao") === "1";
+        }
+
+        function ehVoce() {
+            return localStorage.getItem(STORAGE_KEY) === "1";
+        }
+
+        function atualizarBadge(valor) {
+            const el = document.getElementById("contadorVisitasValor");
+            if (el && typeof valor === "number") {
+                el.textContent = valor.toLocaleString("pt-BR");
+            }
+        }
+
+        function alternarModoEu() {
+            const atual = ehVoce();
+            if (atual) {
+                localStorage.removeItem(STORAGE_KEY);
+                alert("Modo 'Não contar meus acessos' DESATIVADO neste navegador.");
+            } else {
+                localStorage.setItem(STORAGE_KEY, "1");
+                alert("Modo 'Não contar meus acessos' ATIVADO neste navegador.");
+            }
+            atualizarTextoBotaoEu();
+        }
+
+        function atualizarTextoBotaoEu() {
+            const btn = document.getElementById("btnIgnorarEu");
+            if (!btn) return;
+            btn.textContent = ehVoce()
+                ? "Este navegador: IGNORADO (não conta)"
+                : "Marcar este navegador como meu";
+        }
+
+        window.alternarModoEu = alternarModoEu;
+
+        document.addEventListener("DOMContentLoaded", function () {
+            atualizarTextoBotaoEu();
+
+            if (ehVoce()) {
+                fetch(`https://api.counterapi.dev/v1/${NAMESPACE}/${KEY}`)
+                    .then(r => r.ok ? r.json() : null)
+                    .then(data => {
+                        if (data && typeof data.count === "number") {
+                            atualizarBadge(data.count);
+                        }
+                    })
+                    .catch(() => {});
+                return;
+            }
+
+            if (jaContouNestaSessao()) {
+                fetch(`https://api.counterapi.dev/v1/${NAMESPACE}/${KEY}`)
+                    .then(r => r.ok ? r.json() : null)
+                    .then(data => {
+                        if (data && typeof data.count === "number") {
+                            atualizarBadge(data.count);
+                        }
+                    })
+                    .catch(() => {});
+                return;
+            }
+
+            sessionStorage.setItem("welliton_visitou_sessao", "1");
+
+            fetch(`https://api.counterapi.dev/v1/${NAMESPACE}/${KEY}/up`)
+                .then(r => r.ok ? r.json() : null)
+                .then(data => {
+                    if (data && typeof data.count === "number") {
+                        atualizarBadge(data.count);
+                    }
+                })
+                .catch(() => {});
+        });
+    })();
     </script>
 </body>
 </html>
