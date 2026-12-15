@@ -264,7 +264,40 @@
                                 <span class="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-pink-50 text-pink-700 border border-pink-200">n8n</span>
                             </button>
 
-                            <!-- Quando criar uma nova automação, copie um <button> acima com a chave correspondente -->
+                            <button onclick="irParaAutomacao('otif')" class="w-full text-left px-3.5 py-2.5 text-xs text-slate-700 hover:bg-teal-50 hover:text-teal-700 flex items-center justify-between gap-2 transition-colors">
+                                <span class="font-medium truncate">Rastreador Proativo de Atrasos (OTIF)</span>
+                                <span class="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-teal-50 text-teal-700 border border-teal-200">n8n</span>
+                            </button>
+
+                            <button onclick="irParaAutomacao('sdr')" class="w-full text-left px-3.5 py-2.5 text-xs text-slate-700 hover:bg-violet-50 hover:text-violet-700 flex items-center justify-between gap-2 transition-colors">
+                                <span class="font-medium truncate">Agente SDR de Qualificação de Leads</span>
+                                <span class="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-violet-50 text-violet-700 border border-violet-200">Agente IA</span>
+                            </button>
+
+                            <button onclick="irParaAutomacao('cobranca')" class="w-full text-left px-3.5 py-2.5 text-xs text-slate-700 hover:bg-violet-50 hover:text-violet-700 flex items-center justify-between gap-2 transition-colors">
+                                <span class="font-medium truncate">Conciliação Bancária & Agente de Cobrança</span>
+                                <span class="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-violet-50 text-violet-700 border border-violet-200">Agente IA</span>
+                            </button>
+
+                            <button onclick="irParaAutomacao('ruptura')" class="w-full text-left px-3.5 py-2.5 text-xs text-slate-700 hover:bg-cyan-50 hover:text-cyan-700 flex items-center justify-between gap-2 transition-colors">
+                                <span class="font-medium truncate">Monitor de Ruptura & Cotação</span>
+                                <span class="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-cyan-50 text-cyan-700 border border-cyan-200">Python/n8n</span>
+                            </button>
+
+                            <button onclick="irParaAutomacao('rh')" class="w-full text-left px-3.5 py-2.5 text-xs text-slate-700 hover:bg-violet-50 hover:text-violet-700 flex items-center justify-between gap-2 transition-colors">
+                                <span class="font-medium truncate">Triagem Inteligente de Currículos</span>
+                                <span class="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-violet-50 text-violet-700 border border-violet-200">Agente IA</span>
+                            </button>
+
+                            <button onclick="irParaAutomacao('os_preditiva')" class="w-full text-left px-3.5 py-2.5 text-xs text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 flex items-center justify-between gap-2 transition-colors">
+                                <span class="font-medium truncate">Abertura Preditiva de OS</span>
+                                <span class="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200">Python/n8n</span>
+                            </button>
+
+                            <button onclick="irParaAutomacao('tickets')" class="w-full text-left px-3.5 py-2.5 text-xs text-slate-700 hover:bg-violet-50 hover:text-violet-700 flex items-center justify-between gap-2 transition-colors">
+                                <span class="font-medium truncate">Agente Triador de Tickets & Sentimento</span>
+                                <span class="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-violet-50 text-violet-700 border border-violet-200">Agente IA</span>
+                            </button>
 
                             <div class="my-1.5 border-t border-slate-100"></div>
 
@@ -633,6 +666,370 @@
                                 </div>
 
                                 <div class="pt-3 border-t border-slate-200 flex items-center justify-between text-xs font-mono text-pink-700 font-medium">
+                                    <span class="flex items-center gap-1.5"><i class="fa-solid fa-play"></i> Ver simulação e etapas</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CARD 4: Rastreador Proativo de Atrasos (OTIF) com Alerta -->
+                    <div onclick="abrirFluxo('otif')" class="cursor-pointer project-card glass-card rounded-2xl overflow-hidden flex flex-col h-full border-t-4 border-t-teal-500">
+                        <div class="p-6 flex flex-col h-full">
+                            <div class="flex items-center justify-between mb-5">
+                                <div class="flex items-center gap-2">
+                                    <div class="w-11 h-11 bg-teal-50 border border-teal-200 rounded-xl flex items-center justify-center text-teal-600 text-xl" title="n8n Workflow">
+                                        <i class="fa-solid fa-diagram-project"></i>
+                                    </div>
+                                    <div class="w-11 h-11 bg-blue-50 border border-blue-200 rounded-xl flex items-center justify-center text-blue-600 text-xl" title="APIs / SQL">
+                                        <i class="fa-solid fa-truck-ramp-box"></i>
+                                    </div>
+                                    <div class="w-11 h-11 bg-amber-50 border border-amber-200 rounded-xl flex items-center justify-center text-amber-600 text-xl" title="Alertas">
+                                        <i class="fa-solid fa-bell"></i>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-mono px-3 py-1 rounded-lg bg-slate-100 text-slate-600 border border-slate-200">
+                                    Logística & OTIF
+                                </span>
+                            </div>
+
+                            <div class="flex-grow flex flex-col">
+                                <h4 class="text-xl font-bold text-slate-900 mb-3 min-h-[3.5rem] flex items-center">
+                                    Rastreador Proativo de Atrasos (OTIF) com Alerta
+                                </h4>
+                                <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                                    Acompanhar entregas em trânsito apenas depois do atraso reduz a capacidade de reação. O fluxo roda a cada 2h, cruza previsão vs. posição e avisa a torre de controle antes do estouro de SLA.
+                                </p>
+                            </div>
+
+                            <div class="mt-auto">
+                                <div class="bg-slate-50 border border-slate-200 rounded-xl h-14 px-3 mb-4 flex items-center justify-between text-[11px] font-mono text-slate-700">
+                                    <span class="px-2 py-1 rounded bg-white border border-slate-200 truncate">Cron 2h</span>
+                                    <i class="fa-solid fa-arrow-right text-teal-500 flow-connector mx-1"></i>
+                                    <span class="px-2 py-1 rounded bg-white border border-slate-200 truncate">Score Risco</span>
+                                    <i class="fa-solid fa-arrow-right text-teal-500 flow-connector mx-1"></i>
+                                    <span class="px-2 py-1 rounded bg-white border border-slate-200 truncate">Alerta + SQL</span>
+                                </div>
+
+                                <div class="flex flex-wrap items-center gap-2 min-h-[2.25rem] mb-4">
+                                    <span class="text-xs font-mono px-2.5 py-1 rounded-full bg-teal-50 text-teal-700 border border-teal-200">n8n</span>
+                                    <span class="text-xs font-mono px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200">APIs + SQL</span>
+                                    <span class="text-xs font-mono px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200">Alertas SLA</span>
+                                </div>
+
+                                <div class="pt-3 border-t border-slate-200 flex items-center justify-between text-xs font-mono text-teal-700 font-medium">
+                                    <span class="flex items-center gap-1.5"><i class="fa-solid fa-play"></i> Ver simulação e etapas</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CARD 5: Agente SDR de Qualificação & Enriquecimento de Leads -->
+                    <div onclick="abrirFluxo('sdr')" class="cursor-pointer project-card glass-card rounded-2xl overflow-hidden flex flex-col h-full border-t-4 border-t-violet-500">
+                        <div class="p-6 flex flex-col h-full">
+                            <div class="flex items-center justify-between mb-5">
+                                <div class="flex items-center gap-2">
+                                    <div class="w-11 h-11 bg-pink-50 border border-pink-200 rounded-xl flex items-center justify-center text-pink-600 text-xl" title="n8n">
+                                        <i class="fa-solid fa-diagram-project"></i>
+                                    </div>
+                                    <div class="w-11 h-11 bg-violet-50 border border-violet-200 rounded-xl flex items-center justify-center text-violet-600 text-xl" title="Agente IA">
+                                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                                    </div>
+                                    <div class="w-11 h-11 bg-blue-50 border border-blue-200 rounded-xl flex items-center justify-center text-blue-600 text-xl" title="PostgreSQL">
+                                        <i class="fa-solid fa-database"></i>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-mono px-3 py-1 rounded-lg bg-slate-100 text-slate-600 border border-slate-200">
+                                    Agente IA
+                                </span>
+                            </div>
+
+                            <div class="flex-grow flex flex-col">
+                                <h4 class="text-xl font-bold text-slate-900 mb-3 min-h-[3.5rem] flex items-center">
+                                    Agente SDR de Qualificação & Enriquecimento de Leads
+                                </h4>
+                                <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                                    Quando um lead entra pelo formulário ou CRM, o fluxo consulta dados do CNPJ, aciona um Agente de IA para classificar porte e aderência e entrega o briefing pronto ao comercial.
+                                </p>
+                            </div>
+
+                            <div class="mt-auto">
+                                <div class="bg-slate-50 border border-slate-200 rounded-xl h-14 px-3 mb-4 flex items-center justify-between text-[11px] font-mono text-slate-700">
+                                    <span class="px-2 py-1 rounded bg-white border border-slate-200 truncate">Webhook Lead</span>
+                                    <i class="fa-solid fa-arrow-right text-violet-500 flow-connector mx-1"></i>
+                                    <span class="px-2 py-1 rounded bg-white border border-slate-200 truncate">Agente IA</span>
+                                    <i class="fa-solid fa-arrow-right text-violet-500 flow-connector mx-1"></i>
+                                    <span class="px-2 py-1 rounded bg-white border border-slate-200 truncate">SQL + CRM</span>
+                                </div>
+
+                                <div class="flex flex-wrap items-center gap-2 min-h-[2.25rem] mb-4">
+                                    <span class="text-xs font-mono px-2.5 py-1 rounded-full bg-pink-50 text-pink-700 border border-pink-200">n8n</span>
+                                    <span class="text-xs font-mono px-2.5 py-1 rounded-full bg-violet-50 text-violet-700 border border-violet-200">Agente IA</span>
+                                    <span class="text-xs font-mono px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200">PostgreSQL</span>
+                                </div>
+
+                                <div class="pt-3 border-t border-slate-200 flex items-center justify-between text-xs font-mono text-violet-700 font-medium">
+                                    <span class="flex items-center gap-1.5"><i class="fa-solid fa-play"></i> Ver simulação e etapas</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CARD 6: Conciliação Bancária & Agente de Cobrança -->
+                    <div onclick="abrirFluxo('cobranca')" class="cursor-pointer project-card glass-card rounded-2xl overflow-hidden flex flex-col h-full border-t-4 border-t-violet-500">
+                        <div class="p-6 flex flex-col h-full">
+                            <div class="flex items-center justify-between mb-5">
+                                <div class="flex items-center gap-2">
+                                    <div class="w-11 h-11 bg-pink-50 border border-pink-200 rounded-xl flex items-center justify-center text-pink-600 text-xl" title="n8n">
+                                        <i class="fa-solid fa-diagram-project"></i>
+                                    </div>
+                                    <div class="w-11 h-11 bg-amber-50 border border-amber-200 rounded-xl flex items-center justify-center text-amber-600 text-2xl" title="Python">
+                                        <i class="fa-brands fa-python"></i>
+                                    </div>
+                                    <div class="w-11 h-11 bg-violet-50 border border-violet-200 rounded-xl flex items-center justify-center text-violet-600 text-xl" title="Agente IA">
+                                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-mono px-3 py-1 rounded-lg bg-slate-100 text-slate-600 border border-slate-200">
+                                    Financeiro & IA
+                                </span>
+                            </div>
+
+                            <div class="flex-grow flex flex-col">
+                                <h4 class="text-xl font-bold text-slate-900 mb-3 min-h-[3.5rem] flex items-center">
+                                    Conciliação Bancária & Agente de Cobrança
+                                </h4>
+                                <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                                    Cruza extratos bancários com títulos em aberto no SQL para dar baixa automática e aciona um Agente de IA para redigir mensagens de cobrança adequadas a cada faixa de atraso.
+                                </p>
+                            </div>
+
+                            <div class="mt-auto">
+                                <div class="bg-slate-50 border border-slate-200 rounded-xl h-14 px-3 mb-4 flex items-center justify-between text-[11px] font-mono text-slate-700">
+                                    <span class="px-2 py-1 rounded bg-white border border-slate-200 truncate">Extrato + SQL</span>
+                                    <i class="fa-solid fa-arrow-right text-violet-500 flow-connector mx-1"></i>
+                                    <span class="px-2 py-1 rounded bg-white border border-slate-200 truncate">Baixa + IA</span>
+                                    <i class="fa-solid fa-arrow-right text-violet-500 flow-connector mx-1"></i>
+                                    <span class="px-2 py-1 rounded bg-white border border-slate-200 truncate">Aging & Régua</span>
+                                </div>
+
+                                <div class="flex flex-wrap items-center gap-2 min-h-[2.25rem] mb-4">
+                                    <span class="text-xs font-mono px-2.5 py-1 rounded-full bg-pink-50 text-pink-700 border border-pink-200">n8n</span>
+                                    <span class="text-xs font-mono px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200">Python</span>
+                                    <span class="text-xs font-mono px-2.5 py-1 rounded-full bg-violet-50 text-violet-700 border border-violet-200">Agente IA</span>
+                                </div>
+
+                                <div class="pt-3 border-t border-slate-200 flex items-center justify-between text-xs font-mono text-violet-700 font-medium">
+                                    <span class="flex items-center gap-1.5"><i class="fa-solid fa-play"></i> Ver simulação e etapas</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CARD 7: Monitor de Ruptura & Cotação Automática -->
+                    <div onclick="abrirFluxo('ruptura')" class="cursor-pointer project-card glass-card rounded-2xl overflow-hidden flex flex-col h-full border-t-4 border-t-cyan-500">
+                        <div class="p-6 flex flex-col h-full">
+                            <div class="flex items-center justify-between mb-5">
+                                <div class="flex items-center gap-2">
+                                    <div class="w-11 h-11 bg-amber-50 border border-amber-200 rounded-xl flex items-center justify-center text-amber-600 text-2xl" title="Python">
+                                        <i class="fa-brands fa-python"></i>
+                                    </div>
+                                    <div class="w-11 h-11 bg-blue-50 border border-blue-200 rounded-xl flex items-center justify-center text-blue-600 text-xl" title="PostgreSQL">
+                                        <i class="fa-solid fa-database"></i>
+                                    </div>
+                                    <div class="w-11 h-11 bg-pink-50 border border-pink-200 rounded-xl flex items-center justify-center text-pink-600 text-xl" title="n8n">
+                                        <i class="fa-solid fa-diagram-project"></i>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-mono px-3 py-1 rounded-lg bg-slate-100 text-slate-600 border border-slate-200">
+                                    Compras & Estoque
+                                </span>
+                            </div>
+
+                            <div class="flex-grow flex flex-col">
+                                <h4 class="text-xl font-bold text-slate-900 mb-3 min-h-[3.5rem] flex items-center">
+                                    Monitor de Ruptura & Cotação Automática
+                                </h4>
+                                <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                                    Em rotina noturna, compara saldo de estoque com ponto de pedido, agrupa itens críticos por fornecedor homologado e dispara solicitação de cotação registrando o histórico de saving.
+                                </p>
+                            </div>
+
+                            <div class="mt-auto">
+                                <div class="bg-slate-50 border border-slate-200 rounded-xl h-14 px-3 mb-4 flex items-center justify-between text-[11px] font-mono text-slate-700">
+                                    <span class="px-2 py-1 rounded bg-white border border-slate-200 truncate">Estoque SQL</span>
+                                    <i class="fa-solid fa-arrow-right text-cyan-500 flow-connector mx-1"></i>
+                                    <span class="px-2 py-1 rounded bg-white border border-slate-200 truncate">Ponto Pedido</span>
+                                    <i class="fa-solid fa-arrow-right text-cyan-500 flow-connector mx-1"></i>
+                                    <span class="px-2 py-1 rounded bg-white border border-slate-200 truncate">Cotação + Saving</span>
+                                </div>
+
+                                <div class="flex flex-wrap items-center gap-2 min-h-[2.25rem] mb-4">
+                                    <span class="text-xs font-mono px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200">Python</span>
+                                    <span class="text-xs font-mono px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200">PostgreSQL</span>
+                                    <span class="text-xs font-mono px-2.5 py-1 rounded-full bg-pink-50 text-pink-700 border border-pink-200">n8n</span>
+                                </div>
+
+                                <div class="pt-3 border-t border-slate-200 flex items-center justify-between text-xs font-mono text-cyan-700 font-medium">
+                                    <span class="flex items-center gap-1.5"><i class="fa-solid fa-play"></i> Ver simulação e etapas</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CARD 8: Triagem Inteligente de Currículos com IA -->
+                    <div onclick="abrirFluxo('rh')" class="cursor-pointer project-card glass-card rounded-2xl overflow-hidden flex flex-col h-full border-t-4 border-t-violet-500">
+                        <div class="p-6 flex flex-col h-full">
+                            <div class="flex items-center justify-between mb-5">
+                                <div class="flex items-center gap-2">
+                                    <div class="w-11 h-11 bg-pink-50 border border-pink-200 rounded-xl flex items-center justify-center text-pink-600 text-xl" title="n8n">
+                                        <i class="fa-solid fa-diagram-project"></i>
+                                    </div>
+                                    <div class="w-11 h-11 bg-violet-50 border border-violet-200 rounded-xl flex items-center justify-center text-violet-600 text-xl" title="Agente IA">
+                                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                                    </div>
+                                    <div class="w-11 h-11 bg-red-50 border border-red-200 rounded-xl flex items-center justify-center text-red-600 text-xl" title="PDF">
+                                        <i class="fa-solid fa-file-pdf"></i>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-mono px-3 py-1 rounded-lg bg-slate-100 text-slate-600 border border-slate-200">
+                                    People & IA
+                                </span>
+                            </div>
+
+                            <div class="flex-grow flex flex-col">
+                                <h4 class="text-xl font-bold text-slate-900 mb-3 min-h-[3.5rem] flex items-center">
+                                    Triagem Inteligente de Currículos com IA
+                                </h4>
+                                <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                                    Extrai o conteúdo de currículos em PDF recebidos por e-mail e usa Agente de IA para pontuar aderência à vaga, gerar resumo estruturado e ranquear candidatos no banco.
+                                </p>
+                            </div>
+
+                            <div class="mt-auto">
+                                <div class="bg-slate-50 border border-slate-200 rounded-xl h-14 px-3 mb-4 flex items-center justify-between text-[11px] font-mono text-slate-700">
+                                    <span class="px-2 py-1 rounded bg-white border border-slate-200 truncate">PDFs Vaga</span>
+                                    <i class="fa-solid fa-arrow-right text-violet-500 flow-connector mx-1"></i>
+                                    <span class="px-2 py-1 rounded bg-white border border-slate-200 truncate">Score IA</span>
+                                    <i class="fa-solid fa-arrow-right text-violet-500 flow-connector mx-1"></i>
+                                    <span class="px-2 py-1 rounded bg-white border border-slate-200 truncate">Ranking SQL</span>
+                                </div>
+
+                                <div class="flex flex-wrap items-center gap-2 min-h-[2.25rem] mb-4">
+                                    <span class="text-xs font-mono px-2.5 py-1 rounded-full bg-pink-50 text-pink-700 border border-pink-200">n8n</span>
+                                    <span class="text-xs font-mono px-2.5 py-1 rounded-full bg-violet-50 text-violet-700 border border-violet-200">Agente IA</span>
+                                    <span class="text-xs font-mono px-2.5 py-1 rounded-full bg-red-50 text-red-700 border border-red-200">PDF Parser</span>
+                                </div>
+
+                                <div class="pt-3 border-t border-slate-200 flex items-center justify-between text-xs font-mono text-violet-700 font-medium">
+                                    <span class="flex items-center gap-1.5"><i class="fa-solid fa-play"></i> Ver simulação e etapas</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CARD 9: Abertura Preditiva de OS via Hodômetro/Telemetria -->
+                    <div onclick="abrirFluxo('os_preditiva')" class="cursor-pointer project-card glass-card rounded-2xl overflow-hidden flex flex-col h-full border-t-4 border-t-indigo-500">
+                        <div class="p-6 flex flex-col h-full">
+                            <div class="flex items-center justify-between mb-5">
+                                <div class="flex items-center gap-2">
+                                    <div class="w-11 h-11 bg-amber-50 border border-amber-200 rounded-xl flex items-center justify-center text-amber-600 text-2xl" title="Python">
+                                        <i class="fa-brands fa-python"></i>
+                                    </div>
+                                    <div class="w-11 h-11 bg-blue-50 border border-blue-200 rounded-xl flex items-center justify-center text-blue-600 text-xl" title="SQL">
+                                        <i class="fa-solid fa-database"></i>
+                                    </div>
+                                    <div class="w-11 h-11 bg-pink-50 border border-pink-200 rounded-xl flex items-center justify-center text-pink-600 text-xl" title="n8n">
+                                        <i class="fa-solid fa-diagram-project"></i>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-mono px-3 py-1 rounded-lg bg-slate-100 text-slate-600 border border-slate-200">
+                                    Manutenção & Ativos
+                                </span>
+                            </div>
+
+                            <div class="flex-grow flex flex-col">
+                                <h4 class="text-xl font-bold text-slate-900 mb-3 min-h-[3.5rem] flex items-center">
+                                    Abertura Preditiva de OS via Hodômetro/Telemetria
+                                </h4>
+                                <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                                    Monitora diariamente hodômetro e alertas de falha para identificar veículos próximos de <1.000 km da preventiva ou com falha recorrente, abrindo Ordem de Serviço antes da quebra.
+                                </p>
+                            </div>
+
+                            <div class="mt-auto">
+                                <div class="bg-slate-50 border border-slate-200 rounded-xl h-14 px-3 mb-4 flex items-center justify-between text-[11px] font-mono text-slate-700">
+                                    <span class="px-2 py-1 rounded bg-white border border-slate-200 truncate">Telemetria</span>
+                                    <i class="fa-solid fa-arrow-right text-indigo-500 flow-connector mx-1"></i>
+                                    <span class="px-2 py-1 rounded bg-white border border-slate-200 truncate">Gatilho <1k km</span>
+                                    <i class="fa-solid fa-arrow-right text-indigo-500 flow-connector mx-1"></i>
+                                    <span class="px-2 py-1 rounded bg-white border border-slate-200 truncate">OS Oficina</span>
+                                </div>
+
+                                <div class="flex flex-wrap items-center gap-2 min-h-[2.25rem] mb-4">
+                                    <span class="text-xs font-mono px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200">Python</span>
+                                    <span class="text-xs font-mono px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200">SQL</span>
+                                    <span class="text-xs font-mono px-2.5 py-1 rounded-full bg-pink-50 text-pink-700 border border-pink-200">n8n</span>
+                                </div>
+
+                                <div class="pt-3 border-t border-slate-200 flex items-center justify-between text-xs font-mono text-indigo-700 font-medium">
+                                    <span class="flex items-center gap-1.5"><i class="fa-solid fa-play"></i> Ver simulação e etapas</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CARD 10: Agente Triador de Tickets & Análise de Sentimento -->
+                    <div onclick="abrirFluxo('tickets')" class="cursor-pointer project-card glass-card rounded-2xl overflow-hidden flex flex-col h-full border-t-4 border-t-violet-500">
+                        <div class="p-6 flex flex-col h-full">
+                            <div class="flex items-center justify-between mb-5">
+                                <div class="flex items-center gap-2">
+                                    <div class="w-11 h-11 bg-pink-50 border border-pink-200 rounded-xl flex items-center justify-center text-pink-600 text-xl" title="n8n">
+                                        <i class="fa-solid fa-diagram-project"></i>
+                                    </div>
+                                    <div class="w-11 h-11 bg-violet-50 border border-violet-200 rounded-xl flex items-center justify-center text-violet-600 text-xl" title="Agente IA">
+                                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                                    </div>
+                                    <div class="w-11 h-11 bg-teal-50 border border-teal-200 rounded-xl flex items-center justify-center text-teal-600 text-xl" title="Webhook">
+                                        <i class="fa-solid fa-bolt"></i>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-mono px-3 py-1 rounded-lg bg-slate-100 text-slate-600 border border-slate-200">
+                                    CX & Agente IA
+                                </span>
+                            </div>
+
+                            <div class="flex-grow flex flex-col">
+                                <h4 class="text-xl font-bold text-slate-900 mb-3 min-h-[3.5rem] flex items-center">
+                                    Agente Triador de Tickets & Análise de Sentimento
+                                </h4>
+                                <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                                    Classifica cada chamado em tempo real por categoria, urgência e sentimento (positivo, neutro ou crítico), priorizando casos sensíveis e alimentando indicadores de SLA e NPS.
+                                </p>
+                            </div>
+
+                            <div class="mt-auto">
+                                <div class="bg-slate-50 border border-slate-200 rounded-xl h-14 px-3 mb-4 flex items-center justify-between text-[11px] font-mono text-slate-700">
+                                    <span class="px-2 py-1 rounded bg-white border border-slate-200 truncate">Novo Ticket</span>
+                                    <i class="fa-solid fa-arrow-right text-violet-500 flow-connector mx-1"></i>
+                                    <span class="px-2 py-1 rounded bg-white border border-slate-200 truncate">Sentimento IA</span>
+                                    <i class="fa-solid fa-arrow-right text-violet-500 flow-connector mx-1"></i>
+                                    <span class="px-2 py-1 rounded bg-white border border-slate-200 truncate">Prioridade + BI</span>
+                                </div>
+
+                                <div class="flex flex-wrap items-center gap-2 min-h-[2.25rem] mb-4">
+                                    <span class="text-xs font-mono px-2.5 py-1 rounded-full bg-pink-50 text-pink-700 border border-pink-200">n8n</span>
+                                    <span class="text-xs font-mono px-2.5 py-1 rounded-full bg-violet-50 text-violet-700 border border-violet-200">Agente IA</span>
+                                    <span class="text-xs font-mono px-2.5 py-1 rounded-full bg-teal-50 text-teal-700 border border-teal-200">Webhook</span>
+                                </div>
+
+                                <div class="pt-3 border-t border-slate-200 flex items-center justify-between text-xs font-mono text-violet-700 font-medium">
                                     <span class="flex items-center gap-1.5"><i class="fa-solid fa-play"></i> Ver simulação e etapas</span>
                                     <i class="fa-solid fa-arrow-up-right-from-square"></i>
                                 </div>
@@ -1492,6 +1889,706 @@
                                     <div>
                                         <div class="text-white font-bold">PostgreSQL Atualizado</div>
                                         <div class="text-emerald-300 text-[11px]">Power BI sincronizado para reunião gerencial</div>
+                                    </div>
+                                </div>
+                                <span class="px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-300">Concluído ✓</span>
+                            </div>
+                        `
+                    }
+                ]
+            },
+            otif: {
+                badge: "Logística & Supply Chain • n8n + APIs + SQL",
+                titulo: "Rastreador Proativo de Atrasos (OTIF) com Alerta",
+                dor: "Descobrir que uma entrega atrasou somente após o vencimento do prazo impediu ações preventivas com transportadoras e clientes, afetando indicadores de OTIF e SLA.",
+                impacto: "Monitoramento contínuo a cada 2 horas identifica rotas em risco, cargas com tracking estagnado ou divergência In Full antes do prazo, alertando a torre de controle e atualizando o banco para o Painel Logístico 360º.",
+                nodes: [
+                    {
+                        id: 0,
+                        step: "PASSO 01",
+                        titulo: "Varredura a Cada 2h",
+                        ferramenta: "n8n Schedule",
+                        icone: "fa-clock",
+                        cor: "text-teal-600",
+                        descricao: "O fluxo dispara a cada 2 horas para ler as notas fiscais e cargas em trânsito nas APIs de transportadoras ou base operacional.",
+                        entrada: "Agendamento Cron (2h)",
+                        saida: "Lote de notas em trânsito",
+                        simulacaoHtml: `
+                            <div class="bg-slate-800 border border-teal-500/40 rounded-xl p-4 font-mono text-xs flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <i class="fa-solid fa-clock text-teal-400 text-2xl animate-pulse"></i>
+                                    <div>
+                                        <div class="text-white font-bold">Ciclo de Monitoramento Ativo</div>
+                                        <div class="text-slate-300 text-[11px]">Varrendo cargas em trânsito e previsões de entrega...</div>
+                                    </div>
+                                </div>
+                                <span class="text-teal-300 text-[11px]">Cron 2h</span>
+                            </div>
+                        `
+                    },
+                    {
+                        id: 1,
+                        step: "PASSO 02",
+                        titulo: "Compara Prazo e Posição",
+                        ferramenta: "Motor OTIF & Risco",
+                        icone: "fa-gauge-high",
+                        cor: "text-amber-600",
+                        descricao: "Calcula horas restantes até a previsão de entrega, tempo sem atualização de tracking e integridade da quantidade (In Full) para atribuir um score de risco.",
+                        entrada: "Previsão, posição e quantidades",
+                        saida: "Score e nível de risco por NF",
+                        simulacaoHtml: `
+                            <div class="bg-slate-800 border border-amber-500/40 rounded-xl p-3.5 font-mono text-xs space-y-2">
+                                <div class="flex justify-between text-amber-300 text-[11px]">
+                                    <span>Avaliando janela de SLA e In Full...</span>
+                                    <span class="text-red-400">2 críticos • 1 alerta</span>
+                                </div>
+                                <div class="grid grid-cols-2 gap-2 text-[11px] text-slate-200">
+                                    <div class="bg-slate-950 p-2 rounded border border-red-500/40">NF-482944: <strong class="text-red-400">CRÍTICO</strong></div>
+                                    <div class="bg-slate-950 p-2 rounded border border-amber-500/40">NF-482910: <strong class="text-amber-400">ALERTA</strong></div>
+                                </div>
+                            </div>
+                        `
+                    },
+                    {
+                        id: 2,
+                        step: "PASSO 03",
+                        titulo: "Filtra Exceções Críticas",
+                        ferramenta: "n8n IF Node",
+                        icone: "fa-filter",
+                        cor: "text-blue-600",
+                        descricao: "Separa cargas que exigem ação imediata (CRITICO ou ALERTA) daquelas que seguem no prazo, evitando ruído desnecessário na operação.",
+                        entrada: "Cargas pontuadas",
+                        saida: "Exceções priorizadas para alerta",
+                        simulacaoHtml: `
+                            <div class="bg-slate-800 border border-blue-500/40 rounded-xl p-4 font-mono text-xs flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <i class="fa-solid fa-filter text-blue-400 text-2xl"></i>
+                                    <div>
+                                        <div class="text-white font-bold">Filtro de Criticidade Aplicado</div>
+                                        <div class="text-slate-300 text-[11px]">Cargas sem desvio seguem para monitoramento padrão</div>
+                                    </div>
+                                </div>
+                                <span class="text-emerald-400 text-[11px]">Filtrado ✓</span>
+                            </div>
+                        `
+                    },
+                    {
+                        id: 3,
+                        step: "PASSO 04",
+                        titulo: "Alerta Torre & Atualiza SQL",
+                        ferramenta: "Alertas + PostgreSQL",
+                        icone: "fa-bell",
+                        cor: "text-emerald-600",
+                        descricao: "Consolida o resumo de ocorrências e valor em risco para disparo à torre de controle e grava o status atualizado no SQL para alimentar o Painel Logístico 360º.",
+                        entrada: "Exceções e métricas OTIF",
+                        saida: "Alerta disparado e base SQL atualizada",
+                        simulacaoHtml: `
+                            <div class="flex items-center justify-between bg-emerald-950/60 border border-emerald-500/40 rounded-xl p-4 font-mono text-xs">
+                                <div class="flex items-center gap-3">
+                                    <i class="fa-solid fa-database text-emerald-400 text-2xl"></i>
+                                    <div>
+                                        <div class="text-white font-bold">Torre Notificada & SQL Atualizado</div>
+                                        <div class="text-emerald-300 text-[11px]">Dados prontos para o Painel Logístico 360º</div>
+                                    </div>
+                                </div>
+                                <span class="px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-300">Ativo ✓</span>
+                            </div>
+                        `
+                    }
+                ]
+            },
+            sdr: {
+                badge: "Comercial & Vendas • n8n + Agente IA + SQL",
+                titulo: "Agente SDR de Qualificação & Enriquecimento de Leads",
+                dor: "Leads recebidos por formulário ou CRM exigiam pesquisa manual de dados cadastrais e avaliação de fit antes do primeiro contato comercial, atrasando o retorno.",
+                impacto: "O lead é enriquecido com dados do CNPJ, classificado por porte e aderência por um Agente de IA e registrado no PostgreSQL com resumo pronto para o vendedor.",
+                nodes: [
+                    {
+                        id: 0,
+                        step: "PASSO 01",
+                        titulo: "Entrada via Webhook",
+                        ferramenta: "Formulário / CRM",
+                        icone: "fa-bolt",
+                        cor: "text-pink-600",
+                        descricao: "Recebe o evento de novo lead assim que ele preenche o formulário ou entra no funil do CRM.",
+                        entrada: "Payload de novo lead",
+                        saida: "Dados iniciais do contato e empresa",
+                        simulacaoHtml: `
+                            <div class="bg-slate-800 border border-pink-500/40 rounded-xl p-4 font-mono text-xs flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <i class="fa-solid fa-bolt text-pink-400 text-2xl animate-pulse"></i>
+                                    <div>
+                                        <div class="text-white font-bold">Novo Lead Recebido</div>
+                                        <div class="text-slate-300 text-[11px]">Webhook disparado via formulário/CRM</div>
+                                    </div>
+                                </div>
+                                <span class="text-pink-300 text-[11px]">Webhook ✓</span>
+                            </div>
+                        `
+                    },
+                    {
+                        id: 1,
+                        step: "PASSO 02",
+                        titulo: "Consulta Dados do CNPJ",
+                        ferramenta: "Enriquecimento API",
+                        icone: "fa-building",
+                        cor: "text-blue-600",
+                        descricao: "Busca informações cadastrais da empresa para contextualizar atividade econômica, porte e localização.",
+                        entrada: "CNPJ / domínio do lead",
+                        saida: "Contexto cadastral enriquecido",
+                        simulacaoHtml: `
+                            <div class="bg-slate-800 border border-blue-500/40 rounded-xl p-4 font-mono text-xs flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <i class="fa-solid fa-building text-blue-400 text-2xl"></i>
+                                    <div>
+                                        <div class="text-white font-bold">Enriquecimento Cadastral</div>
+                                        <div class="text-slate-300 text-[11px]">Porte, CNAE e região recuperados</div>
+                                    </div>
+                                </div>
+                                <span class="text-blue-300 text-[11px]">Enriquecido ✓</span>
+                            </div>
+                        `
+                    },
+                    {
+                        id: 2,
+                        step: "PASSO 03",
+                        titulo: "Qualificação com Agente IA",
+                        ferramenta: "Agente IA",
+                        icone: "fa-wand-magic-sparkles",
+                        cor: "text-violet-600",
+                        descricao: "O Agente de IA avalia o perfil da empresa, atribui score de qualificação e redige um resumo objetivo para a abordagem comercial.",
+                        entrada: "Lead + dados cadastrais",
+                        saida: "Score, classificação e briefing",
+                        simulacaoHtml: `
+                            <div class="bg-slate-800 border border-violet-500/40 rounded-xl p-4 font-mono text-xs flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <i class="fa-solid fa-wand-magic-sparkles text-violet-400 text-2xl animate-bounce"></i>
+                                    <div>
+                                        <div class="text-white font-bold">Score & Resumo Gerados por IA</div>
+                                        <div class="text-violet-300 text-[11px]">Segmentação e pontos de abordagem prontos</div>
+                                    </div>
+                                </div>
+                                <span class="text-violet-300 text-[11px]">Qualificado ✓</span>
+                            </div>
+                        `
+                    },
+                    {
+                        id: 3,
+                        step: "PASSO 04",
+                        titulo: "Salva no SQL e Notifica",
+                        ferramenta: "PostgreSQL + Vendedor",
+                        icone: "fa-database",
+                        cor: "text-emerald-600",
+                        descricao: "Persiste o lead enriquecido no PostgreSQL para alimentar o funil comercial e envia o briefing ao vendedor responsável.",
+                        entrada: "Lead qualificado e briefing",
+                        saida: "Registro no banco e notificação enviada",
+                        simulacaoHtml: `
+                            <div class="flex items-center justify-between bg-emerald-950/60 border border-emerald-500/40 rounded-xl p-4 font-mono text-xs">
+                                <div class="flex items-center gap-3">
+                                    <i class="fa-solid fa-database text-emerald-400 text-2xl"></i>
+                                    <div>
+                                        <div class="text-white font-bold">PostgreSQL & Comercial Atualizados</div>
+                                        <div class="text-emerald-300 text-[11px]">Pronto para o BI de Funil Comercial</div>
+                                    </div>
+                                </div>
+                                <span class="px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-300">Concluído ✓</span>
+                            </div>
+                        `
+                    }
+                ]
+            },
+            cobranca: {
+                badge: "Financeiro & Controladoria • n8n + Python + Agente IA",
+                titulo: "Conciliação Bancária & Agente de Cobrança",
+                dor: "Conferir extratos bancários (OFX/CSV) contra títulos em aberto e redigir mensagens de cobrança ajustadas ao tempo de atraso de cada cliente exigia trabalho manual repetitivo.",
+                impacto: "Baixa automática dos recebimentos conciliados, atualização do aging de recebíveis e geração de mensagens de cobrança personalizadas por faixa de atraso.",
+                nodes: [
+                    {
+                        id: 0,
+                        step: "PASSO 01",
+                        titulo: "Leitura de Extrato e Títulos",
+                        ferramenta: "OFX/CSV + SQL",
+                        icone: "fa-file-invoice-dollar",
+                        cor: "text-pink-600",
+                        descricao: "Carrega lançamentos do extrato bancário e consulta os títulos em aberto no banco SQL.",
+                        entrada: "Extrato bancário e títulos SQL",
+                        saida: "Movimentações prontas para cruzamento",
+                        simulacaoHtml: `
+                            <div class="bg-slate-800 border border-pink-500/40 rounded-xl p-4 font-mono text-xs flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <i class="fa-solid fa-file-invoice-dollar text-pink-400 text-2xl"></i>
+                                    <div>
+                                        <div class="text-white font-bold">Extrato & Títulos Carregados</div>
+                                        <div class="text-slate-300 text-[11px]">Preparando conciliação financeira</div>
+                                    </div>
+                                </div>
+                                <span class="text-pink-300 text-[11px]">Carregado ✓</span>
+                            </div>
+                        `
+                    },
+                    {
+                        id: 1,
+                        step: "PASSO 02",
+                        titulo: "Conciliação e Baixa",
+                        ferramenta: "Python + SQL",
+                        icone: "fa-check-double",
+                        cor: "text-amber-600",
+                        descricao: "Cruza valores, datas e identificadores para dar baixa automática nos títulos liquidados e isolar pendências em aberto.",
+                        entrada: "Extrato e carteira em aberto",
+                        saida: "Títulos baixados e pendências mapeadas",
+                        simulacaoHtml: `
+                            <div class="bg-slate-800 border border-amber-500/40 rounded-xl p-4 font-mono text-xs flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <i class="fa-solid fa-check-double text-amber-400 text-2xl"></i>
+                                    <div>
+                                        <div class="text-white font-bold">Conciliação Executada</div>
+                                        <div class="text-slate-300 text-[11px]">Baixas aplicadas e faixas de atraso calculadas</div>
+                                    </div>
+                                </div>
+                                <span class="text-amber-300 text-[11px]">Conciliado ✓</span>
+                            </div>
+                        `
+                    },
+                    {
+                        id: 2,
+                        step: "PASSO 03",
+                        titulo: "Redação com Agente IA",
+                        ferramenta: "Agente IA",
+                        icone: "fa-wand-magic-sparkles",
+                        cor: "text-violet-600",
+                        descricao: "O Agente de IA adapta o tom e a mensagem de cobrança conforme a faixa de atraso e histórico do cliente.",
+                        entrada: "Títulos vencidos e faixa de atraso",
+                        saida: "Régua de cobrança redigida",
+                        simulacaoHtml: `
+                            <div class="bg-slate-800 border border-violet-500/40 rounded-xl p-4 font-mono text-xs flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <i class="fa-solid fa-wand-magic-sparkles text-violet-400 text-2xl animate-pulse"></i>
+                                    <div>
+                                        <div class="text-white font-bold">Mensagens Personalizadas por IA</div>
+                                        <div class="text-violet-300 text-[11px]">Tom ajustado por faixa de vencimento</div>
+                                    </div>
+                                </div>
+                                <span class="text-violet-300 text-[11px]">Redigido ✓</span>
+                            </div>
+                        `
+                    },
+                    {
+                        id: 3,
+                        step: "PASSO 04",
+                        titulo: "Atualiza Aging e Fluxo",
+                        ferramenta: "SQL + BI Financeiro",
+                        icone: "fa-chart-line",
+                        cor: "text-emerald-600",
+                        descricao: "Atualiza o aging de recebíveis no banco e deixa a régua pronta para envio, alimentando DRE e fluxo de caixa.",
+                        entrada: "Saldos conciliados e mensagens",
+                        saida: "Aging atualizado e régua pronta",
+                        simulacaoHtml: `
+                            <div class="flex items-center justify-between bg-emerald-950/60 border border-emerald-500/40 rounded-xl p-4 font-mono text-xs">
+                                <div class="flex items-center gap-3">
+                                    <i class="fa-solid fa-chart-line text-emerald-400 text-2xl"></i>
+                                    <div>
+                                        <div class="text-white font-bold">Aging de Recebíveis Atualizado</div>
+                                        <div class="text-emerald-300 text-[11px]">Integrado à visão de DRE & Fluxo de Caixa</div>
+                                    </div>
+                                </div>
+                                <span class="px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-300">Concluído ✓</span>
+                            </div>
+                        `
+                    }
+                ]
+            },
+            ruptura: {
+                badge: "Compras & Estoque • Python + PostgreSQL + n8n",
+                titulo: "Monitor de Ruptura & Cotação Automática",
+                dor: "Acompanhar manualmente saldo de estoque vs. ponto de pedido para peças e insumos atrasava cotações e aumentava o risco de ruptura operacional.",
+                impacto: "Identificação automática de itens críticos na madrugada, agrupamento por fornecedor homologado, disparo de cotação e registro do histórico de saving.",
+                nodes: [
+                    {
+                        id: 0,
+                        step: "PASSO 01",
+                        titulo: "Rotina Noturna de Estoque",
+                        ferramenta: "Python + PostgreSQL",
+                        icone: "fa-moon",
+                        cor: "text-cyan-600",
+                        descricao: "Consulta o saldo atual de peças/insumos e compara com o ponto de pedido definido para cada item.",
+                        entrada: "Saldo em estoque e ponto de pedido",
+                        saida: "Itens abaixo do nível seguro",
+                        simulacaoHtml: `
+                            <div class="bg-slate-800 border border-cyan-500/40 rounded-xl p-4 font-mono text-xs flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <i class="fa-solid fa-moon text-cyan-400 text-2xl animate-pulse"></i>
+                                    <div>
+                                        <div class="text-white font-bold">Varredura Noturna de Estoque</div>
+                                        <div class="text-slate-300 text-[11px]">Comparando saldo atual vs. ponto de pedido</div>
+                                    </div>
+                                </div>
+                                <span class="text-cyan-300 text-[11px]">Verificado ✓</span>
+                            </div>
+                        `
+                    },
+                    {
+                        id: 1,
+                        step: "PASSO 02",
+                        titulo: "Agrupa por Fornecedor",
+                        ferramenta: "Regras de Suprimentos",
+                        icone: "fa-boxes-stacked",
+                        cor: "text-amber-600",
+                        descricao: "Reúne os insumos críticos por fornecedor homologado para consolidar quantidades e prazos solicitados.",
+                        entrada: "Lista de itens críticos",
+                        saida: "Pacotes de cotação por fornecedor",
+                        simulacaoHtml: `
+                            <div class="bg-slate-800 border border-amber-500/40 rounded-xl p-4 font-mono text-xs flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <i class="fa-solid fa-boxes-stacked text-amber-400 text-2xl"></i>
+                                    <div>
+                                        <div class="text-white font-bold">Agrupamento por Fornecedor</div>
+                                        <div class="text-slate-300 text-[11px]">Itens críticos organizados para cotação</div>
+                                    </div>
+                                </div>
+                                <span class="text-amber-300 text-[11px]">Agrupado ✓</span>
+                            </div>
+                        `
+                    },
+                    {
+                        id: 2,
+                        step: "PASSO 03",
+                        titulo: "Dispara Cotação via n8n",
+                        ferramenta: "n8n + E-mail",
+                        icone: "fa-paper-plane",
+                        cor: "text-pink-600",
+                        descricao: "Monta a solicitação de cotação com especificações e envia automaticamente aos fornecedores homologados.",
+                        entrada: "Pacotes de itens por fornecedor",
+                        saida: "Pedidos de cotação enviados",
+                        simulacaoHtml: `
+                            <div class="bg-slate-800 border border-pink-500/40 rounded-xl p-4 font-mono text-xs flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <i class="fa-solid fa-paper-plane text-pink-400 text-2xl"></i>
+                                    <div>
+                                        <div class="text-white font-bold">Cotações Disparadas</div>
+                                        <div class="text-slate-300 text-[11px]">Solicitações enviadas aos fornecedores</div>
+                                    </div>
+                                </div>
+                                <span class="text-pink-300 text-[11px]">Enviado ✓</span>
+                            </div>
+                        `
+                    },
+                    {
+                        id: 3,
+                        step: "PASSO 04",
+                        titulo: "Registra Histórico de Saving",
+                        ferramenta: "PostgreSQL + BI",
+                        icone: "fa-piggy-bank",
+                        cor: "text-emerald-600",
+                        descricao: "Grava o histórico de cotações e economia obtida (saving) para alimentar o painel de almoxarifado, giro e ruptura.",
+                        entrada: "Cotações e comparativo de preços",
+                        saida: "Histórico de saving salvo",
+                        simulacaoHtml: `
+                            <div class="flex items-center justify-between bg-emerald-950/60 border border-emerald-500/40 rounded-xl p-4 font-mono text-xs">
+                                <div class="flex items-center gap-3">
+                                    <i class="fa-solid fa-piggy-bank text-emerald-400 text-2xl"></i>
+                                    <div>
+                                        <div class="text-white font-bold">Saving Registrado no Banco</div>
+                                        <div class="text-emerald-300 text-[11px]">Pronto para o BI de Estoque & Ruptura</div>
+                                    </div>
+                                </div>
+                                <span class="px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-300">Concluído ✓</span>
+                            </div>
+                        `
+                    }
+                ]
+            },
+            rh: {
+                badge: "Pessoas & RH • n8n + Agente IA + PDF",
+                titulo: "Triagem Inteligente de Currículos com IA",
+                dor: "Ler dezenas ou centenas de currículos em PDF anexos em e-mails de vagas consumia tempo do recrutador antes mesmo de identificar os perfis mais aderentes.",
+                impacto: "Extração automatizada de PDFs, avaliação de aderência por Agente de IA com nota e resumo estruturado, ranking gravado no SQL e envio dos melhores perfis.",
+                nodes: [
+                    {
+                        id: 0,
+                        step: "PASSO 01",
+                        titulo: "Captura PDFs de Vagas",
+                        ferramenta: "n8n E-mail Trigger",
+                        icone: "fa-envelope-open-text",
+                        cor: "text-pink-600",
+                        descricao: "Monitora a caixa de e-mails de recrutamento e extrai os currículos em PDF anexados às candidaturas.",
+                        entrada: "E-mails com anexos PDF",
+                        saida: "Arquivos PDF isolados por vaga",
+                        simulacaoHtml: `
+                            <div class="bg-slate-800 border border-pink-500/40 rounded-xl p-4 font-mono text-xs flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <i class="fa-solid fa-envelope-open-text text-pink-400 text-2xl"></i>
+                                    <div>
+                                        <div class="text-white font-bold">Currículos Capturados</div>
+                                        <div class="text-slate-300 text-[11px]">PDFs extraídos da caixa de entrada</div>
+                                    </div>
+                                </div>
+                                <span class="text-pink-300 text-[11px]">Capturado ✓</span>
+                            </div>
+                        `
+                    },
+                    {
+                        id: 1,
+                        step: "PASSO 02",
+                        titulo: "Extrai Texto do Currículo",
+                        ferramenta: "PDF Parser",
+                        icone: "fa-file-pdf",
+                        cor: "text-red-600",
+                        descricao: "Converte o conteúdo dos PDFs em texto estruturado para análise de experiências, formação e competências técnicas.",
+                        entrada: "Currículo em PDF",
+                        saida: "Texto limpo do candidato",
+                        simulacaoHtml: `
+                            <div class="bg-slate-800 border border-red-500/40 rounded-xl p-4 font-mono text-xs flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <i class="fa-solid fa-file-pdf text-red-400 text-2xl"></i>
+                                    <div>
+                                        <div class="text-white font-bold">Leitura de PDF Concluída</div>
+                                        <div class="text-slate-300 text-[11px]">Experiências e skills extraídas</div>
+                                    </div>
+                                </div>
+                                <span class="text-red-300 text-[11px]">Extraído ✓</span>
+                            </div>
+                        `
+                    },
+                    {
+                        id: 2,
+                        step: "PASSO 03",
+                        titulo: "Avaliação com Agente IA",
+                        ferramenta: "Agente IA",
+                        icone: "fa-wand-magic-sparkles",
+                        cor: "text-violet-600",
+                        descricao: "Compara o perfil com os requisitos da vaga, atribuindo nota de aderência, pontos fortes e resumo executivo.",
+                        entrada: "Texto do CV + requisitos da vaga",
+                        saida: "Nota, pontos-chave e resumo",
+                        simulacaoHtml: `
+                            <div class="bg-slate-800 border border-violet-500/40 rounded-xl p-4 font-mono text-xs flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <i class="fa-solid fa-wand-magic-sparkles text-violet-400 text-2xl animate-bounce"></i>
+                                    <div>
+                                        <div class="text-white font-bold">Aderência Avaliada por IA</div>
+                                        <div class="text-violet-300 text-[11px]">Nota e resumo estruturado gerados</div>
+                                    </div>
+                                </div>
+                                <span class="text-violet-300 text-[11px]">Avaliado ✓</span>
+                            </div>
+                        `
+                    },
+                    {
+                        id: 3,
+                        step: "PASSO 04",
+                        titulo: "Ranking SQL & Envio ao RH",
+                        ferramenta: "PostgreSQL + E-mail",
+                        icone: "fa-ranking-star",
+                        cor: "text-emerald-600",
+                        descricao: "Salva o ranking no banco SQL e envia os perfis mais aderentes ao recrutador para agilizar entrevistas.",
+                        entrada: "Candidatos pontuados",
+                        saida: "Ranking gravado e top perfis enviados",
+                        simulacaoHtml: `
+                            <div class="flex items-center justify-between bg-emerald-950/60 border border-emerald-500/40 rounded-xl p-4 font-mono text-xs">
+                                <div class="flex items-center gap-3">
+                                    <i class="fa-solid fa-ranking-star text-emerald-400 text-2xl"></i>
+                                    <div>
+                                        <div class="text-white font-bold">Ranking Gravado & RH Notificado</div>
+                                        <div class="text-emerald-300 text-[11px]">Alimenta o BI de People Analytics</div>
+                                    </div>
+                                </div>
+                                <span class="px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-300">Concluído ✓</span>
+                            </div>
+                        `
+                    }
+                ]
+            },
+            os_preditiva: {
+                badge: "Manutenção & Ativos • Python + SQL + n8n",
+                titulo: "Abertura Preditiva de OS via Hodômetro/Telemetria",
+                dor: "Esperar o veículo atingir ou ultrapassar o limite da preventiva ou acumular falhas sem abertura antecipada de Ordem de Serviço elevava paradas corretivas e tempo de oficina.",
+                impacto: "Detecção diária de veículos a menos de 1.000 km da revisão preventiva ou com falha crítica repetida, abrindo OS preventiva automaticamente e avisando a oficina.",
+                nodes: [
+                    {
+                        id: 0,
+                        step: "PASSO 01",
+                        titulo: "Leitura de Hodômetro & Falhas",
+                        ferramenta: "Telemetria / Gobrax",
+                        icone: "fa-gauge",
+                        cor: "text-indigo-600",
+                        descricao: "Coleta diariamente a quilometragem atual e alertas de falha de cada veículo da frota.",
+                        entrada: "Hodômetro e alertas de telemetria",
+                        saida: "Estado atualizado dos ativos",
+                        simulacaoHtml: `
+                            <div class="bg-slate-800 border border-indigo-500/40 rounded-xl p-4 font-mono text-xs flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <i class="fa-solid fa-gauge text-indigo-400 text-2xl"></i>
+                                    <div>
+                                        <div class="text-white font-bold">Leitura Diária de Telemetria</div>
+                                        <div class="text-slate-300 text-[11px]">Hodômetros e alertas sincronizados</div>
+                                    </div>
+                                </div>
+                                <span class="text-indigo-300 text-[11px]">Lido ✓</span>
+                            </div>
+                        `
+                    },
+                    {
+                        id: 1,
+                        step: "PASSO 02",
+                        titulo: "Checa Janela < 1.000 km",
+                        ferramenta: "Python + SQL",
+                        icone: "fa-triangle-exclamation",
+                        cor: "text-amber-600",
+                        descricao: "Verifica quais veículos estão a menos de 1.000 km da revisão preventiva ou apresentam falha crítica repetida.",
+                        entrada: "Hodômetro vs. plano de revisão",
+                        saida: "Veículos elegíveis à OS preventiva",
+                        simulacaoHtml: `
+                            <div class="bg-slate-800 border border-amber-500/40 rounded-xl p-4 font-mono text-xs flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <i class="fa-solid fa-triangle-exclamation text-amber-400 text-2xl animate-pulse"></i>
+                                    <div>
+                                        <div class="text-white font-bold">Gatilho Preditivo Identificado</div>
+                                        <div class="text-amber-300 text-[11px]">Margem < 1.000 km ou falha recorrente</div>
+                                    </div>
+                                </div>
+                                <span class="text-amber-300 text-[11px]">Detectado ✓</span>
+                            </div>
+                        `
+                    },
+                    {
+                        id: 2,
+                        step: "PASSO 03",
+                        titulo: "Abre OS Preventiva",
+                        ferramenta: "n8n + SQL",
+                        icone: "fa-wrench",
+                        cor: "text-pink-600",
+                        descricao: "Gera automaticamente a Ordem de Serviço preventiva no sistema/banco antes da janela estourar.",
+                        entrada: "Veículo e plano de manutenção",
+                        saida: "Ordem de Serviço aberta",
+                        simulacaoHtml: `
+                            <div class="bg-slate-800 border border-pink-500/40 rounded-xl p-4 font-mono text-xs flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <i class="fa-solid fa-wrench text-pink-400 text-2xl"></i>
+                                    <div>
+                                        <div class="text-white font-bold">OS Preventiva Gerada</div>
+                                        <div class="text-slate-300 text-[11px]">Programação antecipada registrada</div>
+                                    </div>
+                                </div>
+                                <span class="text-pink-300 text-[11px]">OS Criada ✓</span>
+                            </div>
+                        `
+                    },
+                    {
+                        id: 3,
+                        step: "PASSO 04",
+                        titulo: "Avisa Oficina & Atualiza BI",
+                        ferramenta: "Alerta + SQL",
+                        icone: "fa-screwdriver-wrench",
+                        cor: "text-emerald-600",
+                        descricao: "Notifica a oficina para programação do box e alimenta os indicadores de disponibilidade, MTBF e MTTR.",
+                        entrada: "OS aberta e histórico de falhas",
+                        saida: "Oficina avisada e base MTBF/MTTR pronta",
+                        simulacaoHtml: `
+                            <div class="flex items-center justify-between bg-emerald-950/60 border border-emerald-500/40 rounded-xl p-4 font-mono text-xs">
+                                <div class="flex items-center gap-3">
+                                    <i class="fa-solid fa-screwdriver-wrench text-emerald-400 text-2xl"></i>
+                                    <div>
+                                        <div class="text-white font-bold">Oficina Notificada & Base Pronta</div>
+                                        <div class="text-emerald-300 text-[11px]">Alimenta o BI de Confiabilidade (MTBF/MTTR)</div>
+                                    </div>
+                                </div>
+                                <span class="px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-300">Concluído ✓</span>
+                            </div>
+                        `
+                    }
+                ]
+            },
+            tickets: {
+                badge: "Atendimento & Pós-Venda (CX) • n8n + Agente IA + Webhook",
+                titulo: "Agente Triador de Tickets & Análise de Sentimento",
+                dor: "Chamados críticos ou clientes insatisfeitos podiam esperar na fila geral se a triagem manual de categoria, urgência e sentimento demorasse.",
+                impacto: "Classificação imediata de categoria, urgência e sentimento em tempo real, roteamento prioritário de tickets críticos e registro de métricas para SLA e NPS.",
+                nodes: [
+                    {
+                        id: 0,
+                        step: "PASSO 01",
+                        titulo: "Novo Chamado via Webhook",
+                        ferramenta: "Webhook CX",
+                        icone: "fa-headset",
+                        cor: "text-teal-600",
+                        descricao: "Recebe o novo ticket ou mensagem do cliente assim que o atendimento é aberto.",
+                        entrada: "Conteúdo do chamado do cliente",
+                        saida: "Ticket pronto para análise",
+                        simulacaoHtml: `
+                            <div class="bg-slate-800 border border-teal-500/40 rounded-xl p-4 font-mono text-xs flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <i class="fa-solid fa-headset text-teal-400 text-2xl"></i>
+                                    <div>
+                                        <div class="text-white font-bold">Novo Ticket Recebido</div>
+                                        <div class="text-slate-300 text-[11px]">Webhook acionado em tempo real</div>
+                                    </div>
+                                </div>
+                                <span class="text-teal-300 text-[11px]">Recebido ✓</span>
+                            </div>
+                        `
+                    },
+                    {
+                        id: 1,
+                        step: "PASSO 02",
+                        titulo: "Classifica com Agente IA",
+                        ferramenta: "Agente IA",
+                        icone: "fa-wand-magic-sparkles",
+                        cor: "text-violet-600",
+                        descricao: "O Agente de IA identifica categoria, nível de urgência e sentimento (positivo, neutro ou crítico).",
+                        entrada: "Mensagem e contexto do ticket",
+                        saida: "Categoria, urgência e sentimento",
+                        simulacaoHtml: `
+                            <div class="bg-slate-800 border border-violet-500/40 rounded-xl p-4 font-mono text-xs flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <i class="fa-solid fa-wand-magic-sparkles text-violet-400 text-2xl animate-bounce"></i>
+                                    <div>
+                                        <div class="text-white font-bold">Sentimento & Urgência Mapeados</div>
+                                        <div class="text-violet-300 text-[11px]">Classificação em tempo real via Agente IA</div>
+                                    </div>
+                                </div>
+                                <span class="text-violet-300 text-[11px]">Classificado ✓</span>
+                            </div>
+                        `
+                    },
+                    {
+                        id: 2,
+                        step: "PASSO 03",
+                        titulo: "Roteia por Prioridade",
+                        ferramenta: "n8n Router",
+                        icone: "fa-route",
+                        cor: "text-pink-600",
+                        descricao: "Direciona chamados críticos ou de alta urgência para fila prioritária e encaminha os demais normalmente.",
+                        entrada: "Ticket classificado",
+                        saida: "Encaminhamento para fila correta",
+                        simulacaoHtml: `
+                            <div class="bg-slate-800 border border-pink-500/40 rounded-xl p-4 font-mono text-xs flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <i class="fa-solid fa-route text-pink-400 text-2xl"></i>
+                                    <div>
+                                        <div class="text-white font-bold">Roteamento Prioritário</div>
+                                        <div class="text-slate-300 text-[11px]">Casos críticos priorizados na fila</div>
+                                    </div>
+                                </div>
+                                <span class="text-pink-300 text-[11px]">Roteado ✓</span>
+                            </div>
+                        `
+                    },
+                    {
+                        id: 3,
+                        step: "PASSO 04",
+                        titulo: "Salva Métricas no Banco",
+                        ferramenta: "Banco + BI CX",
+                        icone: "fa-chart-pie",
+                        cor: "text-emerald-600",
+                        descricao: "Registra categorias, sentimentos e tempos de triagem no banco para apoiar painéis de SLA e NPS.",
+                        entrada: "Métricas do atendimento",
+                        saida: "Base histórica de CX atualizada",
+                        simulacaoHtml: `
+                            <div class="flex items-center justify-between bg-emerald-950/60 border border-emerald-500/40 rounded-xl p-4 font-mono text-xs">
+                                <div class="flex items-center gap-3">
+                                    <i class="fa-solid fa-chart-pie text-emerald-400 text-2xl"></i>
+                                    <div>
+                                        <div class="text-white font-bold">Métricas de CX Registradas</div>
+                                        <div class="text-emerald-300 text-[11px]">Pronto para o BI de SLA & NPS</div>
                                     </div>
                                 </div>
                                 <span class="px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-300">Concluído ✓</span>
