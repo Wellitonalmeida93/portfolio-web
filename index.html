@@ -22,6 +22,9 @@
     <!-- FontAwesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
+    <!-- Chart.js for Interactive Web BI Demos -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
     
@@ -228,7 +231,40 @@
                                 <span class="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">Excel</span>
                             </button>
 
-                            <!-- Quando criar o 4º dashboard, copie um <button> acima e mude para irParaDashboard(3) -->
+                            <button onclick="irParaDashboard(3)" class="w-full text-left px-3.5 py-2.5 text-xs text-slate-700 hover:bg-sky-50 hover:text-sky-700 flex items-center justify-between gap-2 transition-colors">
+                                <span class="font-medium truncate">Performance Comercial, Funil & Churn</span>
+                                <span class="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-sky-50 text-sky-700 border border-sky-200">Demo Web</span>
+                            </button>
+
+                            <button onclick="irParaDashboard(4)" class="w-full text-left px-3.5 py-2.5 text-xs text-slate-700 hover:bg-cyan-50 hover:text-cyan-700 flex items-center justify-between gap-2 transition-colors">
+                                <span class="font-medium truncate">Gestão de Almoxarifado, Giro & Ruptura</span>
+                                <span class="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-cyan-50 text-cyan-700 border border-cyan-200">Demo Web</span>
+                            </button>
+
+                            <button onclick="irParaDashboard(5)" class="w-full text-left px-3.5 py-2.5 text-xs text-slate-700 hover:bg-violet-50 hover:text-violet-700 flex items-center justify-between gap-2 transition-colors">
+                                <span class="font-medium truncate">People Analytics: Turnover & Folha</span>
+                                <span class="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-violet-50 text-violet-700 border border-violet-200">Demo Web</span>
+                            </button>
+
+                            <button onclick="irParaDashboard(6)" class="w-full text-left px-3.5 py-2.5 text-xs text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 flex items-center justify-between gap-2 transition-colors">
+                                <span class="font-medium truncate">Confiabilidade de Frota (MTBF / MTTR)</span>
+                                <span class="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200">Streamlit</span>
+                            </button>
+
+                            <button onclick="irParaDashboard(7)" class="w-full text-left px-3.5 py-2.5 text-xs text-slate-700 hover:bg-purple-50 hover:text-purple-700 flex items-center justify-between gap-2 transition-colors">
+                                <span class="font-medium truncate">SLA de Suporte, NPS & Sentimento IA</span>
+                                <span class="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-purple-50 text-purple-700 border border-purple-200">Demo Web</span>
+                            </button>
+
+                            <button onclick="irParaDashboard(8)" class="w-full text-left px-3.5 py-2.5 text-xs text-slate-700 hover:bg-amber-50 hover:text-amber-700 flex items-center justify-between gap-2 transition-colors">
+                                <span class="font-medium truncate">Eficiência Industrial & OEE</span>
+                                <span class="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-200">Demo Web</span>
+                            </button>
+
+                            <button onclick="irParaDashboard(9)" class="w-full text-left px-3.5 py-2.5 text-xs text-slate-700 hover:bg-orange-50 hover:text-orange-700 flex items-center justify-between gap-2 transition-colors">
+                                <span class="font-medium truncate">Monitoramento de Multas & Auditoria</span>
+                                <span class="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-orange-50 text-orange-700 border border-orange-200">Demo Web</span>
+                            </button>
 
                             <div class="my-1.5 border-t border-slate-100"></div>
 
@@ -498,6 +534,299 @@
                                 <a href="https://github.com/SEU-USUARIO-GITHUB/dre-gerencial-excel-sql" target="_blank" rel="noopener noreferrer" class="text-slate-600 hover:text-teal-700 flex items-center gap-1.5 underline decoration-slate-300 hover:decoration-teal-600">
                                     Ver no GitHub <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
                                 </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- DASHBOARD DEMO: Performance Comercial, Funil & Churn -->
+                    <div data-demo-key="comercial" class="bi-slide project-card glass-card rounded-2xl overflow-hidden flex flex-col border-t-4 border-t-sky-500">
+                        <div class="bi-capa-box cursor-pointer" onclick="ampliarBI(this.parentElement.querySelector('button[onclick*=ampliarBI]'))">
+                            <div class="absolute inset-0 bg-gradient-to-br from-slate-50 via-white to-slate-100 p-3.5 flex flex-col justify-between">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-[10px] font-mono font-semibold text-slate-500 uppercase tracking-wider">Interactive BI Preview</span>
+                                    <span class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-teal-50 text-teal-700 border border-teal-200">● Interativo</span>
+                                </div>
+                                <div class="grid grid-cols-3 gap-1.5 my-1.5">
+                                    <div class="bg-white/95 rounded-lg p-2 border border-slate-200/80 shadow-xs"><div class="text-[9px] font-mono uppercase text-slate-400 truncate">Faturamento</div><div class="text-xs font-bold text-slate-800">R$ 2,48M</div></div><div class="bg-white/95 rounded-lg p-2 border border-slate-200/80 shadow-xs"><div class="text-[9px] font-mono uppercase text-slate-400 truncate">Meta</div><div class="text-xs font-bold text-slate-800">104,2%</div></div><div class="bg-white/95 rounded-lg p-2 border border-slate-200/80 shadow-xs"><div class="text-[9px] font-mono uppercase text-slate-400 truncate">Churn</div><div class="text-xs font-bold text-slate-800">2,8%</div></div>
+                                </div>
+                                <div class="bg-white rounded-lg border border-slate-200/80 p-2 flex items-end gap-1.5 h-16">
+                                    <div class="flex-1 bg-sky-500/80 rounded-t-sm" style="height:45%"></div><div class="flex-1 bg-sky-500/80 rounded-t-sm" style="height:58%"></div><div class="flex-1 bg-sky-500/80 rounded-t-sm" style="height:62%"></div><div class="flex-1 bg-sky-500/80 rounded-t-sm" style="height:74%"></div><div class="flex-1 bg-sky-500/80 rounded-t-sm" style="height:80%"></div><div class="flex-1 bg-sky-500/80 rounded-t-sm" style="height:92%"></div><div class="flex-1 bg-sky-500/80 rounded-t-sm" style="height:88%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-6 flex flex-col flex-grow">
+                            <div class="flex items-start justify-between gap-3 mb-2">
+                                <h4 class="text-xl font-bold text-slate-900">Performance Comercial, Funil & Churn</h4>
+                                <span class="shrink-0 text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-sky-50 text-sky-700 border border-sky-200">
+                                    Demo Web
+                                </span>
+                            </div>
+                            <p class="text-slate-600 text-sm mb-6 flex-grow leading-relaxed">
+                                Painel comercial B2B com acompanhamento de Faturamento vs. Meta, Ticket Médio, taxa de conversão por etapa do funil, Curva ABC de clientes e monitoramento de Churn & Retenção.
+                            </p>
+
+                            <div class="flex flex-wrap gap-2 mb-5">
+                                <span class="text-xs font-mono px-2.5 py-1 rounded-full bg-sky-50 text-sky-700 border border-sky-200">Looker / Web BI</span><span class="text-xs font-mono px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">BigQuery / Sheets</span><span class="text-xs font-mono px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-200">Funil & Churn</span>
+                            </div>
+
+                            <div class="pt-4 border-t border-slate-200 flex items-center justify-between gap-2 text-xs font-mono whitespace-nowrap">
+                                <button onclick="ampliarBI(this)" class="px-3.5 py-2 rounded-lg bg-teal-600 hover:bg-teal-700 text-white transition-colors flex items-center gap-1.5 shadow-sm">
+                                    <i class="fa-solid fa-expand"></i> Abrir Demo Interativa
+                                </button>
+                                <button onclick="ampliarBI(this, 'arquitetura')" class="text-slate-600 hover:text-teal-700 flex items-center gap-1.5 underline decoration-slate-300 hover:decoration-teal-600">
+                                    Arquitetura & SQL <i class="fa-solid fa-layer-group text-[10px]"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- DASHBOARD DEMO: Gestão de Almoxarifado, Giro & Ruptura -->
+                    <div data-demo-key="estoque" class="bi-slide project-card glass-card rounded-2xl overflow-hidden flex flex-col border-t-4 border-t-cyan-500">
+                        <div class="bi-capa-box cursor-pointer" onclick="ampliarBI(this.parentElement.querySelector('button[onclick*=ampliarBI]'))">
+                            <div class="absolute inset-0 bg-gradient-to-br from-slate-50 via-white to-slate-100 p-3.5 flex flex-col justify-between">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-[10px] font-mono font-semibold text-slate-500 uppercase tracking-wider">Interactive BI Preview</span>
+                                    <span class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-teal-50 text-teal-700 border border-teal-200">● Interativo</span>
+                                </div>
+                                <div class="grid grid-cols-3 gap-1.5 my-1.5">
+                                    <div class="bg-white/95 rounded-lg p-2 border border-slate-200/80 shadow-xs"><div class="text-[9px] font-mono uppercase text-slate-400 truncate">Giro Estoque</div><div class="text-xs font-bold text-slate-800">6,4x</div></div><div class="bg-white/95 rounded-lg p-2 border border-slate-200/80 shadow-xs"><div class="text-[9px] font-mono uppercase text-slate-400 truncate">Ruptura</div><div class="text-xs font-bold text-slate-800">2,1%</div></div><div class="bg-white/95 rounded-lg p-2 border border-slate-200/80 shadow-xs"><div class="text-[9px] font-mono uppercase text-slate-400 truncate">Saving</div><div class="text-xs font-bold text-slate-800">R$ 184k</div></div>
+                                </div>
+                                <div class="bg-white rounded-lg border border-slate-200/80 p-2 flex items-end gap-1.5 h-16">
+                                    <div class="flex-1 bg-cyan-500/80 rounded-t-sm" style="height:82%"></div><div class="flex-1 bg-cyan-500/80 rounded-t-sm" style="height:70%"></div><div class="flex-1 bg-cyan-500/80 rounded-t-sm" style="height:64%"></div><div class="flex-1 bg-cyan-500/80 rounded-t-sm" style="height:55%"></div><div class="flex-1 bg-cyan-500/80 rounded-t-sm" style="height:76%"></div><div class="flex-1 bg-cyan-500/80 rounded-t-sm" style="height:60%"></div><div class="flex-1 bg-cyan-500/80 rounded-t-sm" style="height:48%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-6 flex flex-col flex-grow">
+                            <div class="flex items-start justify-between gap-3 mb-2">
+                                <h4 class="text-xl font-bold text-slate-900">Gestão de Almoxarifado, Giro & Ruptura</h4>
+                                <span class="shrink-0 text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-cyan-50 text-cyan-700 border border-cyan-200">
+                                    Demo Web
+                                </span>
+                            </div>
+                            <p class="text-slate-600 text-sm mb-6 flex-grow leading-relaxed">
+                                Controle de suprimentos, peças e pneus com giro de estoque, cobertura em dias, índice de ruptura, saving em compras, lead time de fornecedores e Curva ABC de insumos críticos.
+                            </p>
+
+                            <div class="flex flex-wrap gap-2 mb-5">
+                                <span class="text-xs font-mono px-2.5 py-1 rounded-full bg-teal-50 text-teal-700 border border-teal-200">Power BI / Web BI</span><span class="text-xs font-mono px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200">SQL</span><span class="text-xs font-mono px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-200">Curva ABC & Saving</span>
+                            </div>
+
+                            <div class="pt-4 border-t border-slate-200 flex items-center justify-between gap-2 text-xs font-mono whitespace-nowrap">
+                                <button onclick="ampliarBI(this)" class="px-3.5 py-2 rounded-lg bg-teal-600 hover:bg-teal-700 text-white transition-colors flex items-center gap-1.5 shadow-sm">
+                                    <i class="fa-solid fa-expand"></i> Abrir Demo Interativa
+                                </button>
+                                <button onclick="ampliarBI(this, 'arquitetura')" class="text-slate-600 hover:text-teal-700 flex items-center gap-1.5 underline decoration-slate-300 hover:decoration-teal-600">
+                                    Arquitetura & SQL <i class="fa-solid fa-layer-group text-[10px]"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- DASHBOARD DEMO: People Analytics: Turnover, Absenteísmo & Folha -->
+                    <div data-demo-key="rh" class="bi-slide project-card glass-card rounded-2xl overflow-hidden flex flex-col border-t-4 border-t-violet-500">
+                        <div class="bi-capa-box cursor-pointer" onclick="ampliarBI(this.parentElement.querySelector('button[onclick*=ampliarBI]'))">
+                            <div class="absolute inset-0 bg-gradient-to-br from-slate-50 via-white to-slate-100 p-3.5 flex flex-col justify-between">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-[10px] font-mono font-semibold text-slate-500 uppercase tracking-wider">Interactive BI Preview</span>
+                                    <span class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-teal-50 text-teal-700 border border-teal-200">● Interativo</span>
+                                </div>
+                                <div class="grid grid-cols-3 gap-1.5 my-1.5">
+                                    <div class="bg-white/95 rounded-lg p-2 border border-slate-200/80 shadow-xs"><div class="text-[9px] font-mono uppercase text-slate-400 truncate">Headcount</div><div class="text-xs font-bold text-slate-800">412</div></div><div class="bg-white/95 rounded-lg p-2 border border-slate-200/80 shadow-xs"><div class="text-[9px] font-mono uppercase text-slate-400 truncate">Turnover</div><div class="text-xs font-bold text-slate-800">3,1%</div></div><div class="bg-white/95 rounded-lg p-2 border border-slate-200/80 shadow-xs"><div class="text-[9px] font-mono uppercase text-slate-400 truncate">Absenteísmo</div><div class="text-xs font-bold text-slate-800">2,4%</div></div>
+                                </div>
+                                <div class="bg-white rounded-lg border border-slate-200/80 p-2 flex items-end gap-1.5 h-16">
+                                    <div class="flex-1 bg-violet-500/80 rounded-t-sm" style="height:68%"></div><div class="flex-1 bg-violet-500/80 rounded-t-sm" style="height:72%"></div><div class="flex-1 bg-violet-500/80 rounded-t-sm" style="height:65%"></div><div class="flex-1 bg-violet-500/80 rounded-t-sm" style="height:58%"></div><div class="flex-1 bg-violet-500/80 rounded-t-sm" style="height:60%"></div><div class="flex-1 bg-violet-500/80 rounded-t-sm" style="height:52%"></div><div class="flex-1 bg-violet-500/80 rounded-t-sm" style="height:49%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-6 flex flex-col flex-grow">
+                            <div class="flex items-start justify-between gap-3 mb-2">
+                                <h4 class="text-xl font-bold text-slate-900">People Analytics: Turnover, Absenteísmo & Folha</h4>
+                                <span class="shrink-0 text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-violet-50 text-violet-700 border border-violet-200">
+                                    Demo Web
+                                </span>
+                            </div>
+                            <p class="text-slate-600 text-sm mb-6 flex-grow leading-relaxed">
+                                Indicadores de Pessoas & RH com headcount ativo por área, turnover voluntário e involuntário, taxa de absenteísmo, custo de folha/horas extras e tempo médio de fechamento de vagas.
+                            </p>
+
+                            <div class="flex flex-wrap gap-2 mb-5">
+                                <span class="text-xs font-mono px-2.5 py-1 rounded-full bg-teal-50 text-teal-700 border border-teal-200">Power BI / Web BI</span><span class="text-xs font-mono px-2.5 py-1 rounded-full bg-violet-50 text-violet-700 border border-violet-200">HR Analytics</span><span class="text-xs font-mono px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-200">Turnover & SLA</span>
+                            </div>
+
+                            <div class="pt-4 border-t border-slate-200 flex items-center justify-between gap-2 text-xs font-mono whitespace-nowrap">
+                                <button onclick="ampliarBI(this)" class="px-3.5 py-2 rounded-lg bg-teal-600 hover:bg-teal-700 text-white transition-colors flex items-center gap-1.5 shadow-sm">
+                                    <i class="fa-solid fa-expand"></i> Abrir Demo Interativa
+                                </button>
+                                <button onclick="ampliarBI(this, 'arquitetura')" class="text-slate-600 hover:text-teal-700 flex items-center gap-1.5 underline decoration-slate-300 hover:decoration-teal-600">
+                                    Arquitetura & SQL <i class="fa-solid fa-layer-group text-[10px]"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- DASHBOARD AO VIVO: Confiabilidade de Frota & Ativos (MTBF / MTTR - STREAMLIT) -->
+                    <div data-external-url="https://confiabilidade-frota-mtbf.streamlit.app/" data-external-label="Abrir no Streamlit" class="bi-slide project-card glass-card rounded-2xl overflow-hidden flex flex-col border-t-4 border-t-indigo-500">
+                        <div class="bi-capa-box">
+                            <iframe title="Confiabilidade de Frota & Ativos (MTBF / MTTR)" src="https://confiabilidade-frota-mtbf.streamlit.app/?embed=true" frameborder="0" allowFullScreen="true"></iframe>
+                        </div>
+
+                        <div class="p-6 flex flex-col flex-grow">
+                            <div class="flex items-start justify-between gap-3 mb-2">
+                                <h4 class="text-xl font-bold text-slate-900">Confiabilidade de Frota & Ativos (MTBF / MTTR)</h4>
+                                <span class="shrink-0 text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">
+                                    ● Ao Vivo
+                                </span>
+                            </div>
+                            <p class="text-slate-600 text-sm mb-6 flex-grow leading-relaxed">
+                                Data App multipágina em Python (Streamlit + Plotly) com disponibilidade mecânica, MTBF/MTTR, matriz de risco por placa, Pareto 80/20, TCO de oficinas e simulador de cenários What-If.
+                            </p>
+
+                            <div class="flex flex-wrap gap-2 mb-5">
+                                <span class="text-xs font-mono px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">Streamlit</span>
+                                <span class="text-xs font-mono px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200">Python + Plotly</span>
+                                <span class="text-xs font-mono px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200">PostgreSQL</span>
+                                <span class="text-xs font-mono px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-200">MTBF & MTTR</span>
+                            </div>
+
+                            <div class="pt-4 border-t border-slate-200 flex items-center justify-between gap-2 text-xs font-mono whitespace-nowrap">
+                                <button onclick="ampliarBI(this)" class="px-3.5 py-2 rounded-lg bg-teal-600 hover:bg-teal-700 text-white transition-colors flex items-center gap-1.5 shadow-sm">
+                                    <i class="fa-solid fa-expand"></i> Ampliar painel aqui
+                                </button>
+                                <a href="https://confiabilidade-frota-mtbf.streamlit.app/" target="_blank" rel="noopener noreferrer" class="text-slate-600 hover:text-teal-700 flex items-center gap-1.5 underline decoration-slate-300 hover:decoration-teal-600">
+                                    Abrir no Streamlit <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- DASHBOARD DEMO: SLA de Suporte, NPS & Sentimento IA -->
+                    <div data-demo-key="cx" class="bi-slide project-card glass-card rounded-2xl overflow-hidden flex flex-col border-t-4 border-t-purple-500">
+                        <div class="bi-capa-box cursor-pointer" onclick="ampliarBI(this.parentElement.querySelector('button[onclick*=ampliarBI]'))">
+                            <div class="absolute inset-0 bg-gradient-to-br from-slate-50 via-white to-slate-100 p-3.5 flex flex-col justify-between">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-[10px] font-mono font-semibold text-slate-500 uppercase tracking-wider">Interactive BI Preview</span>
+                                    <span class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-teal-50 text-teal-700 border border-teal-200">● Interativo</span>
+                                </div>
+                                <div class="grid grid-cols-3 gap-1.5 my-1.5">
+                                    <div class="bg-white/95 rounded-lg p-2 border border-slate-200/80 shadow-xs"><div class="text-[9px] font-mono uppercase text-slate-400 truncate">SLA 1º At.</div><div class="text-xs font-bold text-slate-800">93,4%</div></div><div class="bg-white/95 rounded-lg p-2 border border-slate-200/80 shadow-xs"><div class="text-[9px] font-mono uppercase text-slate-400 truncate">NPS</div><div class="text-xs font-bold text-slate-800">+68</div></div><div class="bg-white/95 rounded-lg p-2 border border-slate-200/80 shadow-xs"><div class="text-[9px] font-mono uppercase text-slate-400 truncate">FCR</div><div class="text-xs font-bold text-slate-800">79,5%</div></div>
+                                </div>
+                                <div class="bg-white rounded-lg border border-slate-200/80 p-2 flex items-end gap-1.5 h-16">
+                                    <div class="flex-1 bg-purple-500/80 rounded-t-sm" style="height:55%"></div><div class="flex-1 bg-purple-500/80 rounded-t-sm" style="height:68%"></div><div class="flex-1 bg-purple-500/80 rounded-t-sm" style="height:90%"></div><div class="flex-1 bg-purple-500/80 rounded-t-sm" style="height:84%"></div><div class="flex-1 bg-purple-500/80 rounded-t-sm" style="height:72%"></div><div class="flex-1 bg-purple-500/80 rounded-t-sm" style="height:61%"></div><div class="flex-1 bg-purple-500/80 rounded-t-sm" style="height:46%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-6 flex flex-col flex-grow">
+                            <div class="flex items-start justify-between gap-3 mb-2">
+                                <h4 class="text-xl font-bold text-slate-900">SLA de Suporte, NPS & Sentimento IA</h4>
+                                <span class="shrink-0 text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-purple-50 text-purple-700 border border-purple-200">
+                                    Demo Web
+                                </span>
+                            </div>
+                            <p class="text-slate-600 text-sm mb-6 flex-grow leading-relaxed">
+                                Monitoramento de Atendimento & Pós-Venda (CX) integrando volume de tickets, SLA de 1º atendimento, TMA, FCR, termômetro NPS e classificação de sentimento enriquecida por Agente de IA.
+                            </p>
+
+                            <div class="flex flex-wrap gap-2 mb-5">
+                                <span class="text-xs font-mono px-2.5 py-1 rounded-full bg-sky-50 text-sky-700 border border-sky-200">Looker / Web BI</span><span class="text-xs font-mono px-2.5 py-1 rounded-full bg-purple-50 text-purple-700 border border-purple-200">Agente IA</span><span class="text-xs font-mono px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-200">NPS & SLA</span>
+                            </div>
+
+                            <div class="pt-4 border-t border-slate-200 flex items-center justify-between gap-2 text-xs font-mono whitespace-nowrap">
+                                <button onclick="ampliarBI(this)" class="px-3.5 py-2 rounded-lg bg-teal-600 hover:bg-teal-700 text-white transition-colors flex items-center gap-1.5 shadow-sm">
+                                    <i class="fa-solid fa-expand"></i> Abrir Demo Interativa
+                                </button>
+                                <button onclick="ampliarBI(this, 'arquitetura')" class="text-slate-600 hover:text-teal-700 flex items-center gap-1.5 underline decoration-slate-300 hover:decoration-teal-600">
+                                    Arquitetura & SQL <i class="fa-solid fa-layer-group text-[10px]"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- DASHBOARD DEMO: Eficiência Industrial & Produtividade (OEE) -->
+                    <div data-demo-key="oee" class="bi-slide project-card glass-card rounded-2xl overflow-hidden flex flex-col border-t-4 border-t-amber-500">
+                        <div class="bi-capa-box cursor-pointer" onclick="ampliarBI(this.parentElement.querySelector('button[onclick*=ampliarBI]'))">
+                            <div class="absolute inset-0 bg-gradient-to-br from-slate-50 via-white to-slate-100 p-3.5 flex flex-col justify-between">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-[10px] font-mono font-semibold text-slate-500 uppercase tracking-wider">Interactive BI Preview</span>
+                                    <span class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-teal-50 text-teal-700 border border-teal-200">● Interativo</span>
+                                </div>
+                                <div class="grid grid-cols-3 gap-1.5 my-1.5">
+                                    <div class="bg-white/95 rounded-lg p-2 border border-slate-200/80 shadow-xs"><div class="text-[9px] font-mono uppercase text-slate-400 truncate">OEE Geral</div><div class="text-xs font-bold text-slate-800">78,4%</div></div><div class="bg-white/95 rounded-lg p-2 border border-slate-200/80 shadow-xs"><div class="text-[9px] font-mono uppercase text-slate-400 truncate">Disponib.</div><div class="text-xs font-bold text-slate-800">89,2%</div></div><div class="bg-white/95 rounded-lg p-2 border border-slate-200/80 shadow-xs"><div class="text-[9px] font-mono uppercase text-slate-400 truncate">Qualidade</div><div class="text-xs font-bold text-slate-800">97,6%</div></div>
+                                </div>
+                                <div class="bg-white rounded-lg border border-slate-200/80 p-2 flex items-end gap-1.5 h-16">
+                                    <div class="flex-1 bg-amber-500/80 rounded-t-sm" style="height:92%"></div><div class="flex-1 bg-amber-500/80 rounded-t-sm" style="height:76%"></div><div class="flex-1 bg-amber-500/80 rounded-t-sm" style="height:61%"></div><div class="flex-1 bg-amber-500/80 rounded-t-sm" style="height:48%"></div><div class="flex-1 bg-amber-500/80 rounded-t-sm" style="height:34%"></div><div class="flex-1 bg-amber-500/80 rounded-t-sm" style="height:24%"></div><div class="flex-1 bg-amber-500/80 rounded-t-sm" style="height:15%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-6 flex flex-col flex-grow">
+                            <div class="flex items-start justify-between gap-3 mb-2">
+                                <h4 class="text-xl font-bold text-slate-900">Eficiência Industrial & Produtividade (OEE)</h4>
+                                <span class="shrink-0 text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">
+                                    Demo Web
+                                </span>
+                            </div>
+                            <p class="text-slate-600 text-sm mb-6 flex-grow leading-relaxed">
+                                Painel de Produção & Operações com os 3 pilares do OEE (Disponibilidade, Performance e Qualidade), taxa de refugo, produtividade por turno e Pareto de motivos de paradas não programadas.
+                            </p>
+
+                            <div class="flex flex-wrap gap-2 mb-5">
+                                <span class="text-xs font-mono px-2.5 py-1 rounded-full bg-teal-50 text-teal-700 border border-teal-200">Power BI / Web BI</span><span class="text-xs font-mono px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200">Python / CSV</span><span class="text-xs font-mono px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-200">OEE & Pareto</span>
+                            </div>
+
+                            <div class="pt-4 border-t border-slate-200 flex items-center justify-between gap-2 text-xs font-mono whitespace-nowrap">
+                                <button onclick="ampliarBI(this)" class="px-3.5 py-2 rounded-lg bg-teal-600 hover:bg-teal-700 text-white transition-colors flex items-center gap-1.5 shadow-sm">
+                                    <i class="fa-solid fa-expand"></i> Abrir Demo Interativa
+                                </button>
+                                <button onclick="ampliarBI(this, 'arquitetura')" class="text-slate-600 hover:text-teal-700 flex items-center gap-1.5 underline decoration-slate-300 hover:decoration-teal-600">
+                                    Arquitetura & SQL <i class="fa-solid fa-layer-group text-[10px]"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- DASHBOARD DEMO: Monitoramento de Multas, Riscos & Auditoria -->
+                    <div data-demo-key="auditoria" class="bi-slide project-card glass-card rounded-2xl overflow-hidden flex flex-col border-t-4 border-t-orange-500">
+                        <div class="bi-capa-box cursor-pointer" onclick="ampliarBI(this.parentElement.querySelector('button[onclick*=ampliarBI]'))">
+                            <div class="absolute inset-0 bg-gradient-to-br from-slate-50 via-white to-slate-100 p-3.5 flex flex-col justify-between">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-[10px] font-mono font-semibold text-slate-500 uppercase tracking-wider">Interactive BI Preview</span>
+                                    <span class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-teal-50 text-teal-700 border border-teal-200">● Interativo</span>
+                                </div>
+                                <div class="grid grid-cols-3 gap-1.5 my-1.5">
+                                    <div class="bg-white/95 rounded-lg p-2 border border-slate-200/80 shadow-xs"><div class="text-[9px] font-mono uppercase text-slate-400 truncate">Autuações</div><div class="text-xs font-bold text-slate-800">148</div></div><div class="bg-white/95 rounded-lg p-2 border border-slate-200/80 shadow-xs"><div class="text-[9px] font-mono uppercase text-slate-400 truncate">Recuperado</div><div class="text-xs font-bold text-slate-800">R$ 214k</div></div><div class="bg-white/95 rounded-lg p-2 border border-slate-200/80 shadow-xs"><div class="text-[9px] font-mono uppercase text-slate-400 truncate">Conform.</div><div class="text-xs font-bold text-slate-800">91,8%</div></div>
+                                </div>
+                                <div class="bg-white rounded-lg border border-slate-200/80 p-2 flex items-end gap-1.5 h-16">
+                                    <div class="flex-1 bg-orange-500/80 rounded-t-sm" style="height:62%"></div><div class="flex-1 bg-orange-500/80 rounded-t-sm" style="height:54%"></div><div class="flex-1 bg-orange-500/80 rounded-t-sm" style="height:70%"></div><div class="flex-1 bg-orange-500/80 rounded-t-sm" style="height:48%"></div><div class="flex-1 bg-orange-500/80 rounded-t-sm" style="height:42%"></div><div class="flex-1 bg-orange-500/80 rounded-t-sm" style="height:36%"></div><div class="flex-1 bg-orange-500/80 rounded-t-sm" style="height:29%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-6 flex flex-col flex-grow">
+                            <div class="flex items-start justify-between gap-3 mb-2">
+                                <h4 class="text-xl font-bold text-slate-900">Monitoramento de Multas, Riscos & Auditoria</h4>
+                                <span class="shrink-0 text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-orange-50 text-orange-700 border border-orange-200">
+                                    Demo Web
+                                </span>
+                            </div>
+                            <p class="text-slate-600 text-sm mb-6 flex-grow leading-relaxed">
+                                Fechamento visual do robô RPA de Auditoria ANTT: total de autuações por CNPJ, economia recuperada em defesas, conformidade de piso mínimo, comparativo auditado vs. cobrado e prazos críticos.
+                            </p>
+
+                            <div class="flex flex-wrap gap-2 mb-5">
+                                <span class="text-xs font-mono px-2.5 py-1 rounded-full bg-teal-50 text-teal-700 border border-teal-200">Power BI / Web BI</span><span class="text-xs font-mono px-2.5 py-1 rounded-full bg-orange-50 text-orange-700 border border-orange-200">Python RPA</span><span class="text-xs font-mono px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-200">ANTT & Compliance</span>
+                            </div>
+
+                            <div class="pt-4 border-t border-slate-200 flex items-center justify-between gap-2 text-xs font-mono whitespace-nowrap">
+                                <button onclick="ampliarBI(this)" class="px-3.5 py-2 rounded-lg bg-teal-600 hover:bg-teal-700 text-white transition-colors flex items-center gap-1.5 shadow-sm">
+                                    <i class="fa-solid fa-expand"></i> Abrir Demo Interativa
+                                </button>
+                                <button onclick="ampliarBI(this, 'arquitetura')" class="text-slate-600 hover:text-teal-700 flex items-center gap-1.5 underline decoration-slate-300 hover:decoration-teal-600">
+                                    Arquitetura & SQL <i class="fa-solid fa-layer-group text-[10px]"></i>
+                                </button>
                             </div>
                         </div>
                     </div>
@@ -1202,6 +1531,9 @@
                      class="w-full h-auto max-h-[76vh] object-contain">
             </div>
 
+            <!-- Aba 1C: Demo Interativa Web BI (Chart.js + Filtros ao Vivo) -->
+            <div id="biDemoContainer" class="hidden overflow-y-auto pr-1 py-2"></div>
+
             <!-- Aba 2: Raio-X Técnico / Arquitetura & SQL -->
             <div id="biArquiteturaContainer" class="hidden overflow-y-auto pr-1 py-2"></div>
         </div>
@@ -1308,15 +1640,569 @@
                 ],
                 objetosSql: ["vw_dre_gerencial", "vw_kpis_mensais", "vw_aging_inadimplencia", "vw_orcado_realizado"],
                 ganho: "Fechamento gerencial padronizado direto do banco de dados, sem retrabalho de copiar e colar balancetes."
+            },
+            {
+                resumo: "Painel comercial B2B estruturado em BigQuery / Google Sheets para acompanhar funil de vendas, conversão por etapa, Curva ABC e retenção.",
+                etapas: [
+                    { titulo: "1. Fontes & Extração", detalhe: "Dados de CRM, propostas comerciais e faturamento B2B consolidados via Google Sheets e BigQuery." },
+                    { titulo: "2. Regras de Negócio", detalhe: "Cálculo de taxa de conversão entre etapas do funil, ticket médio, Curva ABC de clientes e churn mensal." },
+                    { titulo: "3. Modelagem Analítica", detalhe: "Tabelas fato de oportunidades/vendas ligadas a dimensões de cliente, vendedor, região e calendário." },
+                    { titulo: "4. Camada Visual", detalhe: "Filtros dinâmicos por região/segmento, gráfico de funil horizontal e acompanhamento de faturamento vs. meta." }
+                ],
+                objetosSql: ["fato_vendas_b2b", "fato_funil_crm", "dim_clientes_abc", "vw_churn_mensal"],
+                ganho: "Visibilidade imediata dos gargalos de conversão no funil e priorização de contas classe A com risco de churn."
+            },
+            {
+                resumo: "Monitoramento de almoxarifado e suprimentos (peças, pneus e insumos) conectado ao SQL para reduzir rupturas e maximizar saving em compras.",
+                etapas: [
+                    { titulo: "1. Fontes & Extração", detalhe: "Movimentações de entrada/saída do almoxarifado, saldo diário, ordens de compra e cadastro de fornecedores." },
+                    { titulo: "2. Regras de Negócio", detalhe: "Cálculo de giro de estoque, cobertura em dias, ponto de pedido, índice de ruptura e saving por cotação." },
+                    { titulo: "3. Modelagem & DAX", detalhe: "Classificação Curva ABC de insumos e matriz de criticidade cruzando lead time do fornecedor vs. estoque." },
+                    { titulo: "4. Camada Visual", detalhe: "Semáforo de criticidade, ranking de top savings e monitoramento de estoque parado." }
+                ],
+                objetosSql: ["fato_movimentacao_estoque", "fato_compras_saving", "dim_itens_abc", "dim_fornecedores"],
+                ganho: "Redução de paradas de frota por falta de peça crítica e visibilidade do saving real obtido nas cotações."
+            },
+            {
+                resumo: "Solução de People Analytics consolidando quadro ativo, turnover voluntário/involuntário, absenteísmo, folha e SLA de recrutamento.",
+                etapas: [
+                    { titulo: "1. Fontes & Extração", detalhe: "Base de colaboradores ativos, movimentações de admissão/desligamento, ponto eletrônico e folha salarial." },
+                    { titulo: "2. Regras de Negócio", detalhe: "Segregação de turnover voluntário vs. involuntário, taxa de absenteísmo e custo de horas extras por centro de custo." },
+                    { titulo: "3. Modelagem & DAX", detalhe: "Star Schema de RH com histórico mensal de headcount e tempo médio de preenchimento de vagas." },
+                    { titulo: "4. Camada Visual", detalhe: "Composição por departamento (Donut), evolução mensal de turnover e tabela de indicadores por área." }
+                ],
+                objetosSql: ["fato_headcount_mensal", "fato_desligamentos", "fato_absenteismo", "dim_departamentos"],
+                ganho: "Apoio à liderança na retenção de talentos, controle de horas extras e redução do tempo de contratação."
+            },
+            {
+                resumo: "Data App de engenharia de manutenção e confiabilidade de frota/ativos com cálculo automatizado de MTBF, MTTR e disponibilidade mecânica.",
+                etapas: [
+                    { titulo: "1. Fontes & Extração", detalhe: "Ordens de Serviço (OS) corretivas e preventivas integradas ao PostgreSQL e leituras de telemetria." },
+                    { titulo: "2. Processamento Python", detalhe: "Cálculo de MTBF (tempo médio entre falhas), MTTR (tempo médio de reparo) e disponibilidade mecânica por frota." },
+                    { titulo: "3. Modelagem Analítica", detalhe: "Visão comparativa de manutenção preventiva vs. corretiva e custo médio por Ordem de Serviço." },
+                    { titulo: "4. Camada Visual", detalhe: "Data App interativo com filtros por tipo de frota (4x2, 6x2, Carreta) e acompanhamento de confiabilidade." }
+                ],
+                objetosSql: ["fato_ordens_servico", "fato_paradas_frota", "dim_ativos_frota", "vw_mtbf_mttr"],
+                ganho: "Migração de manutenção reativa para preventiva/preditiva, elevando disponibilidade mecânica e reduzindo custo/OS."
+            },
+            {
+                resumo: "Painel de Atendimento & Pós-Venda (CX) combinando métricas de suporte (SLA, TMA, FCR, NPS) com análise de sentimento via Agente IA.",
+                etapas: [
+                    { titulo: "1. Fontes & Extração", detalhe: "Base de tickets de suporte omnichannel enriquecida em tempo real por Agente IA via webhook." },
+                    { titulo: "2. Classificação IA", detalhe: "Tagging automático de categoria, urgência e sentimento (positivo, neutro ou crítico) em cada chamado." },
+                    { titulo: "3. Modelagem Analítica", detalhe: "Cálculo de SLA de 1º atendimento, tempo médio de atendimento (TMA), FCR e termômetro NPS." },
+                    { titulo: "4. Camada Visual", detalhe: "Distribuição de sentimento, volume por canal/horário de pico e lista de tickets prioritários." }
+                ],
+                objetosSql: ["fato_tickets_cx", "fato_sentimento_ia", "fato_pesquisas_nps", "dim_canais_suporte"],
+                ganho: "Priorização imediata de clientes detratores e redução do tempo de resposta nos horários de maior demanda."
+            },
+            {
+                resumo: "Dashboard de eficiência industrial (OEE) estruturado sobre os 3 pilares clássicos de manufatura e análise de Pareto de paradas.",
+                etapas: [
+                    { titulo: "1. Fontes & Extração", detalhe: "Apontamentos de produção por turno, linha e máquina processados via Python/CSV e banco relacional." },
+                    { titulo: "2. Regras de Negócio", detalhe: "Cálculo de Disponibilidade, Performance, Qualidade e OEE Geral, além de taxa de refugo por turno." },
+                    { titulo: "3. Modelagem & DAX", detalhe: "Ranqueamento Pareto de motivos de paradas não programadas e comparativo entre turnos." },
+                    { titulo: "4. Camada Visual", detalhe: "Cards dos 3 pilares do OEE, gráfico de Pareto de perdas e acompanhamento por linha produtiva." }
+                ],
+                objetosSql: ["fato_apontamentos_oee", "fato_paradas_producao", "dim_turnos", "dim_motivos_parada"],
+                ganho: "Foco direto nas principais causas de parada (80/20), elevando produtividade por turno e reduzindo refugo."
+            },
+            {
+                resumo: "Camada visual do Robô RPA de Auditoria ANTT para controle de autuações, prazos de defesa, conformidade tarifária e economia recuperada.",
+                etapas: [
+                    { titulo: "1. Fontes & Extração", detalhe: "Logs estruturados dos robôs Python RPA que coletam e leem PDFs de autos de infração ANTT multi-CNPJ." },
+                    { titulo: "2. Regras de Auditoria", detalhe: "Recálculo automático do piso mínimo de frete (KM, eixos, CCD, CC) confrontando valor cobrado vs. auditado." },
+                    { titulo: "3. Modelagem & DAX", detalhe: "Indicadores de total de autuações, taxa de conformidade, economia recuperada e prazos críticos de recurso." },
+                    { titulo: "4. Camada Visual", detalhe: "Comparativo Auditado vs. Cobrado, alerta de prazos críticos e detalhamento por filial/CNPJ." }
+                ],
+                objetosSql: ["fato_multas_antt", "fato_auditoria_tarifas", "dim_cnpjs_filiais", "vw_prazos_defesa"],
+                ganho: "Fechamento ponta a ponta do processo de compliance: zero perda de prazo de defesa e recuperação financeira mensurável."
             }
         ];
 
         let dashboardAtualIdx = 0;
         let dashboardTipoAtual = 'iframe';
+        let demoChartsAtivos = [];
+
+        function destruirDemoCharts() {
+            demoChartsAtivos.forEach(c => {
+                try { c.destroy(); } catch (e) {}
+            });
+            demoChartsAtivos = [];
+        }
+
+        const demosData = {
+            comercial: {
+                filtroLabel: "Região / Carteira",
+                opcoes: {
+                    "Todas as Regiões": {
+                        kpis: [
+                            { titulo: "Faturamento Total", valor: "R$ 2,48M", delta: "+12,4% vs meta", cor: "text-emerald-600" },
+                            { titulo: "Ticket Médio B2B", valor: "R$ 18.450", delta: "+5,1% mês", cor: "text-sky-600" },
+                            { titulo: "Conversão Funil", valor: "24,6%", delta: "+2,3 p.p.", cor: "text-teal-600" },
+                            { titulo: "Churn Mensal", valor: "2,8%", delta: "-0,6 p.p.", cor: "text-emerald-600" }
+                        ],
+                        c1: { titulo: "Faturamento Real vs. Meta (R$ mil)", tipo: "bar", labels: ["Jul", "Ago", "Set", "Out", "Nov", "Dez"], datasets: [
+                            { label: "Realizado", data: [365, 392, 410, 428, 440, 445], backgroundColor: "#0284c7", borderRadius: 6 },
+                            { label: "Meta", data: [360, 380, 395, 410, 420, 425], type: "line", borderColor: "#0f766e", backgroundColor: "#0f766e", tension: 0.3 }
+                        ]},
+                        c2: { titulo: "Funil Comercial (Oportunidades)", tipo: "bar", horizontal: true, labels: ["Leads", "Qualificados", "Proposta", "Negociação", "Fechados"], datasets: [
+                            { label: "Volume", data: [540, 328, 215, 162, 133], backgroundColor: ["#38bdf8", "#0ea5e9", "#0284c7", "#0369a1", "#0d9488"], borderRadius: 6 }
+                        ]},
+                        tabelaCols: ["Cliente (Curva ABC)", "Classe", "Faturamento", "Retenção"],
+                        tabelaRows: [
+                            ["Rede Sul Varejo", "Classe A", "R$ 412.000", "98% • Ativo"],
+                            ["Indústria Araucária", "Classe A", "R$ 348.500", "96% • Ativo"],
+                            ["Distribuidora Campos", "Classe B", "R$ 196.200", "89% • Atenção"],
+                            ["Mercadão RMC", "Classe B", "R$ 164.800", "94% • Ativo"]
+                        ]
+                    },
+                    "Sul (PR / SC / RS)": {
+                        kpis: [
+                            { titulo: "Faturamento Sul", valor: "R$ 1,52M", delta: "+15,1% vs meta", cor: "text-emerald-600" },
+                            { titulo: "Ticket Médio B2B", valor: "R$ 20.120", delta: "+6,8% mês", cor: "text-sky-600" },
+                            { titulo: "Conversão Funil", valor: "27,4%", delta: "+3,1 p.p.", cor: "text-teal-600" },
+                            { titulo: "Churn Mensal", valor: "2,1%", delta: "-0,9 p.p.", cor: "text-emerald-600" }
+                        ],
+                        c1: { titulo: "Faturamento Sul vs. Meta (R$ mil)", tipo: "bar", labels: ["Jul", "Ago", "Set", "Out", "Nov", "Dez"], datasets: [
+                            { label: "Realizado", data: [220, 240, 252, 260, 272, 276], backgroundColor: "#0284c7", borderRadius: 6 },
+                            { label: "Meta", data: [215, 225, 235, 245, 250, 255], type: "line", borderColor: "#0f766e", backgroundColor: "#0f766e", tension: 0.3 }
+                        ]},
+                        c2: { titulo: "Funil Comercial Sul", tipo: "bar", horizontal: true, labels: ["Leads", "Qualificados", "Proposta", "Negociação", "Fechados"], datasets: [
+                            { label: "Volume", data: [310, 204, 138, 102, 85], backgroundColor: ["#38bdf8", "#0ea5e9", "#0284c7", "#0369a1", "#0d9488"], borderRadius: 6 }
+                        ]},
+                        tabelaCols: ["Cliente (Curva ABC)", "Classe", "Faturamento", "Retenção"],
+                        tabelaRows: [
+                            ["Rede Sul Varejo (Curitiba)", "Classe A", "R$ 412.000", "98% • Ativo"],
+                            ["Indústria Araucária", "Classe A", "R$ 348.500", "96% • Ativo"],
+                            ["Mercadão RMC (SJP)", "Classe B", "R$ 164.800", "94% • Ativo"]
+                        ]
+                    },
+                    "Sudeste (SP / MG)": {
+                        kpis: [
+                            { titulo: "Faturamento Sudeste", valor: "R$ 960k", delta: "+8,2% vs meta", cor: "text-emerald-600" },
+                            { titulo: "Ticket Médio B2B", valor: "R$ 16.300", delta: "+2,9% mês", cor: "text-sky-600" },
+                            { titulo: "Conversão Funil", valor: "20,9%", delta: "+1,1 p.p.", cor: "text-teal-600" },
+                            { titulo: "Churn Mensal", valor: "3,7%", delta: "-0,2 p.p.", cor: "text-amber-600" }
+                        ],
+                        c1: { titulo: "Faturamento Sudeste vs. Meta (R$ mil)", tipo: "bar", labels: ["Jul", "Ago", "Set", "Out", "Nov", "Dez"], datasets: [
+                            { label: "Realizado", data: [145, 152, 158, 168, 168, 169], backgroundColor: "#0284c7", borderRadius: 6 },
+                            { label: "Meta", data: [145, 155, 160, 165, 170, 170], type: "line", borderColor: "#0f766e", backgroundColor: "#0f766e", tension: 0.3 }
+                        ]},
+                        c2: { titulo: "Funil Comercial Sudeste", tipo: "bar", horizontal: true, labels: ["Leads", "Qualificados", "Proposta", "Negociação", "Fechados"], datasets: [
+                            { label: "Volume", data: [230, 124, 77, 60, 48], backgroundColor: ["#38bdf8", "#0ea5e9", "#0284c7", "#0369a1", "#0d9488"], borderRadius: 6 }
+                        ]},
+                        tabelaCols: ["Cliente (Curva ABC)", "Classe", "Faturamento", "Retenção"],
+                        tabelaRows: [
+                            ["Logística Paulista", "Classe A", "R$ 245.000", "93% • Ativo"],
+                            ["Distribuidora Campos", "Classe B", "R$ 196.200", "89% • Atenção"],
+                            ["Atacado Minas Sul", "Classe B", "R$ 142.000", "91% • Ativo"]
+                        ]
+                    }
+                }
+            },
+            estoque: {
+                filtroLabel: "Grupo de Insumos",
+                opcoes: {
+                    "Todos os Insumos": {
+                        kpis: [
+                            { titulo: "Giro de Estoque", valor: "6,4x", delta: "+0,8x anual", cor: "text-cyan-600" },
+                            { titulo: "Cobertura Média", valor: "28 dias", delta: "Meta: 25-30d", cor: "text-teal-600" },
+                            { titulo: "Índice de Ruptura", valor: "2,1%", delta: "-1,4 p.p.", cor: "text-emerald-600" },
+                            { titulo: "Saving em Compras", valor: "R$ 184k", delta: "7,4% economia", cor: "text-emerald-600" }
+                        ],
+                        c1: { titulo: "Valor em Estoque por Curva ABC (R$ mil)", tipo: "bar", labels: ["Pneus", "Filtros & Óleo", "Freios", "Elétrica", "Suspensão", "Outros"], datasets: [
+                            { label: "Estoque Atual", data: [420, 215, 180, 110, 145, 78], backgroundColor: "#0891b2", borderRadius: 6 }
+                        ]},
+                        c2: { titulo: "Evolução de Saving (R$ mil) vs. Ruptura (%)", tipo: "line", labels: ["Jul", "Ago", "Set", "Out", "Nov", "Dez"], datasets: [
+                            { label: "Saving (R$ mil)", data: [22, 26, 31, 33, 35, 37], borderColor: "#0d9488", backgroundColor: "rgba(13,148,136,0.15)", fill: true, tension: 0.3 },
+                            { label: "Ruptura (%)", data: [4.2, 3.8, 3.1, 2.7, 2.4, 2.1], borderColor: "#f59e0b", tension: 0.3 }
+                        ]},
+                        tabelaCols: ["Insumo", "Curva", "Cobertura", "Status"],
+                        tabelaRows: [
+                            ["Pneu 295/80 R22.5 Tração", "Classe A", "14 dias", "Atenção • Cotar"],
+                            ["Kit Filtro Diesel Euro 6", "Classe A", "31 dias", "Normal"],
+                            ["Pastilha de Freio Dianteira", "Classe B", "9 dias", "Crítico • Ruptura"],
+                            ["Óleo Sintético 15W40 (200L)", "Classe A", "27 dias", "Normal"]
+                        ]
+                    },
+                    "Pneus & Rodagem": {
+                        kpis: [
+                            { titulo: "Giro Pneus", valor: "5,2x", delta: "+0,5x anual", cor: "text-cyan-600" },
+                            { titulo: "Cobertura Média", valor: "21 dias", delta: "Ponto pedido: 18d", cor: "text-amber-600" },
+                            { titulo: "Índice de Ruptura", valor: "1,6%", delta: "-1,1 p.p.", cor: "text-emerald-600" },
+                            { titulo: "Saving Pneus", valor: "R$ 92k", delta: "8,1% economia", cor: "text-emerald-600" }
+                        ],
+                        c1: { titulo: "Estoque por Medida (Unidades)", tipo: "bar", labels: ["295/80 Tração", "295/80 Liso", "275/80 Direcional", "Recapados"], datasets: [
+                            { label: "Unidades", data: [64, 52, 38, 46], backgroundColor: "#0891b2", borderRadius: 6 }
+                        ]},
+                        c2: { titulo: "Saving Mensal Pneus (R$ mil)", tipo: "line", labels: ["Jul", "Ago", "Set", "Out", "Nov", "Dez"], datasets: [
+                            { label: "Saving (R$ mil)", data: [12, 14, 15, 16, 17, 18], borderColor: "#0d9488", backgroundColor: "rgba(13,148,136,0.15)", fill: true, tension: 0.3 }
+                        ]},
+                        tabelaCols: ["Insumo", "Curva", "Cobertura", "Status"],
+                        tabelaRows: [
+                            ["Pneu 295/80 R22.5 Tração", "Classe A", "14 dias", "Atenção • Cotar"],
+                            ["Pneu 295/80 R22.5 Liso", "Classe A", "26 dias", "Normal"],
+                            ["Recapagem Banda Borracha", "Classe B", "22 dias", "Normal"]
+                        ]
+                    },
+                    "Peças & Manutenção": {
+                        kpis: [
+                            { titulo: "Giro Peças", valor: "7,3x", delta: "+1,1x anual", cor: "text-cyan-600" },
+                            { titulo: "Cobertura Média", valor: "32 dias", delta: "Meta: 30d", cor: "text-teal-600" },
+                            { titulo: "Índice de Ruptura", valor: "2,5%", delta: "-1,6 p.p.", cor: "text-emerald-600" },
+                            { titulo: "Saving Peças", valor: "R$ 92k", delta: "6,8% economia", cor: "text-emerald-600" }
+                        ],
+                        c1: { titulo: "Valor em Estoque Peças (R$ mil)", tipo: "bar", labels: ["Filtros & Óleo", "Freios", "Suspensão", "Elétrica"], datasets: [
+                            { label: "Estoque Atual", data: [215, 180, 145, 110], backgroundColor: "#0e7490", borderRadius: 6 }
+                        ]},
+                        c2: { titulo: "Ruptura Mensal Peças (%)", tipo: "line", labels: ["Jul", "Ago", "Set", "Out", "Nov", "Dez"], datasets: [
+                            { label: "Ruptura (%)", data: [4.8, 4.1, 3.5, 3.0, 2.8, 2.5], borderColor: "#f59e0b", tension: 0.3 }
+                        ]},
+                        tabelaCols: ["Insumo", "Curva", "Cobertura", "Status"],
+                        tabelaRows: [
+                            ["Pastilha de Freio Dianteira", "Classe B", "9 dias", "Crítico • Ruptura"],
+                            ["Kit Filtro Diesel Euro 6", "Classe A", "31 dias", "Normal"],
+                            ["Sensor ABS Eixo Traseiro", "Classe C", "19 dias", "Normal"]
+                        ]
+                    }
+                }
+            },
+            rh: {
+                filtroLabel: "Unidade",
+                opcoes: {
+                    "Empresa Consolidada": {
+                        kpis: [
+                            { titulo: "Headcount Ativo", valor: "412", delta: "+18 no ano", cor: "text-violet-600" },
+                            { titulo: "Turnover Geral", valor: "3,1%", delta: "-0,7 p.p.", cor: "text-emerald-600" },
+                            { titulo: "Absenteísmo", valor: "2,4%", delta: "Meta <= 3,0%", cor: "text-teal-600" },
+                            { titulo: "Tempo Médio Vaga", valor: "21 dias", delta: "-5 dias", cor: "text-emerald-600" }
+                        ],
+                        c1: { titulo: "Composição por Departamento", tipo: "doughnut", labels: ["Operações / Frota", "Logística", "Manutenção", "Comercial", "Adm / Fin"], datasets: [
+                            { data: [185, 92, 54, 43, 38], backgroundColor: ["#7c3aed", "#0d9488", "#2563eb", "#f59e0b", "#64748b"] }
+                        ]},
+                        c2: { titulo: "Evolução Mensal Turnover & Absenteísmo (%)", tipo: "line", labels: ["Jul", "Ago", "Set", "Out", "Nov", "Dez"], datasets: [
+                            { label: "Turnover (%)", data: [3.9, 3.7, 3.5, 3.3, 3.2, 3.1], borderColor: "#7c3aed", tension: 0.3 },
+                            { label: "Absenteísmo (%)", data: [2.9, 2.8, 2.6, 2.5, 2.5, 2.4], borderColor: "#0d9488", tension: 0.3 }
+                        ]},
+                        tabelaCols: ["Departamento", "Headcount", "Turnover", "Horas Extras"],
+                        tabelaRows: [
+                            ["Operações / Frota", "185", "3,6%", "4,1% folha"],
+                            ["Logística & Armazém", "92", "3,2%", "3,5% folha"],
+                            ["Manutenção", "54", "2,4%", "2,8% folha"],
+                            ["Administrativo & BI", "38", "1,8%", "0,9% folha"]
+                        ]
+                    },
+                    "Matriz Curitiba": {
+                        kpis: [
+                            { titulo: "Headcount Matriz", valor: "268", delta: "+11 no ano", cor: "text-violet-600" },
+                            { titulo: "Turnover Matriz", valor: "2,7%", delta: "-0,9 p.p.", cor: "text-emerald-600" },
+                            { titulo: "Absenteísmo", valor: "2,1%", delta: "Dentro da meta", cor: "text-teal-600" },
+                            { titulo: "Tempo Médio Vaga", valor: "19 dias", delta: "-6 dias", cor: "text-emerald-600" }
+                        ],
+                        c1: { titulo: "Departamentos — Matriz", tipo: "doughnut", labels: ["Operações / Frota", "Logística", "Manutenção", "Comercial", "Adm / Fin"], datasets: [
+                            { data: [112, 58, 36, 30, 32], backgroundColor: ["#7c3aed", "#0d9488", "#2563eb", "#f59e0b", "#64748b"] }
+                        ]},
+                        c2: { titulo: "Turnover Mensal Matriz (%)", tipo: "line", labels: ["Jul", "Ago", "Set", "Out", "Nov", "Dez"], datasets: [
+                            { label: "Turnover (%)", data: [3.4, 3.2, 3.0, 2.9, 2.8, 2.7], borderColor: "#7c3aed", tension: 0.3 }
+                        ]},
+                        tabelaCols: ["Departamento", "Headcount", "Turnover", "Horas Extras"],
+                        tabelaRows: [
+                            ["Operações / Frota", "112", "3,1%", "3,6% folha"],
+                            ["Logística & Armazém", "58", "2,8%", "3,0% folha"],
+                            ["Administrativo & BI", "32", "1,5%", "0,8% folha"]
+                        ]
+                    }
+                }
+            },
+            mtbf: {
+                filtroLabel: "Tipo de Frota",
+                opcoes: {
+                    "Toda a Frota": {
+                        kpis: [
+                            { titulo: "Disponibilidade Mec.", valor: "94,6%", delta: "+2,1 p.p.", cor: "text-emerald-600" },
+                            { titulo: "MTBF Médio", valor: "318 h", delta: "+34 h", cor: "text-indigo-600" },
+                            { titulo: "MTTR Médio", valor: "4,2 h", delta: "-1,1 h", cor: "text-emerald-600" },
+                            { titulo: "Custo Médio / OS", valor: "R$ 1.840", delta: "-8,5%", cor: "text-teal-600" }
+                        ],
+                        c1: { titulo: "OS Preventivas vs. Corretivas", tipo: "bar", labels: ["Jul", "Ago", "Set", "Out", "Nov", "Dez"], datasets: [
+                            { label: "Preventivas", data: [52, 56, 61, 64, 68, 72], backgroundColor: "#0d9488", borderRadius: 6 },
+                            { label: "Corretivas", data: [34, 31, 28, 25, 22, 19], backgroundColor: "#f59e0b", borderRadius: 6 }
+                        ]},
+                        c2: { titulo: "Evolução MTBF (horas entre falhas)", tipo: "line", labels: ["Jul", "Ago", "Set", "Out", "Nov", "Dez"], datasets: [
+                            { label: "MTBF (h)", data: [270, 282, 291, 302, 310, 318], borderColor: "#4f46e5", backgroundColor: "rgba(79,70,229,0.14)", fill: true, tension: 0.3 }
+                        ]},
+                        tabelaCols: ["Ativo / Grupo", "Disponibilidade", "MTBF", "MTTR"],
+                        tabelaRows: [
+                            ["Cavalo Mecânico 4x2", "95,8%", "342 h", "3,8 h"],
+                            ["Cavalo Mecânico 6x2", "93,9%", "298 h", "4,6 h"],
+                            ["Semirreboque / Carreta", "96,2%", "410 h", "3,1 h"],
+                            ["VUC / Entrega Urbana", "92,5%", "256 h", "4,9 h"]
+                        ]
+                    },
+                    "Cavalos 6x2": {
+                        kpis: [
+                            { titulo: "Disponibilidade 6x2", valor: "93,9%", delta: "+1,8 p.p.", cor: "text-emerald-600" },
+                            { titulo: "MTBF 6x2", valor: "298 h", delta: "+26 h", cor: "text-indigo-600" },
+                            { titulo: "MTTR 6x2", valor: "4,6 h", delta: "-0,9 h", cor: "text-emerald-600" },
+                            { titulo: "Custo Médio / OS", valor: "R$ 2.190", delta: "-6,2%", cor: "text-teal-600" }
+                        ],
+                        c1: { titulo: "OS 6x2 — Preventiva vs. Corretiva", tipo: "bar", labels: ["Jul", "Ago", "Set", "Out", "Nov", "Dez"], datasets: [
+                            { label: "Preventivas", data: [24, 26, 28, 30, 31, 33], backgroundColor: "#0d9488", borderRadius: 6 },
+                            { label: "Corretivas", data: [18, 16, 15, 13, 12, 10], backgroundColor: "#f59e0b", borderRadius: 6 }
+                        ]},
+                        c2: { titulo: "Evolução MTBF 6x2 (h)", tipo: "line", labels: ["Jul", "Ago", "Set", "Out", "Nov", "Dez"], datasets: [
+                            { label: "MTBF (h)", data: [258, 266, 274, 282, 290, 298], borderColor: "#4f46e5", backgroundColor: "rgba(79,70,229,0.14)", fill: true, tension: 0.3 }
+                        ]},
+                        tabelaCols: ["Placa / Subfrota", "Disponibilidade", "MTBF", "Status"],
+                        tabelaRows: [
+                            ["ABC-4E21 (6x2)", "95,1%", "325 h", "Em operação"],
+                            ["RMC-8H19 (6x2)", "91,4%", "264 h", "Preventiva <1k km"],
+                            ["PRX-2J04 (6x2)", "94,8%", "310 h", "Em operação"]
+                        ]
+                    }
+                }
+            },
+            cx: {
+                filtroLabel: "Canal de Atendimento",
+                opcoes: {
+                    "Todos os Canais": {
+                        kpis: [
+                            { titulo: "Volume Chamados", valor: "3.240", delta: "+9,2% mês", cor: "text-purple-600" },
+                            { titulo: "SLA 1º Atendimento", valor: "93,4%", delta: "Meta >= 90%", cor: "text-emerald-600" },
+                            { titulo: "FCR (1º Contato)", valor: "79,5%", delta: "+4,2 p.p.", cor: "text-teal-600" },
+                            { titulo: "NPS Geral", valor: "+68", delta: "Zona Qualidade", cor: "text-emerald-600" }
+                        ],
+                        c1: { titulo: "Sentimento Classificado por IA", tipo: "doughnut", labels: ["Positivo", "Neutro", "Crítico / Urgente"], datasets: [
+                            { data: [58, 29, 13], backgroundColor: ["#10b981", "#94a3b8", "#ef4444"] }
+                        ]},
+                        c2: { titulo: "Volume de Tickets por Faixa Horária", tipo: "bar", labels: ["08h", "10h", "12h", "14h", "16h", "18h"], datasets: [
+                            { label: "Chamados", data: [410, 680, 490, 640, 590, 430], backgroundColor: "#9333ea", borderRadius: 6 }
+                        ]},
+                        tabelaCols: ["Canal", "Volume", "SLA", "Sentimento Crítico"],
+                        tabelaRows: [
+                            ["WhatsApp / Chat", "1.480", "95,2%", "11%"],
+                            ["E-mail / Portal", "980", "91,8%", "15%"],
+                            ["Telefone / Torre", "780", "92,1%", "14%"]
+                        ]
+                    },
+                    "WhatsApp / Chat": {
+                        kpis: [
+                            { titulo: "Volume Chat", valor: "1.480", delta: "45,6% do total", cor: "text-purple-600" },
+                            { titulo: "SLA 1º Atendimento", valor: "95,2%", delta: "+3,1 p.p.", cor: "text-emerald-600" },
+                            { titulo: "TMA Médio", valor: "6m 40s", delta: "-1m 10s", cor: "text-teal-600" },
+                            { titulo: "NPS Chat", valor: "+72", delta: "Excelente", cor: "text-emerald-600" }
+                        ],
+                        c1: { titulo: "Sentimento IA — Chat", tipo: "doughnut", labels: ["Positivo", "Neutro", "Crítico / Urgente"], datasets: [
+                            { data: [63, 26, 11], backgroundColor: ["#10b981", "#94a3b8", "#ef4444"] }
+                        ]},
+                        c2: { titulo: "Tickets Chat por Horário", tipo: "bar", labels: ["08h", "10h", "12h", "14h", "16h", "18h"], datasets: [
+                            { label: "Chamados", data: [190, 320, 210, 305, 275, 180], backgroundColor: "#9333ea", borderRadius: 6 }
+                        ]},
+                        tabelaCols: ["Categoria IA", "Volume", "FCR", "Prioridade"],
+                        tabelaRows: [
+                            ["Rastreamento de Entrega", "620", "86%", "Normal"],
+                            ["Divergência NF / Frete", "410", "74%", "Alta"],
+                            ["Reclamação Atraso", "162", "68%", "Crítica • IA"]
+                        ]
+                    }
+                }
+            },
+            oee: {
+                filtroLabel: "Turno Produtivo",
+                opcoes: {
+                    "Todos os Turnos": {
+                        kpis: [
+                            { titulo: "OEE Geral", valor: "78,4%", delta: "+3,6 p.p.", cor: "text-amber-600" },
+                            { titulo: "Disponibilidade", valor: "89,2%", delta: "Pilar 1", cor: "text-teal-600" },
+                            { titulo: "Performance", valor: "90,1%", delta: "Pilar 2", cor: "text-blue-600" },
+                            { titulo: "Qualidade", valor: "97,6%", delta: "Refugo 2,4%", cor: "text-emerald-600" }
+                        ],
+                        c1: { titulo: "Os 3 Pilares do OEE (%)", tipo: "bar", labels: ["Disponibilidade", "Performance", "Qualidade", "OEE Final"], datasets: [
+                            { label: "%", data: [89.2, 90.1, 97.6, 78.4], backgroundColor: ["#0d9488", "#2563eb", "#10b981", "#d97706"], borderRadius: 6 }
+                        ]},
+                        c2: { titulo: "Pareto de Paradas Não Programadas (min)", tipo: "bar", horizontal: true, labels: ["Setup / Troca", "Falha Mecânica", "Falta Insumo", "Microparadas", "Ajuste Qualidade"], datasets: [
+                            { label: "Minutos", data: [420, 310, 195, 140, 85], backgroundColor: "#f59e0b", borderRadius: 6 }
+                        ]},
+                        tabelaCols: ["Turno", "OEE", "Produtividade", "Refugo"],
+                        tabelaRows: [
+                            ["1º Turno (Manhã)", "81,2%", "1.420 un/h", "2,0%"],
+                            ["2º Turno (Tarde)", "78,6%", "1.365 un/h", "2,4%"],
+                            ["3º Turno (Noite)", "75,1%", "1.290 un/h", "2,9%"]
+                        ]
+                    },
+                    "1º Turno (Manhã)": {
+                        kpis: [
+                            { titulo: "OEE 1º Turno", valor: "81,2%", delta: "Melhor turno", cor: "text-emerald-600" },
+                            { titulo: "Disponibilidade", valor: "91,0%", delta: "+1,8 p.p.", cor: "text-teal-600" },
+                            { titulo: "Performance", valor: "91,1%", delta: "+1,0 p.p.", cor: "text-blue-600" },
+                            { titulo: "Qualidade", valor: "98,0%", delta: "Refugo 2,0%", cor: "text-emerald-600" }
+                        ],
+                        c1: { titulo: "Pilares OEE — 1º Turno (%)", tipo: "bar", labels: ["Disponibilidade", "Performance", "Qualidade", "OEE Final"], datasets: [
+                            { label: "%", data: [91.0, 91.1, 98.0, 81.2], backgroundColor: ["#0d9488", "#2563eb", "#10b981", "#d97706"], borderRadius: 6 }
+                        ]},
+                        c2: { titulo: "Pareto de Paradas — 1º Turno (min)", tipo: "bar", horizontal: true, labels: ["Setup / Troca", "Falha Mecânica", "Falta Insumo", "Microparadas"], datasets: [
+                            { label: "Minutos", data: [130, 88, 52, 40], backgroundColor: "#f59e0b", borderRadius: 6 }
+                        ]},
+                        tabelaCols: ["Linha", "OEE", "Produtividade", "Status"],
+                        tabelaRows: [
+                            ["Linha A — Envase", "83,4%", "1.490 un/h", "Acima da Meta"],
+                            ["Linha B — Embalagem", "79,1%", "1.350 un/h", "Na Meta"]
+                        ]
+                    }
+                }
+            },
+            auditoria: {
+                filtroLabel: "Unidade / CNPJ",
+                opcoes: {
+                    "Grupo Consolidado (Multi-CNPJ)": {
+                        kpis: [
+                            { titulo: "Total Autuações", valor: "148", delta: "100% auditadas RPA", cor: "text-orange-600" },
+                            { titulo: "Economia Recuperada", valor: "R$ 214k", delta: "Defesas deferidas", cor: "text-emerald-600" },
+                            { titulo: "Taxa Conformidade", valor: "91,8%", delta: "+6,4 p.p.", cor: "text-teal-600" },
+                            { titulo: "Prazos Críticos (<5d)", valor: "4", delta: "Monitorados", cor: "text-amber-600" }
+                        ],
+                        c1: { titulo: "Valor Cobrado vs. Auditado ANTT (R$ mil)", tipo: "bar", labels: ["Jul", "Ago", "Set", "Out", "Nov", "Dez"], datasets: [
+                            { label: "Cobrado Inicial", data: [84, 79, 92, 71, 66, 58], backgroundColor: "#f97316", borderRadius: 6 },
+                            { label: "Auditado / Devido", data: [48, 44, 51, 38, 34, 29], backgroundColor: "#0d9488", borderRadius: 6 }
+                        ]},
+                        c2: { titulo: "Status das Autuações Auditadas", tipo: "doughnut", labels: ["Defesa Deferida", "Em Análise", "Prazo Crítico", "Pago / Conformidade"], datasets: [
+                            { data: [64, 42, 4, 38], backgroundColor: ["#10b981", "#3b82f6", "#ef4444", "#94a3b8"] }
+                        ]},
+                        tabelaCols: ["Auto / Filial", "Divergência RPA", "Valor Auto", "Prazo"],
+                        tabelaRows: [
+                            ["Auto #89501 • Matriz PR", "Piso recalculado (-38%)", "R$ 4.820", "3 dias • Crítico"],
+                            ["Auto #89504 • Filial SC", "Eixos divergentes no PDF", "R$ 3.650", "4 dias • Crítico"],
+                            ["Auto #89488 • Filial SP", "Tarifa CCD/CC incorreta", "R$ 5.140", "12 dias • Em defesa"],
+                            ["Auto #89412 • Matriz PR", "Defesa deferida integral", "R$ 4.290", "Encerrado ✓"]
+                        ]
+                    },
+                    "Matriz PR": {
+                        kpis: [
+                            { titulo: "Autuações Matriz", valor: "62", delta: "Auditadas via RPA", cor: "text-orange-600" },
+                            { titulo: "Economia Matriz", valor: "R$ 98k", delta: "Defesas deferidas", cor: "text-emerald-600" },
+                            { titulo: "Taxa Conformidade", valor: "93,5%", delta: "+7,1 p.p.", cor: "text-teal-600" },
+                            { titulo: "Prazos Críticos", valor: "1", delta: "Ação em curso", cor: "text-amber-600" }
+                        ],
+                        c1: { titulo: "Cobrado vs. Auditado — Matriz PR (R$ mil)", tipo: "bar", labels: ["Jul", "Ago", "Set", "Out", "Nov", "Dez"], datasets: [
+                            { label: "Cobrado Inicial", data: [38, 34, 40, 31, 28, 24], backgroundColor: "#f97316", borderRadius: 6 },
+                            { label: "Auditado / Devido", data: [21, 18, 22, 16, 14, 12], backgroundColor: "#0d9488", borderRadius: 6 }
+                        ]},
+                        c2: { titulo: "Status — Matriz PR", tipo: "doughnut", labels: ["Defesa Deferida", "Em Análise", "Prazo Crítico", "Encerrado"], datasets: [
+                            { data: [29, 17, 1, 15], backgroundColor: ["#10b981", "#3b82f6", "#ef4444", "#94a3b8"] }
+                        ]},
+                        tabelaCols: ["Auto / Filial", "Divergência RPA", "Valor Auto", "Prazo"],
+                        tabelaRows: [
+                            ["Auto #89501 • Matriz PR", "Piso recalculado (-38%)", "R$ 4.820", "3 dias • Crítico"],
+                            ["Auto #89412 • Matriz PR", "Defesa deferida integral", "R$ 4.290", "Encerrado ✓"]
+                        ]
+                    }
+                }
+            }
+        };
+
+        function renderizarDemoBI(demoKey, filtroSelecionado) {
+            const cfg = demosData[demoKey];
+            const container = document.getElementById('biDemoContainer');
+            if (!cfg || !container) return;
+
+            const nomesFiltros = Object.keys(cfg.opcoes);
+            const filtroAtivo = filtroSelecionado && cfg.opcoes[filtroSelecionado] ? filtroSelecionado : nomesFiltros[0];
+            const dados = cfg.opcoes[filtroAtivo];
+
+            destruirDemoCharts();
+
+            container.innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-50 border border-slate-200 rounded-xl p-3.5 mb-4">
+                    <div class="flex items-center gap-2 text-xs font-mono text-slate-600">
+                        <i class="fa-solid fa-sliders text-teal-600"></i>
+                        <span>Demo Interativa Web (dados simulados do roadmap)</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <label class="text-xs font-mono text-slate-500">${cfg.filtroLabel}:</label>
+                        <select onchange="renderizarDemoBI('${demoKey}', this.value)" class="text-xs font-mono bg-white border border-slate-300 rounded-lg px-3 py-1.5 text-slate-800 focus:outline-none focus:border-teal-600">
+                            ${nomesFiltros.map(op => `<option value="${op}" ${op === filtroAtivo ? 'selected' : ''}>${op}</option>`).join('')}
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
+                    ${dados.kpis.map(k => `
+                        <div class="bg-white border border-slate-200 rounded-xl p-3.5 shadow-xs">
+                            <div class="text-[11px] font-mono text-slate-500 uppercase tracking-wide">${k.titulo}</div>
+                            <div class="text-xl md:text-2xl font-bold text-slate-900 mt-1">${k.valor}</div>
+                            <div class="text-[11px] font-mono ${k.cor} mt-1">${k.delta}</div>
+                        </div>
+                    `).join('')}
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-4">
+                    <div class="bg-white border border-slate-200 rounded-xl p-4">
+                        <h4 class="text-xs font-mono uppercase text-slate-500 font-semibold mb-3">${dados.c1.titulo}</h4>
+                        <div class="relative h-60"><canvas id="demoChart1"></canvas></div>
+                    </div>
+                    <div class="bg-white border border-slate-200 rounded-xl p-4">
+                        <h4 class="text-xs font-mono uppercase text-slate-500 font-semibold mb-3">${dados.c2.titulo}</h4>
+                        <div class="relative h-60"><canvas id="demoChart2"></canvas></div>
+                    </div>
+                </div>
+
+                <div class="bg-white border border-slate-200 rounded-xl overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-slate-50 border-b border-slate-200 font-mono text-slate-500 uppercase">
+                                <tr>
+                                    ${dados.tabelaCols.map(c => `<th class="px-4 py-2.5">${c}</th>`).join('')}
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100 text-slate-700">
+                                ${dados.tabelaRows.map(row => `
+                                    <tr class="hover:bg-slate-50/70">
+                                        ${row.map((cell, i) => `<td class="px-4 py-2.5 ${i === 0 ? 'font-semibold text-slate-900' : 'font-mono'}">${cell}</td>`).join('')}
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            `;
+
+            if (typeof Chart !== 'undefined') {
+                const buildChart = (canvasId, spec) => {
+                    const ctx = document.getElementById(canvasId);
+                    if (!ctx) return;
+                    const opts = {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { position: 'bottom', labels: { boxWidth: 12, font: { family: 'Inter', size: 11 } } }
+                        }
+                    };
+                    if (spec.tipo !== 'doughnut') {
+                        opts.scales = {
+                            x: { grid: { display: false }, ticks: { font: { size: 11 } } },
+                            y: { grid: { color: '#f1f5f9' }, ticks: { font: { size: 11 } } }
+                        };
+                    }
+                    if (spec.horizontal) {
+                        opts.indexAxis = 'y';
+                    }
+                    const chart = new Chart(ctx, {
+                        type: spec.tipo,
+                        data: { labels: spec.labels, datasets: spec.datasets },
+                        options: opts
+                    });
+                    demoChartsAtivos.push(chart);
+                };
+                buildChart('demoChart1', dados.c1);
+                buildChart('demoChart2', dados.c2);
+            }
+        }
 
         function alternarAbaBI(aba) {
             const iframeContainer = document.getElementById('biIframeContainer');
             const imagemContainer = document.getElementById('biImagemContainer');
+            const demoContainer = document.getElementById('biDemoContainer');
             const arqContainer = document.getElementById('biArquiteturaContainer');
             const btnPainel = document.getElementById('tabBtnPainel');
             const btnArq = document.getElementById('tabBtnArquitetura');
@@ -1325,6 +2211,7 @@
             iframeContainer.classList.add('hidden');
             imagemContainer.classList.add('hidden');
             imagemContainer.classList.remove('flex');
+            demoContainer.classList.add('hidden');
             arqContainer.classList.add('hidden');
 
             if (aba === 'arquitetura') {
@@ -1337,6 +2224,8 @@
             } else {
                 if (dashboardTipoAtual === 'iframe') {
                     iframeContainer.classList.remove('hidden');
+                } else if (dashboardTipoAtual === 'demo') {
+                    demoContainer.classList.remove('hidden');
                 } else {
                     imagemContainer.classList.remove('hidden');
                     imagemContainer.classList.add('flex');
@@ -1503,11 +2392,12 @@
             carrossel.scrollBy({ left: direcao * deslocamento, behavior: 'smooth' });
         }
 
-        function ampliarBI(botao) {
+        function ampliarBI(botao, abaInicial = 'painel') {
             const card = botao.closest('.project-card');
             const todosCards = Array.from(document.querySelectorAll('#biCarousel .bi-slide'));
             dashboardAtualIdx = Math.max(0, todosCards.indexOf(card));
 
+            const demoKey = card.getAttribute('data-demo-key');
             const iframeCapa = card.querySelector('iframe');
             const imgCapa = card.querySelector('img');
             const titulo = card.querySelector('h4').textContent.trim();
@@ -1518,12 +2408,21 @@
             document.getElementById('biModalTitulo').textContent = titulo;
             renderizarArquiteturaBI(dashboardAtualIdx);
 
-            if (iframeCapa) {
+            if (demoKey && demosData[demoKey]) {
+                dashboardTipoAtual = 'demo';
+                subtitulo.textContent = "Filtre os dados ao vivo ou consulte a Arquitetura & SQL ao lado";
+                linkExterno.classList.add('hidden');
+                linkExterno.classList.remove('flex');
+            } else if (iframeCapa) {
                 dashboardTipoAtual = 'iframe';
                 document.getElementById('biIframe').src = iframeCapa.src;
                 subtitulo.textContent = "Navegue pelas páginas ou veja a Arquitetura & SQL ao lado";
-                linkExterno.href = iframeCapa.src;
-                linkExterno.innerHTML = 'Abrir no Power BI <i class="fa-solid fa-arrow-up-right-from-square"></i>';
+                const extUrl = card.getAttribute('data-external-url') || iframeCapa.src;
+                const extLabel = card.getAttribute('data-external-label') || 'Abrir no Power BI';
+                linkExterno.href = extUrl;
+                linkExterno.innerHTML = `${extLabel} <i class="fa-solid fa-arrow-up-right-from-square"></i>`;
+                linkExterno.classList.remove('hidden');
+                linkExterno.classList.add('flex');
             } else if (imgCapa) {
                 dashboardTipoAtual = 'imagem';
                 document.getElementById('biModalImagem').src = imgCapa.src;
@@ -1531,15 +2430,21 @@
                 subtitulo.textContent = "Visualização em alta resolução ou veja a Arquitetura & SQL ao lado";
                 linkExterno.href = imgCapa.src;
                 linkExterno.innerHTML = 'Abrir imagem original <i class="fa-solid fa-arrow-up-right-from-square"></i>';
+                linkExterno.classList.remove('hidden');
+                linkExterno.classList.add('flex');
             } else {
                 return;
             }
 
-            alternarAbaBI('painel');
+            alternarAbaBI(abaInicial);
 
             const modal = document.getElementById('biModal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
+
+            if (demoKey && demosData[demoKey]) {
+                renderizarDemoBI(demoKey);
+            }
         }
 
         function abrirBINovaAba(botao) {
@@ -1551,6 +2456,7 @@
         }
 
         function fecharBIModal() {
+            destruirDemoCharts();
             const modal = document.getElementById('biModal');
             modal.classList.add('hidden');
             modal.classList.remove('flex');
@@ -2829,3 +3735,4 @@
     })();
     </script>
 </body>
+</html>
