@@ -209,29 +209,67 @@
                         </button>
 
                         <div id="dropdownDashboards" class="nav-dropdown-menu hidden absolute left-0 sm:left-1/2 sm:-translate-x-1/2 mt-2 w-72 sm:w-80 bg-white border border-slate-200 rounded-xl shadow-xl py-2 z-50 text-left">
-                            <div class="px-3.5 py-1.5 text-[10px] font-mono uppercase tracking-wider text-slate-400">
-                                Dashboards & Visualização
+                            <!-- Seletor Por Ferramenta | Por Setor -->
+                            <div class="px-3 pb-2 mb-1 border-b border-slate-100">
+                                <div class="grid grid-cols-2 gap-1 bg-slate-100 p-1 rounded-lg text-[11px] font-mono">
+                                    <button id="dash-tab-ferramenta" onclick="alternarModoMenu(event, 'dash', 'ferramenta')" class="py-1 px-2 rounded-md bg-white text-teal-700 font-semibold shadow-sm transition-all">
+                                        Por Ferramenta
+                                    </button>
+                                    <button id="dash-tab-setor" onclick="alternarModoMenu(event, 'dash', 'setor')" class="py-1 px-2 rounded-md text-slate-500 hover:text-slate-800 transition-all">
+                                        Por Setor
+                                    </button>
+                                </div>
                             </div>
 
-                            <button onclick="irParaDashboard(0)" class="w-full text-left px-3.5 py-2.5 text-xs text-slate-700 hover:bg-teal-50 hover:text-teal-700 flex items-center justify-between gap-2 transition-colors">
-                                <span class="font-medium truncate">Abastecimento, Telemetria e Frota</span>
-                                <span class="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-teal-50 text-teal-700 border border-teal-200">Power BI</span>
-                            </button>
+                            <!-- Visão: Por Ferramenta -->
+                            <div id="dash-por-ferramenta">
+                                <div class="px-3.5 pt-1.5 pb-1 text-[10px] font-mono uppercase tracking-wider text-slate-400">Power BI</div>
+                                <button onclick="irParaDashboard(0)" class="w-full text-left px-3.5 py-2 text-xs text-slate-700 hover:bg-teal-50 hover:text-teal-700 flex items-center justify-between gap-2 transition-colors">
+                                    <span class="font-medium truncate">Abastecimento, Telemetria e Frota</span>
+                                    <span class="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200">Frota</span>
+                                </button>
+                                <button onclick="irParaDashboard(1)" class="w-full text-left px-3.5 py-2 text-xs text-slate-700 hover:bg-teal-50 hover:text-teal-700 flex items-center justify-between gap-2 transition-colors">
+                                    <span class="font-medium truncate">Painel Logístico 360º (OTIF & Fretes)</span>
+                                    <span class="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200">Logística</span>
+                                </button>
 
-                            <button onclick="irParaDashboard(1)" class="w-full text-left px-3.5 py-2.5 text-xs text-slate-700 hover:bg-teal-50 hover:text-teal-700 flex items-center justify-between gap-2 transition-colors">
-                                <span class="font-medium truncate">Painel Logístico 360º (OTIF & Fretes)</span>
-                                <span class="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-teal-50 text-teal-700 border border-teal-200">Power BI</span>
-                            </button>
+                                <div class="px-3.5 pt-2.5 pb-1 text-[10px] font-mono uppercase tracking-wider text-slate-400">Excel + SQL</div>
+                                <button onclick="irParaDashboard(2)" class="w-full text-left px-3.5 py-2 text-xs text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 flex items-center justify-between gap-2 transition-colors">
+                                    <span class="font-medium truncate">DRE Gerencial, Margem & Caixa</span>
+                                    <span class="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200">Financeiro</span>
+                                </button>
 
-                            <button onclick="irParaDashboard(2)" class="w-full text-left px-3.5 py-2.5 text-xs text-slate-700 hover:bg-teal-50 hover:text-teal-700 flex items-center justify-between gap-2 transition-colors">
-                                <span class="font-medium truncate">DRE Gerencial, Margem & Caixa</span>
-                                <span class="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">Excel</span>
-                            </button>
+                                <div class="px-3.5 pt-2.5 pb-1 text-[10px] font-mono uppercase tracking-wider text-slate-400">Streamlit / Python</div>
+                                <button onclick="irParaDashboard(3)" class="w-full text-left px-3.5 py-2 text-xs text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 flex items-center justify-between gap-2 transition-colors">
+                                    <span class="font-medium truncate">Confiabilidade de Frota (MTBF / MTTR)</span>
+                                    <span class="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200">Manutenção</span>
+                                </button>
+                            </div>
 
-                            <button onclick="irParaDashboard(3)" class="w-full text-left px-3.5 py-2.5 text-xs text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 flex items-center justify-between gap-2 transition-colors">
-                                <span class="font-medium truncate">Confiabilidade de Frota (MTBF / MTTR)</span>
-                                <span class="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200">Streamlit</span>
-                            </button>
+                            <!-- Visão: Por Setor -->
+                            <div id="dash-por-setor" class="hidden">
+                                <div class="px-3.5 pt-1.5 pb-1 text-[10px] font-mono uppercase tracking-wider text-slate-400">Frota & Manutenção</div>
+                                <button onclick="irParaDashboard(0)" class="w-full text-left px-3.5 py-2 text-xs text-slate-700 hover:bg-teal-50 hover:text-teal-700 flex items-center justify-between gap-2 transition-colors">
+                                    <span class="font-medium truncate">Abastecimento, Telemetria e Frota</span>
+                                    <span class="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-teal-50 text-teal-700 border border-teal-200">Power BI</span>
+                                </button>
+                                <button onclick="irParaDashboard(3)" class="w-full text-left px-3.5 py-2 text-xs text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 flex items-center justify-between gap-2 transition-colors">
+                                    <span class="font-medium truncate">Confiabilidade de Frota (MTBF / MTTR)</span>
+                                    <span class="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200">Streamlit</span>
+                                </button>
+
+                                <div class="px-3.5 pt-2.5 pb-1 text-[10px] font-mono uppercase tracking-wider text-slate-400">Logística & Supply Chain</div>
+                                <button onclick="irParaDashboard(1)" class="w-full text-left px-3.5 py-2 text-xs text-slate-700 hover:bg-teal-50 hover:text-teal-700 flex items-center justify-between gap-2 transition-colors">
+                                    <span class="font-medium truncate">Painel Logístico 360º (OTIF & Fretes)</span>
+                                    <span class="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-teal-50 text-teal-700 border border-teal-200">Power BI</span>
+                                </button>
+
+                                <div class="px-3.5 pt-2.5 pb-1 text-[10px] font-mono uppercase tracking-wider text-slate-400">Financeiro</div>
+                                <button onclick="irParaDashboard(2)" class="w-full text-left px-3.5 py-2 text-xs text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 flex items-center justify-between gap-2 transition-colors">
+                                    <span class="font-medium truncate">DRE Gerencial, Margem & Caixa</span>
+                                    <span class="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">Excel</span>
+                                </button>
+                            </div>
 
                             <div class="my-1.5 border-t border-slate-100"></div>
 
@@ -247,60 +285,118 @@
                             Automações <i class="fa-solid fa-chevron-down text-[9px] sm:text-[10px]"></i>
                         </button>
 
-                        <div id="dropdownAutomacoes" class="nav-dropdown-menu hidden absolute right-0 sm:left-1/2 sm:right-auto sm:-translate-x-1/2 mt-2 w-72 sm:w-80 bg-white border border-slate-200 rounded-xl shadow-xl py-2 z-50 text-left">
-                            <div class="px-3.5 py-1.5 text-[10px] font-mono uppercase tracking-wider text-slate-400">
-                                Automações & Simulações
+                        <div id="dropdownAutomacoes" class="nav-dropdown-menu hidden absolute right-0 sm:left-1/2 sm:right-auto sm:-translate-x-1/2 mt-2 w-72 sm:w-80 max-h-[78vh] overflow-y-auto bg-white border border-slate-200 rounded-xl shadow-xl pb-2 z-50 text-left">
+                            <!-- Seletor Por Ferramenta | Por Setor -->
+                            <div class="sticky top-0 bg-white px-3 pt-2.5 pb-2 mb-1 border-b border-slate-100 z-10">
+                                <div class="grid grid-cols-2 gap-1 bg-slate-100 p-1 rounded-lg text-[11px] font-mono">
+                                    <button id="auto-tab-ferramenta" onclick="alternarModoMenu(event, 'auto', 'ferramenta')" class="py-1 px-2 rounded-md bg-white text-purple-700 font-semibold shadow-sm transition-all">
+                                        Por Ferramenta
+                                    </button>
+                                    <button id="auto-tab-setor" onclick="alternarModoMenu(event, 'auto', 'setor')" class="py-1 px-2 rounded-md text-slate-500 hover:text-slate-800 transition-all">
+                                        Por Setor
+                                    </button>
+                                </div>
                             </div>
 
-                            <button onclick="irParaAutomacao('pipeline')" class="w-full text-left px-3.5 py-2.5 text-xs text-slate-700 hover:bg-amber-50 hover:text-amber-700 flex items-center justify-between gap-2 transition-colors">
-                                <span class="font-medium truncate">Abastecimento & Telemetria</span>
-                                <span class="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-200">Python</span>
-                            </button>
+                            <!-- Visão: Por Ferramenta -->
+                            <div id="auto-por-ferramenta">
+                                <div class="px-3.5 pt-1.5 pb-1 text-[10px] font-mono uppercase tracking-wider text-slate-400">Agentes IA</div>
+                                <button onclick="irParaAutomacao('sdr')" class="w-full text-left px-3.5 py-2 text-xs text-slate-700 hover:bg-violet-50 hover:text-violet-700 flex items-center justify-between gap-2 transition-colors">
+                                    <span class="font-medium truncate">Agente SDR de Qualificação de Leads</span>
+                                    <span class="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200">Comercial</span>
+                                </button>
+                                <button onclick="irParaAutomacao('cobranca')" class="w-full text-left px-3.5 py-2 text-xs text-slate-700 hover:bg-violet-50 hover:text-violet-700 flex items-center justify-between gap-2 transition-colors">
+                                    <span class="font-medium truncate">Conciliação Bancária & Cobrança</span>
+                                    <span class="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200">Financeiro</span>
+                                </button>
+                                <button onclick="irParaAutomacao('rh')" class="w-full text-left px-3.5 py-2 text-xs text-slate-700 hover:bg-violet-50 hover:text-violet-700 flex items-center justify-between gap-2 transition-colors">
+                                    <span class="font-medium truncate">Triagem Inteligente de Currículos</span>
+                                    <span class="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200">RH</span>
+                                </button>
+                                <button onclick="irParaAutomacao('tickets')" class="w-full text-left px-3.5 py-2 text-xs text-slate-700 hover:bg-violet-50 hover:text-violet-700 flex items-center justify-between gap-2 transition-colors">
+                                    <span class="font-medium truncate">Agente Triador de Tickets & Sentimento</span>
+                                    <span class="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200">CX</span>
+                                </button>
 
-                            <button onclick="irParaAutomacao('antt')" class="w-full text-left px-3.5 py-2.5 text-xs text-slate-700 hover:bg-orange-50 hover:text-orange-700 flex items-center justify-between gap-2 transition-colors">
-                                <span class="font-medium truncate">Robô de Multas & Auditoria ANTT</span>
-                                <span class="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-orange-50 text-orange-700 border border-orange-200">RPA</span>
-                            </button>
+                                <div class="px-3.5 pt-2.5 pb-1 text-[10px] font-mono uppercase tracking-wider text-slate-400">n8n</div>
+                                <button onclick="irParaAutomacao('n8n')" class="w-full text-left px-3.5 py-2 text-xs text-slate-700 hover:bg-pink-50 hover:text-pink-700 flex items-center justify-between gap-2 transition-colors">
+                                    <span class="font-medium truncate">Relatório de Custo Operacional</span>
+                                    <span class="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200">Operações</span>
+                                </button>
+                                <button onclick="irParaAutomacao('otif')" class="w-full text-left px-3.5 py-2 text-xs text-slate-700 hover:bg-teal-50 hover:text-teal-700 flex items-center justify-between gap-2 transition-colors">
+                                    <span class="font-medium truncate">Rastreador Proativo de Atrasos (OTIF)</span>
+                                    <span class="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200">Logística</span>
+                                </button>
 
-                            <button onclick="irParaAutomacao('n8n')" class="w-full text-left px-3.5 py-2.5 text-xs text-slate-700 hover:bg-pink-50 hover:text-pink-700 flex items-center justify-between gap-2 transition-colors">
-                                <span class="font-medium truncate">Relatório de Custo Operacional</span>
-                                <span class="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-pink-50 text-pink-700 border border-pink-200">n8n</span>
-                            </button>
+                                <div class="px-3.5 pt-2.5 pb-1 text-[10px] font-mono uppercase tracking-wider text-slate-400">Python & RPA</div>
+                                <button onclick="irParaAutomacao('pipeline')" class="w-full text-left px-3.5 py-2 text-xs text-slate-700 hover:bg-amber-50 hover:text-amber-700 flex items-center justify-between gap-2 transition-colors">
+                                    <span class="font-medium truncate">Abastecimento & Telemetria</span>
+                                    <span class="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200">Frota</span>
+                                </button>
+                                <button onclick="irParaAutomacao('antt')" class="w-full text-left px-3.5 py-2 text-xs text-slate-700 hover:bg-orange-50 hover:text-orange-700 flex items-center justify-between gap-2 transition-colors">
+                                    <span class="font-medium truncate">Robô de Multas & Auditoria ANTT</span>
+                                    <span class="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200">Compliance</span>
+                                </button>
+                                <button onclick="irParaAutomacao('ruptura')" class="w-full text-left px-3.5 py-2 text-xs text-slate-700 hover:bg-cyan-50 hover:text-cyan-700 flex items-center justify-between gap-2 transition-colors">
+                                    <span class="font-medium truncate">Monitor de Ruptura & Cotação</span>
+                                    <span class="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200">Compras</span>
+                                </button>
+                                <button onclick="irParaAutomacao('os_preditiva')" class="w-full text-left px-3.5 py-2 text-xs text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 flex items-center justify-between gap-2 transition-colors">
+                                    <span class="font-medium truncate">Abertura Preditiva de OS</span>
+                                    <span class="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200">Manutenção</span>
+                                </button>
+                            </div>
 
-                            <button onclick="irParaAutomacao('otif')" class="w-full text-left px-3.5 py-2.5 text-xs text-slate-700 hover:bg-teal-50 hover:text-teal-700 flex items-center justify-between gap-2 transition-colors">
-                                <span class="font-medium truncate">Rastreador Proativo de Atrasos (OTIF)</span>
-                                <span class="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-teal-50 text-teal-700 border border-teal-200">n8n</span>
-                            </button>
+                            <!-- Visão: Por Setor -->
+                            <div id="auto-por-setor" class="hidden">
+                                <div class="px-3.5 pt-1.5 pb-1 text-[10px] font-mono uppercase tracking-wider text-slate-400">Logística & Frota</div>
+                                <button onclick="irParaAutomacao('pipeline')" class="w-full text-left px-3.5 py-2 text-xs text-slate-700 hover:bg-amber-50 hover:text-amber-700 flex items-center justify-between gap-2 transition-colors">
+                                    <span class="font-medium truncate">Abastecimento & Telemetria</span>
+                                    <span class="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-200">Python</span>
+                                </button>
+                                <button onclick="irParaAutomacao('otif')" class="w-full text-left px-3.5 py-2 text-xs text-slate-700 hover:bg-teal-50 hover:text-teal-700 flex items-center justify-between gap-2 transition-colors">
+                                    <span class="font-medium truncate">Rastreador Proativo de Atrasos (OTIF)</span>
+                                    <span class="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-teal-50 text-teal-700 border border-teal-200">n8n</span>
+                                </button>
+                                <button onclick="irParaAutomacao('os_preditiva')" class="w-full text-left px-3.5 py-2 text-xs text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 flex items-center justify-between gap-2 transition-colors">
+                                    <span class="font-medium truncate">Abertura Preditiva de OS</span>
+                                    <span class="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200">Python/n8n</span>
+                                </button>
+                                <button onclick="irParaAutomacao('antt')" class="w-full text-left px-3.5 py-2 text-xs text-slate-700 hover:bg-orange-50 hover:text-orange-700 flex items-center justify-between gap-2 transition-colors">
+                                    <span class="font-medium truncate">Robô de Multas & Auditoria ANTT</span>
+                                    <span class="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-orange-50 text-orange-700 border border-orange-200">RPA</span>
+                                </button>
 
-                            <button onclick="irParaAutomacao('sdr')" class="w-full text-left px-3.5 py-2.5 text-xs text-slate-700 hover:bg-violet-50 hover:text-violet-700 flex items-center justify-between gap-2 transition-colors">
-                                <span class="font-medium truncate">Agente SDR de Qualificação de Leads</span>
-                                <span class="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-violet-50 text-violet-700 border border-violet-200">Agente IA</span>
-                            </button>
+                                <div class="px-3.5 pt-2.5 pb-1 text-[10px] font-mono uppercase tracking-wider text-slate-400">Financeiro & Compras</div>
+                                <button onclick="irParaAutomacao('cobranca')" class="w-full text-left px-3.5 py-2 text-xs text-slate-700 hover:bg-violet-50 hover:text-violet-700 flex items-center justify-between gap-2 transition-colors">
+                                    <span class="font-medium truncate">Conciliação Bancária & Cobrança</span>
+                                    <span class="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-violet-50 text-violet-700 border border-violet-200">Agente IA</span>
+                                </button>
+                                <button onclick="irParaAutomacao('ruptura')" class="w-full text-left px-3.5 py-2 text-xs text-slate-700 hover:bg-cyan-50 hover:text-cyan-700 flex items-center justify-between gap-2 transition-colors">
+                                    <span class="font-medium truncate">Monitor de Ruptura & Cotação</span>
+                                    <span class="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-cyan-50 text-cyan-700 border border-cyan-200">Python/n8n</span>
+                                </button>
+                                <button onclick="irParaAutomacao('n8n')" class="w-full text-left px-3.5 py-2 text-xs text-slate-700 hover:bg-pink-50 hover:text-pink-700 flex items-center justify-between gap-2 transition-colors">
+                                    <span class="font-medium truncate">Relatório de Custo Operacional</span>
+                                    <span class="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-pink-50 text-pink-700 border border-pink-200">n8n</span>
+                                </button>
 
-                            <button onclick="irParaAutomacao('cobranca')" class="w-full text-left px-3.5 py-2.5 text-xs text-slate-700 hover:bg-violet-50 hover:text-violet-700 flex items-center justify-between gap-2 transition-colors">
-                                <span class="font-medium truncate">Conciliação Bancária & Agente de Cobrança</span>
-                                <span class="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-violet-50 text-violet-700 border border-violet-200">Agente IA</span>
-                            </button>
+                                <div class="px-3.5 pt-2.5 pb-1 text-[10px] font-mono uppercase tracking-wider text-slate-400">Comercial & Atendimento</div>
+                                <button onclick="irParaAutomacao('sdr')" class="w-full text-left px-3.5 py-2 text-xs text-slate-700 hover:bg-violet-50 hover:text-violet-700 flex items-center justify-between gap-2 transition-colors">
+                                    <span class="font-medium truncate">Agente SDR de Qualificação de Leads</span>
+                                    <span class="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-violet-50 text-violet-700 border border-violet-200">Agente IA</span>
+                                </button>
+                                <button onclick="irParaAutomacao('tickets')" class="w-full text-left px-3.5 py-2 text-xs text-slate-700 hover:bg-violet-50 hover:text-violet-700 flex items-center justify-between gap-2 transition-colors">
+                                    <span class="font-medium truncate">Agente Triador de Tickets & Sentimento</span>
+                                    <span class="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-violet-50 text-violet-700 border border-violet-200">Agente IA</span>
+                                </button>
 
-                            <button onclick="irParaAutomacao('ruptura')" class="w-full text-left px-3.5 py-2.5 text-xs text-slate-700 hover:bg-cyan-50 hover:text-cyan-700 flex items-center justify-between gap-2 transition-colors">
-                                <span class="font-medium truncate">Monitor de Ruptura & Cotação</span>
-                                <span class="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-cyan-50 text-cyan-700 border border-cyan-200">Python/n8n</span>
-                            </button>
-
-                            <button onclick="irParaAutomacao('rh')" class="w-full text-left px-3.5 py-2.5 text-xs text-slate-700 hover:bg-violet-50 hover:text-violet-700 flex items-center justify-between gap-2 transition-colors">
-                                <span class="font-medium truncate">Triagem Inteligente de Currículos</span>
-                                <span class="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-violet-50 text-violet-700 border border-violet-200">Agente IA</span>
-                            </button>
-
-                            <button onclick="irParaAutomacao('os_preditiva')" class="w-full text-left px-3.5 py-2.5 text-xs text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 flex items-center justify-between gap-2 transition-colors">
-                                <span class="font-medium truncate">Abertura Preditiva de OS</span>
-                                <span class="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200">Python/n8n</span>
-                            </button>
-
-                            <button onclick="irParaAutomacao('tickets')" class="w-full text-left px-3.5 py-2.5 text-xs text-slate-700 hover:bg-violet-50 hover:text-violet-700 flex items-center justify-between gap-2 transition-colors">
-                                <span class="font-medium truncate">Agente Triador de Tickets & Sentimento</span>
-                                <span class="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-violet-50 text-violet-700 border border-violet-200">Agente IA</span>
-                            </button>
+                                <div class="px-3.5 pt-2.5 pb-1 text-[10px] font-mono uppercase tracking-wider text-slate-400">Pessoas & RH</div>
+                                <button onclick="irParaAutomacao('rh')" class="w-full text-left px-3.5 py-2 text-xs text-slate-700 hover:bg-violet-50 hover:text-violet-700 flex items-center justify-between gap-2 transition-colors">
+                                    <span class="font-medium truncate">Triagem Inteligente de Currículos</span>
+                                    <span class="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-violet-50 text-violet-700 border border-violet-200">Agente IA</span>
+                                </button>
+                            </div>
 
                             <div class="my-1.5 border-t border-slate-100"></div>
 
@@ -1490,6 +1586,35 @@
             fecharTodosDropdowns();
             if (estavaOculto) {
                 menuAlvo.classList.remove('hidden');
+            }
+        }
+
+        function alternarModoMenu(event, grupo, modo) {
+            event.stopPropagation();
+            const elFerr = document.getElementById(`${grupo}-por-ferramenta`);
+            const elSetor = document.getElementById(`${grupo}-por-setor`);
+            const tabFerr = document.getElementById(`${grupo}-tab-ferramenta`);
+            const tabSetor = document.getElementById(`${grupo}-tab-setor`);
+            const activeText = grupo === 'auto' ? 'text-purple-700' : 'text-teal-700';
+
+            if (!elFerr || !elSetor || !tabFerr || !tabSetor) return;
+
+            if (modo === 'setor') {
+                elFerr.classList.add('hidden');
+                elSetor.classList.remove('hidden');
+
+                tabSetor.classList.add('bg-white', activeText, 'font-semibold', 'shadow-sm');
+                tabSetor.classList.remove('text-slate-500');
+                tabFerr.classList.remove('bg-white', activeText, 'font-semibold', 'shadow-sm');
+                tabFerr.classList.add('text-slate-500');
+            } else {
+                elSetor.classList.add('hidden');
+                elFerr.classList.remove('hidden');
+
+                tabFerr.classList.add('bg-white', activeText, 'font-semibold', 'shadow-sm');
+                tabFerr.classList.remove('text-slate-500');
+                tabSetor.classList.remove('bg-white', activeText, 'font-semibold', 'shadow-sm');
+                tabSetor.classList.add('text-slate-500');
             }
         }
 
