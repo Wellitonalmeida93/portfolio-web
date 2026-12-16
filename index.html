@@ -191,259 +191,193 @@
         ::-webkit-scrollbar-thumb:hover {
             background: #94a3b8; 
         }
+
+        /* Transição suave para filtros de cards */
+        .filter-pill {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .filter-pill.active-teal {
+            background-color: #0f172a;
+            color: #ffffff;
+            border-color: #0f172a;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
+        }
+        .filter-pill.active-purple {
+            background-color: #0f172a;
+            color: #ffffff;
+            border-color: #0f172a;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
+        }
+        @keyframes fadeCardIn {
+            from { opacity: 0; transform: translateY(8px) scale(0.99); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .card-fade-in {
+            animation: fadeCardIn 0.28s ease-out forwards;
+        }
     </style>
 </head>
 <body class="antialiased selection:bg-teal-600 selection:text-white">
 
     <!-- Navigation -->
-    <nav class="fixed w-full z-40 bg-white/85 backdrop-blur-md border-b border-slate-200">
-        <div class="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-center h-16">
-                <div class="flex items-center space-x-1 sm:space-x-6">
-                    <a href="#home" class="text-slate-600 hover:text-teal-600 px-2 sm:px-3 py-2 rounded-md text-xs sm:text-sm font-medium transition-colors">Início</a>
-                    
-                    <!-- Menu Dashboards com Lista Suspensa -->
-                    <div class="relative nav-dropdown-wrapper">
-                        <button onclick="toggleMenuDropdown(event, 'dropdownDashboards')" class="text-slate-600 hover:text-teal-600 px-2 sm:px-3 py-2 rounded-md text-xs sm:text-sm font-medium transition-colors flex items-center gap-1">
-                            Dashboards <i class="fa-solid fa-chevron-down text-[9px] sm:text-[10px]"></i>
-                        </button>
-
-                        <div id="dropdownDashboards" class="nav-dropdown-menu hidden absolute left-0 sm:left-1/2 sm:-translate-x-1/2 mt-2 w-72 sm:w-80 bg-white border border-slate-200 rounded-xl shadow-xl py-2 z-50 text-left">
-                            <!-- Seletor Por Ferramenta | Por Setor -->
-                            <div class="px-3 pb-2 mb-1 border-b border-slate-100">
-                                <div class="grid grid-cols-2 gap-1 bg-slate-100 p-1 rounded-lg text-[11px] font-mono">
-                                    <button id="dash-tab-ferramenta" onclick="alternarModoMenu(event, 'dash', 'ferramenta')" class="py-1 px-2 rounded-md bg-white text-teal-700 font-semibold shadow-sm transition-all">
-                                        Por Ferramenta
-                                    </button>
-                                    <button id="dash-tab-setor" onclick="alternarModoMenu(event, 'dash', 'setor')" class="py-1 px-2 rounded-md text-slate-500 hover:text-slate-800 transition-all">
-                                        Por Setor
-                                    </button>
-                                </div>
-                            </div>
-
-                            <!-- Visão: Por Ferramenta -->
-                            <div id="dash-por-ferramenta">
-                                <div class="px-3.5 pt-1.5 pb-1 text-[10px] font-mono uppercase tracking-wider text-slate-400">Power BI</div>
-                                <button onclick="irParaDashboard(0)" class="w-full text-left px-3.5 py-2 text-xs text-slate-700 hover:bg-teal-50 hover:text-teal-700 flex items-center justify-between gap-2 transition-colors">
-                                    <span class="font-medium truncate">Abastecimento, Telemetria e Frota</span>
-                                    <span class="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200">Frota</span>
-                                </button>
-                                <button onclick="irParaDashboard(1)" class="w-full text-left px-3.5 py-2 text-xs text-slate-700 hover:bg-teal-50 hover:text-teal-700 flex items-center justify-between gap-2 transition-colors">
-                                    <span class="font-medium truncate">Painel Logístico 360º (OTIF & Fretes)</span>
-                                    <span class="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200">Logística</span>
-                                </button>
-
-                                <div class="px-3.5 pt-2.5 pb-1 text-[10px] font-mono uppercase tracking-wider text-slate-400">Excel + SQL</div>
-                                <button onclick="irParaDashboard(2)" class="w-full text-left px-3.5 py-2 text-xs text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 flex items-center justify-between gap-2 transition-colors">
-                                    <span class="font-medium truncate">DRE Gerencial, Margem & Caixa</span>
-                                    <span class="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200">Financeiro</span>
-                                </button>
-
-                                <div class="px-3.5 pt-2.5 pb-1 text-[10px] font-mono uppercase tracking-wider text-slate-400">Streamlit / Python</div>
-                                <button onclick="irParaDashboard(3)" class="w-full text-left px-3.5 py-2 text-xs text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 flex items-center justify-between gap-2 transition-colors">
-                                    <span class="font-medium truncate">Confiabilidade de Frota (MTBF / MTTR)</span>
-                                    <span class="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200">Manutenção</span>
-                                </button>
-                            </div>
-
-                            <!-- Visão: Por Setor -->
-                            <div id="dash-por-setor" class="hidden">
-                                <div class="px-3.5 pt-1.5 pb-1 text-[10px] font-mono uppercase tracking-wider text-slate-400">Frota & Manutenção</div>
-                                <button onclick="irParaDashboard(0)" class="w-full text-left px-3.5 py-2 text-xs text-slate-700 hover:bg-teal-50 hover:text-teal-700 flex items-center justify-between gap-2 transition-colors">
-                                    <span class="font-medium truncate">Abastecimento, Telemetria e Frota</span>
-                                    <span class="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-teal-50 text-teal-700 border border-teal-200">Power BI</span>
-                                </button>
-                                <button onclick="irParaDashboard(3)" class="w-full text-left px-3.5 py-2 text-xs text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 flex items-center justify-between gap-2 transition-colors">
-                                    <span class="font-medium truncate">Confiabilidade de Frota (MTBF / MTTR)</span>
-                                    <span class="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200">Streamlit</span>
-                                </button>
-
-                                <div class="px-3.5 pt-2.5 pb-1 text-[10px] font-mono uppercase tracking-wider text-slate-400">Logística & Supply Chain</div>
-                                <button onclick="irParaDashboard(1)" class="w-full text-left px-3.5 py-2 text-xs text-slate-700 hover:bg-teal-50 hover:text-teal-700 flex items-center justify-between gap-2 transition-colors">
-                                    <span class="font-medium truncate">Painel Logístico 360º (OTIF & Fretes)</span>
-                                    <span class="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-teal-50 text-teal-700 border border-teal-200">Power BI</span>
-                                </button>
-
-                                <div class="px-3.5 pt-2.5 pb-1 text-[10px] font-mono uppercase tracking-wider text-slate-400">Financeiro</div>
-                                <button onclick="irParaDashboard(2)" class="w-full text-left px-3.5 py-2 text-xs text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 flex items-center justify-between gap-2 transition-colors">
-                                    <span class="font-medium truncate">DRE Gerencial, Margem & Caixa</span>
-                                    <span class="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">Excel</span>
-                                </button>
-                            </div>
-
-                            <div class="my-1.5 border-t border-slate-100"></div>
-
-                            <a href="#dashboards-section" onclick="fecharTodosDropdowns()" class="block px-3.5 py-2 text-xs font-mono text-teal-600 hover:bg-slate-50 transition-colors">
-                                Ver todos os dashboards →
-                            </a>
-                        </div>
+    <nav class="fixed w-full z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/90 shadow-xs">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Brand / Logo -->
+                <a href="#home" class="hidden md:flex items-center gap-2.5 group">
+                    <div class="w-9 h-9 rounded-xl bg-slate-900 group-hover:bg-teal-600 text-white font-bold text-xs tracking-tight flex items-center justify-center transition-colors shadow-xs">
+                        WA
                     </div>
-
-                    <!-- Menu Automações com Lista Suspensa -->
-                    <div class="relative nav-dropdown-wrapper">
-                        <button onclick="toggleMenuDropdown(event, 'dropdownAutomacoes')" class="text-slate-600 hover:text-teal-600 px-2 sm:px-3 py-2 rounded-md text-xs sm:text-sm font-medium transition-colors flex items-center gap-1">
-                            Automações <i class="fa-solid fa-chevron-down text-[9px] sm:text-[10px]"></i>
-                        </button>
-
-                        <div id="dropdownAutomacoes" class="nav-dropdown-menu hidden absolute right-0 sm:left-1/2 sm:right-auto sm:-translate-x-1/2 mt-2 w-72 sm:w-80 max-h-[78vh] overflow-y-auto bg-white border border-slate-200 rounded-xl shadow-xl pb-2 z-50 text-left">
-                            <!-- Seletor Por Ferramenta | Por Setor -->
-                            <div class="sticky top-0 bg-white px-3 pt-2.5 pb-2 mb-1 border-b border-slate-100 z-10">
-                                <div class="grid grid-cols-2 gap-1 bg-slate-100 p-1 rounded-lg text-[11px] font-mono">
-                                    <button id="auto-tab-ferramenta" onclick="alternarModoMenu(event, 'auto', 'ferramenta')" class="py-1 px-2 rounded-md bg-white text-purple-700 font-semibold shadow-sm transition-all">
-                                        Por Ferramenta
-                                    </button>
-                                    <button id="auto-tab-setor" onclick="alternarModoMenu(event, 'auto', 'setor')" class="py-1 px-2 rounded-md text-slate-500 hover:text-slate-800 transition-all">
-                                        Por Setor
-                                    </button>
-                                </div>
-                            </div>
-
-                            <!-- Visão: Por Ferramenta -->
-                            <div id="auto-por-ferramenta">
-                                <div class="px-3.5 pt-1.5 pb-1 text-[10px] font-mono uppercase tracking-wider text-slate-400">Agentes IA</div>
-                                <button onclick="irParaAutomacao('sdr')" class="w-full text-left px-3.5 py-2 text-xs text-slate-700 hover:bg-violet-50 hover:text-violet-700 flex items-center justify-between gap-2 transition-colors">
-                                    <span class="font-medium truncate">Agente SDR de Qualificação de Leads</span>
-                                    <span class="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200">Comercial</span>
-                                </button>
-                                <button onclick="irParaAutomacao('cobranca')" class="w-full text-left px-3.5 py-2 text-xs text-slate-700 hover:bg-violet-50 hover:text-violet-700 flex items-center justify-between gap-2 transition-colors">
-                                    <span class="font-medium truncate">Conciliação Bancária & Cobrança</span>
-                                    <span class="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200">Financeiro</span>
-                                </button>
-                                <button onclick="irParaAutomacao('rh')" class="w-full text-left px-3.5 py-2 text-xs text-slate-700 hover:bg-violet-50 hover:text-violet-700 flex items-center justify-between gap-2 transition-colors">
-                                    <span class="font-medium truncate">Triagem Inteligente de Currículos</span>
-                                    <span class="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200">RH</span>
-                                </button>
-                                <button onclick="irParaAutomacao('tickets')" class="w-full text-left px-3.5 py-2 text-xs text-slate-700 hover:bg-violet-50 hover:text-violet-700 flex items-center justify-between gap-2 transition-colors">
-                                    <span class="font-medium truncate">Agente Triador de Tickets & Sentimento</span>
-                                    <span class="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200">CX</span>
-                                </button>
-
-                                <div class="px-3.5 pt-2.5 pb-1 text-[10px] font-mono uppercase tracking-wider text-slate-400">n8n</div>
-                                <button onclick="irParaAutomacao('n8n')" class="w-full text-left px-3.5 py-2 text-xs text-slate-700 hover:bg-pink-50 hover:text-pink-700 flex items-center justify-between gap-2 transition-colors">
-                                    <span class="font-medium truncate">Relatório de Custo Operacional</span>
-                                    <span class="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200">Operações</span>
-                                </button>
-                                <button onclick="irParaAutomacao('otif')" class="w-full text-left px-3.5 py-2 text-xs text-slate-700 hover:bg-teal-50 hover:text-teal-700 flex items-center justify-between gap-2 transition-colors">
-                                    <span class="font-medium truncate">Rastreador Proativo de Atrasos (OTIF)</span>
-                                    <span class="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200">Logística</span>
-                                </button>
-
-                                <div class="px-3.5 pt-2.5 pb-1 text-[10px] font-mono uppercase tracking-wider text-slate-400">Python & RPA</div>
-                                <button onclick="irParaAutomacao('pipeline')" class="w-full text-left px-3.5 py-2 text-xs text-slate-700 hover:bg-amber-50 hover:text-amber-700 flex items-center justify-between gap-2 transition-colors">
-                                    <span class="font-medium truncate">Abastecimento & Telemetria</span>
-                                    <span class="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200">Frota</span>
-                                </button>
-                                <button onclick="irParaAutomacao('antt')" class="w-full text-left px-3.5 py-2 text-xs text-slate-700 hover:bg-orange-50 hover:text-orange-700 flex items-center justify-between gap-2 transition-colors">
-                                    <span class="font-medium truncate">Robô de Multas & Auditoria ANTT</span>
-                                    <span class="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200">Compliance</span>
-                                </button>
-                                <button onclick="irParaAutomacao('ruptura')" class="w-full text-left px-3.5 py-2 text-xs text-slate-700 hover:bg-cyan-50 hover:text-cyan-700 flex items-center justify-between gap-2 transition-colors">
-                                    <span class="font-medium truncate">Monitor de Ruptura & Cotação</span>
-                                    <span class="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200">Compras</span>
-                                </button>
-                                <button onclick="irParaAutomacao('os_preditiva')" class="w-full text-left px-3.5 py-2 text-xs text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 flex items-center justify-between gap-2 transition-colors">
-                                    <span class="font-medium truncate">Abertura Preditiva de OS</span>
-                                    <span class="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200">Manutenção</span>
-                                </button>
-                            </div>
-
-                            <!-- Visão: Por Setor -->
-                            <div id="auto-por-setor" class="hidden">
-                                <div class="px-3.5 pt-1.5 pb-1 text-[10px] font-mono uppercase tracking-wider text-slate-400">Logística & Frota</div>
-                                <button onclick="irParaAutomacao('pipeline')" class="w-full text-left px-3.5 py-2 text-xs text-slate-700 hover:bg-amber-50 hover:text-amber-700 flex items-center justify-between gap-2 transition-colors">
-                                    <span class="font-medium truncate">Abastecimento & Telemetria</span>
-                                    <span class="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-200">Python</span>
-                                </button>
-                                <button onclick="irParaAutomacao('otif')" class="w-full text-left px-3.5 py-2 text-xs text-slate-700 hover:bg-teal-50 hover:text-teal-700 flex items-center justify-between gap-2 transition-colors">
-                                    <span class="font-medium truncate">Rastreador Proativo de Atrasos (OTIF)</span>
-                                    <span class="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-teal-50 text-teal-700 border border-teal-200">n8n</span>
-                                </button>
-                                <button onclick="irParaAutomacao('os_preditiva')" class="w-full text-left px-3.5 py-2 text-xs text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 flex items-center justify-between gap-2 transition-colors">
-                                    <span class="font-medium truncate">Abertura Preditiva de OS</span>
-                                    <span class="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200">Python/n8n</span>
-                                </button>
-                                <button onclick="irParaAutomacao('antt')" class="w-full text-left px-3.5 py-2 text-xs text-slate-700 hover:bg-orange-50 hover:text-orange-700 flex items-center justify-between gap-2 transition-colors">
-                                    <span class="font-medium truncate">Robô de Multas & Auditoria ANTT</span>
-                                    <span class="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-orange-50 text-orange-700 border border-orange-200">RPA</span>
-                                </button>
-
-                                <div class="px-3.5 pt-2.5 pb-1 text-[10px] font-mono uppercase tracking-wider text-slate-400">Financeiro & Compras</div>
-                                <button onclick="irParaAutomacao('cobranca')" class="w-full text-left px-3.5 py-2 text-xs text-slate-700 hover:bg-violet-50 hover:text-violet-700 flex items-center justify-between gap-2 transition-colors">
-                                    <span class="font-medium truncate">Conciliação Bancária & Cobrança</span>
-                                    <span class="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-violet-50 text-violet-700 border border-violet-200">Agente IA</span>
-                                </button>
-                                <button onclick="irParaAutomacao('ruptura')" class="w-full text-left px-3.5 py-2 text-xs text-slate-700 hover:bg-cyan-50 hover:text-cyan-700 flex items-center justify-between gap-2 transition-colors">
-                                    <span class="font-medium truncate">Monitor de Ruptura & Cotação</span>
-                                    <span class="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-cyan-50 text-cyan-700 border border-cyan-200">Python/n8n</span>
-                                </button>
-                                <button onclick="irParaAutomacao('n8n')" class="w-full text-left px-3.5 py-2 text-xs text-slate-700 hover:bg-pink-50 hover:text-pink-700 flex items-center justify-between gap-2 transition-colors">
-                                    <span class="font-medium truncate">Relatório de Custo Operacional</span>
-                                    <span class="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-pink-50 text-pink-700 border border-pink-200">n8n</span>
-                                </button>
-
-                                <div class="px-3.5 pt-2.5 pb-1 text-[10px] font-mono uppercase tracking-wider text-slate-400">Comercial & Atendimento</div>
-                                <button onclick="irParaAutomacao('sdr')" class="w-full text-left px-3.5 py-2 text-xs text-slate-700 hover:bg-violet-50 hover:text-violet-700 flex items-center justify-between gap-2 transition-colors">
-                                    <span class="font-medium truncate">Agente SDR de Qualificação de Leads</span>
-                                    <span class="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-violet-50 text-violet-700 border border-violet-200">Agente IA</span>
-                                </button>
-                                <button onclick="irParaAutomacao('tickets')" class="w-full text-left px-3.5 py-2 text-xs text-slate-700 hover:bg-violet-50 hover:text-violet-700 flex items-center justify-between gap-2 transition-colors">
-                                    <span class="font-medium truncate">Agente Triador de Tickets & Sentimento</span>
-                                    <span class="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-violet-50 text-violet-700 border border-violet-200">Agente IA</span>
-                                </button>
-
-                                <div class="px-3.5 pt-2.5 pb-1 text-[10px] font-mono uppercase tracking-wider text-slate-400">Pessoas & RH</div>
-                                <button onclick="irParaAutomacao('rh')" class="w-full text-left px-3.5 py-2 text-xs text-slate-700 hover:bg-violet-50 hover:text-violet-700 flex items-center justify-between gap-2 transition-colors">
-                                    <span class="font-medium truncate">Triagem Inteligente de Currículos</span>
-                                    <span class="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-violet-50 text-violet-700 border border-violet-200">Agente IA</span>
-                                </button>
-                            </div>
-
-                            <div class="my-1.5 border-t border-slate-100"></div>
-
-                            <a href="#automacoes-section" onclick="fecharTodosDropdowns()" class="block px-3.5 py-2 text-xs font-mono text-purple-600 hover:bg-slate-50 transition-colors">
-                                Ver todas as automações →
-                            </a>
-                        </div>
+                    <div class="leading-tight">
+                        <span class="block text-sm font-bold text-slate-900 tracking-tight">Welliton Almeida</span>
+                        <span class="block text-[11px] font-medium text-slate-500">Data &amp; Analytics Engineer</span>
                     </div>
+                </a>
 
-                    <a href="#skills" class="text-slate-600 hover:text-teal-600 px-2 sm:px-3 py-2 rounded-md text-xs sm:text-sm font-medium transition-colors">Skills</a>
-                    <a href="#contact" class="text-slate-600 hover:text-teal-600 px-2 sm:px-3 py-2 rounded-md text-xs sm:text-sm font-medium transition-colors">Contato</a>
+                <!-- Main Links (Clean Direct Navigation) -->
+                <div class="flex items-center justify-center flex-1 md:flex-none space-x-1 sm:space-x-2">
+                    <a href="#home" class="text-slate-600 hover:text-teal-600 hover:bg-slate-50 px-2.5 sm:px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors">Início</a>
+                    <a href="#sobre" class="text-slate-600 hover:text-teal-600 hover:bg-slate-50 px-2.5 sm:px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors">Sobre</a>
+                    <a href="#dashboards-section" class="text-slate-600 hover:text-teal-600 hover:bg-slate-50 px-2.5 sm:px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors">Dashboards</a>
+                    <a href="#automacoes-section" class="text-slate-600 hover:text-teal-600 hover:bg-slate-50 px-2.5 sm:px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors">Automações</a>
+                    <a href="#skills" class="text-slate-600 hover:text-teal-600 hover:bg-slate-50 px-2.5 sm:px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors">Skills</a>
+                    <a href="#contact" class="md:hidden text-slate-600 hover:text-teal-600 hover:bg-slate-50 px-2.5 py-2 rounded-lg text-xs font-medium transition-colors">Contato</a>
+                </div>
+
+                <!-- Action CTA Desktop -->
+                <div class="hidden md:flex items-center gap-2.5">
+                    <a href="#contact" class="text-xs font-semibold px-4 py-2 rounded-xl bg-slate-900 hover:bg-teal-600 text-white transition-colors flex items-center gap-2 shadow-xs">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Contato
+                    </a>
                 </div>
             </div>
-        </div>
-        <!-- Aviso discreto de portfólio em criação -->
-        <div class="bg-amber-50/95 border-t border-amber-200/80 px-3 py-1.5 text-center">
-            <p class="text-[11px] sm:text-xs font-mono text-amber-900 flex items-center justify-center gap-2">
-                <i class="fa-solid fa-hammer text-amber-600"></i>
-                <span>Portfólio em construção e atualização contínua — fique à vontade para explorar o que já está publicado!</span>
-            </p>
         </div>
     </nav>
 
     <!-- Hero Section -->
-    <section id="home" class="pt-36 pb-20 md:pt-48 md:pb-28 px-4 relative overflow-hidden bg-gradient-to-b from-teal-50/60 via-slate-50 to-slate-50">
+    <section id="home" class="pt-32 pb-20 md:pt-40 md:pb-28 px-4 relative overflow-hidden bg-gradient-to-b from-teal-50/60 via-slate-50 to-slate-50">
         <div class="absolute top-20 left-10 w-72 h-72 bg-teal-200/40 rounded-full mix-blend-multiply filter blur-3xl opacity-60"></div>
         <div class="absolute top-36 right-10 w-72 h-72 bg-blue-200/40 rounded-full mix-blend-multiply filter blur-3xl opacity-60"></div>
         
         <div class="max-w-4xl mx-auto text-center relative z-10">
-            <p class="font-mono text-teal-600 font-medium mb-4 tracking-wide">Olá, eu sou</p>
-            <h1 class="text-5xl md:text-7xl font-bold tracking-tight text-slate-900 mb-6">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 shadow-xs mb-6">
+                <span class="w-2 h-2 rounded-full bg-teal-500"></span>
+                <span class="text-xs text-slate-700 font-medium">Data Analyst &amp; Analytics Engineer · BI, SQL, Python &amp; IA</span>
+            </div>
+
+            <h1 class="text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-slate-900 mb-5">
                 Welliton Almeida
             </h1>
-            <h2 class="text-2xl md:text-4xl font-semibold text-slate-600 mb-8">
+            <h2 class="text-xl sm:text-2xl md:text-4xl font-semibold text-slate-600 mb-6">
                 Transformando dados complexos em <span class="gradient-text">decisões estratégicas.</span>
             </h2>
-            <p class="text-lg text-slate-600 mb-10 max-w-2xl mx-auto leading-relaxed">
-                Analista de Dados & Analytics Engineer especializado em automação de processos operacionais, 
-                integração de bancos de dados e desenvolvimento de Dashboards Executivos focados em Logística, Frota e Finanças.
+            <p class="text-base sm:text-lg text-slate-600 mb-10 max-w-2xl mx-auto leading-relaxed">
+                Especialista em conectar a operação à gestão por meio de pipelines automatizados em Python e SQL, agentes inteligentes e dashboards executivos de alto impacto para Logística, Frota e Finanças.
             </p>
-            <div class="flex flex-col sm:flex-row justify-center gap-4">
-                <a href="#portfolio" class="bg-teal-600 hover:bg-teal-700 text-white font-medium py-3 px-8 rounded-full transition-all duration-300 shadow-lg shadow-teal-600/20 flex items-center justify-center gap-2">
-                    <i class="fa-solid fa-chart-simple"></i> Ver Projetos
+
+            <div class="flex flex-col sm:flex-row justify-center gap-3.5">
+                <a href="#portfolio" class="bg-teal-600 hover:bg-teal-700 text-white font-medium py-3.5 px-8 rounded-full transition-all duration-300 shadow-lg shadow-teal-600/20 flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-chart-simple"></i> Explorar Projetos
                 </a>
-                <a href="CV_Welliton_Almeida_Data_Analytics.pdf" target="_blank" class="bg-white border border-slate-300 hover:border-teal-600 text-slate-800 font-medium py-3 px-8 rounded-full transition-all duration-300 shadow-sm flex items-center justify-center gap-2">
-                    <i class="fa-solid fa-file-pdf text-red-500"></i> Baixar CV
+                <a href="CV_Welliton_Almeida_Data_Analytics.pdf" target="_blank" class="bg-white border border-slate-300 hover:border-teal-600 text-slate-800 font-medium py-3.5 px-8 rounded-full transition-all duration-300 shadow-xs flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-file-pdf text-red-500"></i> Baixar Currículo
                 </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sobre Mim & Pilares de Atuação (Bento Grid) -->
+    <section id="sobre" class="py-16 bg-white border-t border-slate-200/80 scroll-mt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                <!-- Card Perfil Executivo -->
+                <div class="lg:col-span-5 bg-slate-900 text-white rounded-2xl p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden shadow-lg">
+                    <div class="absolute -right-12 -top-12 w-44 h-44 rounded-full bg-teal-500/15 blur-2xl"></div>
+                    <div>
+                        <div class="flex items-center gap-4 mb-6">
+                            <!-- Se colocar "foto-welliton.jpg" na pasta, ela aparece automaticamente; caso contrário exibe o monograma executivo -->
+                            <div class="relative w-16 h-16 rounded-2xl bg-gradient-to-br from-teal-500 to-teal-700 p-0.5 shrink-0 shadow-md">
+                                <img src="foto-welliton.jpg" alt="Welliton Almeida"
+                                     data-try="0"
+                                     onerror="if(this.dataset.try==='0'){this.dataset.try='1';this.src='foto-welliton.png';}else if(this.dataset.try==='1'){this.dataset.try='2';this.src='foto-welliton.jpeg';}else{this.style.display='none';this.nextElementSibling.style.display='flex';}"
+                                     class="w-full h-full object-cover rounded-[14px]">
+                                <div style="display:none;" class="w-full h-full rounded-[14px] bg-slate-900 flex items-center justify-center font-bold text-lg text-teal-300">
+                                    WA
+                                </div>
+                            </div>
+                            <div>
+                                <span class="text-[11px] font-semibold uppercase tracking-wider text-teal-400 block">Sobre Mim</span>
+                                <h3 class="text-xl font-bold text-white leading-snug">Visão de Operação + Engenharia de Dados</h3>
+                                <span class="text-xs text-slate-400"><i class="fa-solid fa-location-dot text-teal-400 mr-1"></i>Curitiba, PR · Brasil</span>
+                            </div>
+                        </div>
+                        <p class="text-slate-300 text-sm leading-relaxed mb-4">
+                            Atuo na interseção entre <strong class="text-white">negócios e tecnologia de dados</strong>: mapeio gargalos reais da operação — planilhas manuais, sistemas isolados, falta de indicadores confiáveis — e construo soluções completas que coletam, tratam e entregam a informação pronta para tomada de decisão.
+                        </p>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Experiência prática com indicadores críticos de <strong class="text-slate-200">Frota &amp; Telemetria (Km/L, MTBF/MTTR), Logística (OTIF, Fretes), Finanças (DRE, TCO, Fluxo de Caixa)</strong> e auditoria regulatória automatizada.
+                        </p>
+                    </div>
+
+                    <div class="pt-5 mt-6 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs font-medium">
+                        <a href="https://www.linkedin.com/in/welliton-de-almeida-dados" target="_blank" rel="noopener noreferrer" class="text-teal-300 hover:text-teal-200 flex items-center gap-1.5">
+                            <i class="fa-brands fa-linkedin"></i> /welliton-de-almeida-dados
+                        </a>
+                        <a href="https://github.com/Wellitonalmeida93" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-white flex items-center gap-1.5">
+                            <i class="fa-brands fa-github"></i> @Wellitonalmeida93
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 3 Pilares Bento -->
+                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="bg-slate-50 border border-slate-200/90 rounded-2xl p-6 flex flex-col justify-between hover:border-teal-300 transition-colors">
+                        <div>
+                            <div class="w-10 h-10 rounded-xl bg-blue-50 border border-blue-200 text-blue-600 flex items-center justify-center mb-4">
+                                <i class="fa-solid fa-database"></i>
+                            </div>
+                            <h4 class="text-base font-bold text-slate-900 mb-2">1. Engenharia &amp; Modelagem SQL</h4>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                                Extração automatizada via APIs REST, bancos PostgreSQL/Supabase e modelagem dimensional (Star Schema &amp; Views analíticas) para garantir fonte única da verdade.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-200/70 text-xs font-medium text-slate-500">
+                            PostgreSQL · Python Pandas · Power Query
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-50 border border-slate-200/90 rounded-2xl p-6 flex flex-col justify-between hover:border-teal-300 transition-colors">
+                        <div>
+                            <div class="w-10 h-10 rounded-xl bg-teal-50 border border-teal-200 text-teal-600 flex items-center justify-center mb-4">
+                                <i class="fa-solid fa-chart-line"></i>
+                            </div>
+                            <h4 class="text-base font-bold text-slate-900 mb-2">2. BI Executivo &amp; Data Apps</h4>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                                Dashboards orientados a ação com UX limpa, simuladores de cenários (What-If), análise de Pareto e indicadores financeiros/operacionais em tempo real.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-200/70 text-xs font-medium text-slate-500">
+                            Power BI (DAX) · Streamlit · Excel · Looker
+                        </div>
+                    </div>
+
+                    <div class="sm:col-span-2 bg-slate-50 border border-slate-200/90 rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-purple-300 transition-colors">
+                        <div>
+                            <div class="flex items-center gap-3 mb-2">
+                                <div class="w-10 h-10 rounded-xl bg-purple-50 border border-purple-200 text-purple-600 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                                </div>
+                                <h4 class="text-base font-bold text-slate-900">3. Hiperautomação, RPA &amp; Agentes de IA</h4>
+                            </div>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                                Orquestração de fluxos autônomos com <strong class="text-slate-800">n8n, Python Playwright e Agentes LLM</strong> para leitura de PDFs fiscais, alertas proativos de SLA, conciliação e triagem inteligente 24/7.
+                            </p>
+                        </div>
+                        <a href="#automacoes-section" class="shrink-0 text-xs font-semibold px-4 py-2.5 rounded-xl bg-white border border-slate-200 hover:border-purple-500 text-purple-700 transition-colors text-center">
+                            Testar Simulações →
+                        </a>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -458,15 +392,18 @@
                 <p class="text-slate-600">Problemas reais da operação resolvidos com dados e automação.</p>
             </div>
 
-            <!-- Categoria 1: BI Dashboards (Carrossel Lateral) -->
+            <!-- Categoria 1: BI Dashboards (Carrossel Lateral + Filtro Rápido) -->
             <div id="dashboards-section" class="mb-24 scroll-mt-24">
-                <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
-                    <h3 class="text-2xl font-semibold flex items-center gap-3 text-slate-800">
-                        <i class="fa-solid fa-chart-pie text-teal-600"></i> Dashboards & Visualização de Dados
-                    </h3>
+                <div class="flex flex-wrap items-center justify-between gap-4 mb-5">
+                    <div>
+                        <h3 class="text-2xl font-semibold flex items-center gap-3 text-slate-800">
+                            <i class="fa-solid fa-chart-pie text-teal-600"></i> Dashboards &amp; Visualização de Dados
+                        </h3>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-1">Painéis reais publicados ao vivo — interaja na capa ou amplie para ver a Arquitetura &amp; SQL.</p>
+                    </div>
                     <div class="flex items-center gap-3">
-                        <span class="hidden sm:inline text-xs font-mono text-slate-500">
-                            <i class="fa-solid fa-computer-mouse text-teal-600 mr-1"></i> Interaja na capa ou role para o lado
+                        <span class="hidden lg:inline text-xs font-mono text-slate-500">
+                            <i class="fa-solid fa-computer-mouse text-teal-600 mr-1"></i> Role para o lado
                         </span>
                         <div class="flex items-center gap-1.5">
                             <button onclick="rolarBIs(-1)" class="w-9 h-9 rounded-lg bg-white border border-slate-200 hover:border-teal-600 text-slate-700 hover:text-teal-600 flex items-center justify-center transition-colors shadow-sm" title="Anterior">
@@ -478,6 +415,38 @@
                         </div>
                     </div>
                 </div>
+
+                <!-- Barra de Filtros Rápidos dos Dashboards (Mesmo padrão das Automações) -->
+                <div class="bg-white border border-slate-200 rounded-2xl p-3 mb-8 flex flex-wrap items-center justify-between gap-3 shadow-xs">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 px-2">Tecnologia:</span>
+                        <button onclick="filtrarDashboards('todos', this)" data-dash-filter="todos" class="dash-filter-btn filter-pill active-teal text-xs font-medium px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 hover:border-slate-400">
+                            Todos
+                        </button>
+                        <button onclick="filtrarDashboards('powerbi', this)" data-dash-filter="powerbi" class="dash-filter-btn filter-pill text-xs font-medium px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 hover:border-teal-400">
+                            <i class="fa-solid fa-chart-column text-teal-600 mr-1"></i>Power BI
+                        </button>
+                        <button onclick="filtrarDashboards('excel', this)" data-dash-filter="excel" class="dash-filter-btn filter-pill text-xs font-medium px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 hover:border-emerald-400">
+                            <i class="fa-solid fa-file-excel text-emerald-600 mr-1"></i>Excel + SQL
+                        </button>
+                        <button onclick="filtrarDashboards('streamlit', this)" data-dash-filter="streamlit" class="dash-filter-btn filter-pill text-xs font-medium px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 hover:border-indigo-400">
+                            <i class="fa-brands fa-python text-indigo-600 mr-1"></i>Streamlit / Python
+                        </button>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-1.5 border-t sm:border-t-0 pt-2 sm:pt-0 border-slate-100 w-full sm:w-auto">
+                        <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 px-2">Setor:</span>
+                        <button onclick="filtrarDashboards('setor-frota', this)" data-dash-filter="setor-frota" class="dash-filter-btn filter-pill text-xs font-medium px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 hover:border-teal-400">
+                            Frota &amp; Manutenção
+                        </button>
+                        <button onclick="filtrarDashboards('setor-log', this)" data-dash-filter="setor-log" class="dash-filter-btn filter-pill text-xs font-medium px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 hover:border-sky-400">
+                            Logística &amp; OTIF
+                        </button>
+                        <button onclick="filtrarDashboards('setor-fin', this)" data-dash-filter="setor-fin" class="dash-filter-btn filter-pill text-xs font-medium px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 hover:border-emerald-400">
+                            Finanças &amp; DRE
+                        </button>
+                    </div>
+                </div>
                 
                 <!-- CONTAINER COM ROLAGEM LATERAL (Todo novo Dashboard colado aqui entra na fila) -->
                 <div id="biCarousel" class="bi-carousel items-stretch">
@@ -485,7 +454,7 @@
                     <!-- =================================================================== -->
                     <!-- DASHBOARD 1 (CAPA LIMPA DO BI - SÓ COLAR O IFRAME AQUI DENTRO)       -->
                     <!-- =================================================================== -->
-                    <div class="bi-slide project-card glass-card rounded-2xl overflow-hidden flex flex-col border-t-4 border-t-teal-500">
+                    <div data-dash-idx="0" data-dash-tool="powerbi" data-dash-tags="powerbi setor-frota" class="bi-slide project-card glass-card rounded-2xl overflow-hidden flex flex-col border-t-4 border-t-teal-500">
                         
                         <!-- CAPA AO VIVO DO POWER BI -->
                         <div class="bi-capa-box">
@@ -524,7 +493,7 @@
                     <!-- =================================================================== -->
                     <!-- DASHBOARD 2 (PAINEL LOGÍSTICO 360º - OTIF & FRETES)                 -->
                     <!-- =================================================================== -->
-                    <div class="bi-slide project-card glass-card rounded-2xl overflow-hidden flex flex-col border-t-4 border-t-teal-500">
+                    <div data-dash-idx="1" data-dash-tool="powerbi" data-dash-tags="powerbi setor-log" class="bi-slide project-card glass-card rounded-2xl overflow-hidden flex flex-col border-t-4 border-t-teal-500">
                         
                         <!-- CAPA AO VIVO DO POWER BI -->
                         <div class="bi-capa-box">
@@ -564,7 +533,7 @@
                     <!-- =================================================================== -->
                     <!-- DASHBOARD 3 (DRE GERENCIAL, MARGEM & FLUXO DE CAIXA - EXCEL + SQL)  -->
                     <!-- =================================================================== -->
-                    <div class="bi-slide project-card glass-card rounded-2xl overflow-hidden flex flex-col border-t-4 border-t-teal-500">
+                    <div data-dash-idx="2" data-dash-tool="excel" data-dash-tags="excel setor-fin" class="bi-slide project-card glass-card rounded-2xl overflow-hidden flex flex-col border-t-4 border-t-teal-500">
                         
                         <!-- CAPA DO DASHBOARD EM EXCEL -->
                         <div class="bi-capa-box">
@@ -594,7 +563,7 @@
                                 <button onclick="ampliarBI(this)" class="px-3.5 py-2 rounded-lg bg-teal-600 hover:bg-teal-700 text-white transition-colors flex items-center gap-1.5 shadow-sm">
                                     <i class="fa-solid fa-expand"></i> Ampliar painel aqui
                                 </button>
-                                <a href="https://github.com/SEU-USUARIO-GITHUB/dre-gerencial-excel-sql" target="_blank" rel="noopener noreferrer" class="text-slate-600 hover:text-teal-700 flex items-center gap-1.5 underline decoration-slate-300 hover:decoration-teal-600">
+                                <a href="https://github.com/Wellitonalmeida93" target="_blank" rel="noopener noreferrer" class="text-slate-600 hover:text-teal-700 flex items-center gap-1.5 underline decoration-slate-300 hover:decoration-teal-600">
                                     Ver no GitHub <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
                                 </a>
                             </div>
@@ -604,7 +573,7 @@
                     <!-- =================================================================== -->
                     <!-- DASHBOARD 4 (CONFIABILIDADE DE FROTA - MTBF / MTTR - STREAMLIT)     -->
                     <!-- =================================================================== -->
-                    <div data-iframe-url="https://confiabilidade-frota-mtbf.streamlit.app/?embed=true" data-external-url="https://confiabilidade-frota-mtbf.streamlit.app/" data-external-label="Abrir no Streamlit" class="bi-slide project-card glass-card rounded-2xl overflow-hidden flex flex-col border-t-4 border-t-indigo-500">
+                    <div data-iframe-url="https://confiabilidade-frota-mtbf.streamlit.app/?embed=true" data-external-url="https://confiabilidade-frota-mtbf.streamlit.app/" data-external-label="Abrir no Streamlit" data-dash-idx="3" data-dash-tool="streamlit" data-dash-tags="streamlit setor-frota" class="bi-slide project-card glass-card rounded-2xl overflow-hidden flex flex-col border-t-4 border-t-indigo-500">
                         
                         <!-- CAPA LIMPA DO DATA APP STREAMLIT -->
                         <div class="bi-capa-box cursor-pointer" onclick="ampliarBI(this.parentElement.querySelector('button[onclick*=ampliarBI]'))">
@@ -647,19 +616,54 @@
 
             <!-- Categoria 2: Engenharia e Automação -->
             <div id="automacoes-section" class="scroll-mt-24">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-8">
-                    <h3 class="text-2xl font-semibold flex items-center gap-3 text-slate-800">
-                        <i class="fa-solid fa-gears text-purple-600"></i> Automações & Processos Operacionais
-                    </h3>
-                    <span class="text-xs font-mono text-slate-500">
-                        <i class="fa-solid fa-play-circle text-teal-600 mr-1"></i> Clique nos cards para assistir a simulação interativa
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
+                    <div>
+                        <h3 class="text-2xl font-semibold flex items-center gap-3 text-slate-800">
+                            <i class="fa-solid fa-gears text-purple-600"></i> Automações &amp; Processos Operacionais
+                        </h3>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-1">Filtre por tecnologia ou área de negócio e clique em qualquer card para rodar a simulação ao vivo.</p>
+                    </div>
+                    <span class="text-xs font-mono text-slate-500 shrink-0">
+                        <i class="fa-solid fa-play-circle text-teal-600 mr-1"></i> Simulador interativo em cada card
                     </span>
                 </div>
+
+                <!-- Barra de Filtros Rápidos das Automações -->
+                <div class="bg-white border border-slate-200 rounded-2xl p-3 mb-8 flex flex-wrap items-center justify-between gap-3 shadow-xs">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 px-2">Tecnologia:</span>
+                        <button onclick="filtrarAutomacoes('todos', this)" data-auto-filter="todos" class="auto-filter-btn filter-pill active-purple text-xs font-medium px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 hover:border-slate-400">
+                            Todas
+                        </button>
+                        <button onclick="filtrarAutomacoes('ia', this)" data-auto-filter="ia" class="auto-filter-btn filter-pill text-xs font-medium px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 hover:border-violet-400">
+                            <i class="fa-solid fa-wand-magic-sparkles text-violet-600 mr-1"></i>Agentes IA
+                        </button>
+                        <button onclick="filtrarAutomacoes('n8n', this)" data-auto-filter="n8n" class="auto-filter-btn filter-pill text-xs font-medium px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 hover:border-pink-400">
+                            <i class="fa-solid fa-diagram-project text-pink-600 mr-1"></i>n8n
+                        </button>
+                        <button onclick="filtrarAutomacoes('python', this)" data-auto-filter="python" class="auto-filter-btn filter-pill text-xs font-medium px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 hover:border-amber-400">
+                            <i class="fa-brands fa-python text-amber-600 mr-1"></i>Python &amp; RPA
+                        </button>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-1.5 border-t sm:border-t-0 pt-2 sm:pt-0 border-slate-100 w-full sm:w-auto">
+                        <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 px-2">Setor:</span>
+                        <button onclick="filtrarAutomacoes('setor-frota', this)" data-auto-filter="setor-frota" class="auto-filter-btn filter-pill text-xs font-medium px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 hover:border-teal-400">
+                            Logística &amp; Frota
+                        </button>
+                        <button onclick="filtrarAutomacoes('setor-fin', this)" data-auto-filter="setor-fin" class="auto-filter-btn filter-pill text-xs font-medium px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 hover:border-emerald-400">
+                            Finanças &amp; Compras
+                        </button>
+                        <button onclick="filtrarAutomacoes('setor-cx', this)" data-auto-filter="setor-cx" class="auto-filter-btn filter-pill text-xs font-medium px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 hover:border-sky-400">
+                            Comercial, CX &amp; RH
+                        </button>
+                    </div>
+                </div>
                 
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch">
+                <div id="automacoesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch">
                     
                     <!-- CARD 1: Telemetria (Python + SQL) -->
-                    <div onclick="abrirFluxo('pipeline')" class="cursor-pointer project-card glass-card rounded-2xl overflow-hidden flex flex-col h-full border-t-4 border-t-amber-500">
+                    <div id="auto-card-pipeline" data-auto-key="pipeline" data-auto-tags="python setor-frota" onclick="abrirFluxo('pipeline')" class="auto-card-item cursor-pointer project-card glass-card rounded-2xl overflow-hidden flex flex-col h-full border-t-4 border-t-amber-500">
                         <div class="p-6 flex flex-col h-full">
                             <div class="flex items-center justify-between mb-5">
                                 <div class="flex items-center gap-2">
@@ -708,7 +712,7 @@
                     </div>
 
                     <!-- CARD 2: RPA ANTT (Python + PDF + Excel) -->
-                    <div onclick="abrirFluxo('antt')" class="cursor-pointer project-card glass-card rounded-2xl overflow-hidden flex flex-col h-full border-t-4 border-t-orange-500">
+                    <div id="auto-card-antt" data-auto-key="antt" data-auto-tags="python setor-frota" onclick="abrirFluxo('antt')" class="auto-card-item cursor-pointer project-card glass-card rounded-2xl overflow-hidden flex flex-col h-full border-t-4 border-t-orange-500">
                         <div class="p-6 flex flex-col h-full">
                             <div class="flex items-center justify-between mb-5">
                                 <div class="flex items-center gap-2">
@@ -760,7 +764,7 @@
                     </div>
 
                     <!-- CARD 3: Relatório Custo Operacional (n8n + SQL + Excel) -->
-                    <div onclick="abrirFluxo('n8n')" class="cursor-pointer project-card glass-card rounded-2xl overflow-hidden flex flex-col h-full border-t-4 border-t-pink-500">
+                    <div id="auto-card-n8n" data-auto-key="n8n" data-auto-tags="n8n setor-fin" onclick="abrirFluxo('n8n')" class="auto-card-item cursor-pointer project-card glass-card rounded-2xl overflow-hidden flex flex-col h-full border-t-4 border-t-pink-500">
                         <div class="p-6 flex flex-col h-full">
                             <div class="flex items-center justify-between mb-5">
                                 <div class="flex items-center gap-2">
@@ -812,7 +816,7 @@
                     </div>
 
                     <!-- CARD 4: Rastreador Proativo de Atrasos (OTIF) com Alerta -->
-                    <div onclick="abrirFluxo('otif')" class="cursor-pointer project-card glass-card rounded-2xl overflow-hidden flex flex-col h-full border-t-4 border-t-teal-500">
+                    <div id="auto-card-otif" data-auto-key="otif" data-auto-tags="n8n setor-frota" onclick="abrirFluxo('otif')" class="auto-card-item cursor-pointer project-card glass-card rounded-2xl overflow-hidden flex flex-col h-full border-t-4 border-t-teal-500">
                         <div class="p-6 flex flex-col h-full">
                             <div class="flex items-center justify-between mb-5">
                                 <div class="flex items-center gap-2">
@@ -864,7 +868,7 @@
                     </div>
 
                     <!-- CARD 5: Agente SDR de Qualificação & Enriquecimento de Leads -->
-                    <div onclick="abrirFluxo('sdr')" class="cursor-pointer project-card glass-card rounded-2xl overflow-hidden flex flex-col h-full border-t-4 border-t-violet-500">
+                    <div id="auto-card-sdr" data-auto-key="sdr" data-auto-tags="ia n8n setor-cx" onclick="abrirFluxo('sdr')" class="auto-card-item cursor-pointer project-card glass-card rounded-2xl overflow-hidden flex flex-col h-full border-t-4 border-t-violet-500">
                         <div class="p-6 flex flex-col h-full">
                             <div class="flex items-center justify-between mb-5">
                                 <div class="flex items-center gap-2">
@@ -916,7 +920,7 @@
                     </div>
 
                     <!-- CARD 6: Conciliação Bancária & Agente de Cobrança -->
-                    <div onclick="abrirFluxo('cobranca')" class="cursor-pointer project-card glass-card rounded-2xl overflow-hidden flex flex-col h-full border-t-4 border-t-violet-500">
+                    <div id="auto-card-cobranca" data-auto-key="cobranca" data-auto-tags="ia python n8n setor-fin" onclick="abrirFluxo('cobranca')" class="auto-card-item cursor-pointer project-card glass-card rounded-2xl overflow-hidden flex flex-col h-full border-t-4 border-t-violet-500">
                         <div class="p-6 flex flex-col h-full">
                             <div class="flex items-center justify-between mb-5">
                                 <div class="flex items-center gap-2">
@@ -968,7 +972,7 @@
                     </div>
 
                     <!-- CARD 7: Monitor de Ruptura & Cotação Automática -->
-                    <div onclick="abrirFluxo('ruptura')" class="cursor-pointer project-card glass-card rounded-2xl overflow-hidden flex flex-col h-full border-t-4 border-t-cyan-500">
+                    <div id="auto-card-ruptura" data-auto-key="ruptura" data-auto-tags="python n8n setor-fin" onclick="abrirFluxo('ruptura')" class="auto-card-item cursor-pointer project-card glass-card rounded-2xl overflow-hidden flex flex-col h-full border-t-4 border-t-cyan-500">
                         <div class="p-6 flex flex-col h-full">
                             <div class="flex items-center justify-between mb-5">
                                 <div class="flex items-center gap-2">
@@ -1020,7 +1024,7 @@
                     </div>
 
                     <!-- CARD 8: Triagem Inteligente de Currículos com IA -->
-                    <div onclick="abrirFluxo('rh')" class="cursor-pointer project-card glass-card rounded-2xl overflow-hidden flex flex-col h-full border-t-4 border-t-violet-500">
+                    <div id="auto-card-rh" data-auto-key="rh" data-auto-tags="ia n8n setor-cx" onclick="abrirFluxo('rh')" class="auto-card-item cursor-pointer project-card glass-card rounded-2xl overflow-hidden flex flex-col h-full border-t-4 border-t-violet-500">
                         <div class="p-6 flex flex-col h-full">
                             <div class="flex items-center justify-between mb-5">
                                 <div class="flex items-center gap-2">
@@ -1072,7 +1076,7 @@
                     </div>
 
                     <!-- CARD 9: Abertura Preditiva de OS via Hodômetro/Telemetria -->
-                    <div onclick="abrirFluxo('os_preditiva')" class="cursor-pointer project-card glass-card rounded-2xl overflow-hidden flex flex-col h-full border-t-4 border-t-indigo-500">
+                    <div id="auto-card-os_preditiva" data-auto-key="os_preditiva" data-auto-tags="python n8n setor-frota" onclick="abrirFluxo('os_preditiva')" class="auto-card-item cursor-pointer project-card glass-card rounded-2xl overflow-hidden flex flex-col h-full border-t-4 border-t-indigo-500">
                         <div class="p-6 flex flex-col h-full">
                             <div class="flex items-center justify-between mb-5">
                                 <div class="flex items-center gap-2">
@@ -1124,7 +1128,7 @@
                     </div>
 
                     <!-- CARD 10: Agente Triador de Tickets & Análise de Sentimento -->
-                    <div onclick="abrirFluxo('tickets')" class="cursor-pointer project-card glass-card rounded-2xl overflow-hidden flex flex-col h-full border-t-4 border-t-violet-500">
+                    <div id="auto-card-tickets" data-auto-key="tickets" data-auto-tags="ia n8n setor-cx" onclick="abrirFluxo('tickets')" class="auto-card-item cursor-pointer project-card glass-card rounded-2xl overflow-hidden flex flex-col h-full border-t-4 border-t-violet-500">
                         <div class="p-6 flex flex-col h-full">
                             <div class="flex items-center justify-between mb-5">
                                 <div class="flex items-center gap-2">
@@ -1180,62 +1184,92 @@
         </div>
     </section>
 
-    <!-- Skills Section -->
-    <section id="skills" class="py-20 bg-white relative border-t border-slate-200">
+    <!-- Skills Section (Categorized Bento Stack) -->
+    <section id="skills" class="py-20 bg-white relative border-t border-slate-200 scroll-mt-20">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-12">
-                <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Tech Stack & Ferramentas</h2>
+            <div class="text-center mb-14">
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Tech Stack &amp; Ferramentas</h2>
                 <div class="w-20 h-1 bg-teal-600 mx-auto rounded-full mb-4"></div>
+                <p class="text-slate-600 text-sm sm:text-base">Ecossistema completo para coletar, modelar, visualizar e automatizar processos de dados.</p>
             </div>
-            
-            <div class="flex flex-wrap justify-center gap-4 md:gap-6 max-w-4xl mx-auto">
-                <div class="badge bg-slate-50 px-6 py-3 rounded-xl flex items-center gap-3 cursor-default border border-slate-200">
-                    <i class="fa-brands fa-python text-amber-500 text-2xl"></i>
-                    <span class="font-medium text-slate-800">Python (Pandas, Playwright)</span>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Coluna 1: BI & Data Apps -->
+                <div class="bg-slate-50/80 border border-slate-200 rounded-2xl p-6">
+                    <div class="flex items-center gap-2.5 mb-5 pb-3 border-b border-slate-200">
+                        <i class="fa-solid fa-chart-pie text-teal-600"></i>
+                        <h3 class="font-bold text-slate-900 text-xs uppercase tracking-wider">BI &amp; Visualização</h3>
+                    </div>
+                    <div class="flex flex-col gap-3">
+                        <div class="badge bg-white px-4 py-3 rounded-xl flex items-center gap-3 cursor-default border border-slate-200 shadow-2xs">
+                            <i class="fa-solid fa-chart-bar text-teal-600 text-xl w-6 text-center"></i>
+                            <span class="font-medium text-sm text-slate-800">Power BI &amp; DAX Avançado</span>
+                        </div>
+                        <div class="badge bg-white px-4 py-3 rounded-xl flex items-center gap-3 cursor-default border border-slate-200 shadow-2xs">
+                            <i class="fa-solid fa-chart-line text-sky-600 text-xl w-6 text-center"></i>
+                            <span class="font-medium text-sm text-slate-800">Looker Studio &amp; Streamlit</span>
+                        </div>
+                        <div class="badge bg-white px-4 py-3 rounded-xl flex items-center gap-3 cursor-default border border-slate-200 shadow-2xs">
+                            <i class="fa-solid fa-file-excel text-emerald-600 text-xl w-6 text-center"></i>
+                            <span class="font-medium text-sm text-slate-800">Excel, Power Query &amp; VBA</span>
+                        </div>
+                        <div class="badge bg-white px-4 py-3 rounded-xl flex items-center gap-3 cursor-default border border-slate-200 shadow-2xs">
+                            <i class="fa-solid fa-table text-emerald-600 text-xl w-6 text-center"></i>
+                            <span class="font-medium text-sm text-slate-800">Google Sheets &amp; BigQuery</span>
+                        </div>
+                    </div>
                 </div>
-                <div class="badge bg-slate-50 px-6 py-3 rounded-xl flex items-center gap-3 cursor-default border border-slate-200">
-                    <i class="fa-solid fa-database text-blue-600 text-2xl"></i>
-                    <span class="font-medium text-slate-800">SQL / PostgreSQL</span>
+
+                <!-- Coluna 2: Engenharia & Bancos -->
+                <div class="bg-slate-50/80 border border-slate-200 rounded-2xl p-6">
+                    <div class="flex items-center gap-2.5 mb-5 pb-3 border-b border-slate-200">
+                        <i class="fa-solid fa-database text-blue-600"></i>
+                        <h3 class="font-bold text-slate-900 text-xs uppercase tracking-wider">Dados &amp; Engenharia</h3>
+                    </div>
+                    <div class="flex flex-col gap-3">
+                        <div class="badge bg-white px-4 py-3 rounded-xl flex items-center gap-3 cursor-default border border-slate-200 shadow-2xs">
+                            <i class="fa-solid fa-database text-blue-600 text-xl w-6 text-center"></i>
+                            <span class="font-medium text-sm text-slate-800">SQL &amp; PostgreSQL (NeonDB)</span>
+                        </div>
+                        <div class="badge bg-white px-4 py-3 rounded-xl flex items-center gap-3 cursor-default border border-slate-200 shadow-2xs">
+                            <i class="fa-brands fa-python text-amber-500 text-xl w-6 text-center"></i>
+                            <span class="font-medium text-sm text-slate-800">Python (Pandas, Plotly, ETL)</span>
+                        </div>
+                        <div class="badge bg-white px-4 py-3 rounded-xl flex items-center gap-3 cursor-default border border-slate-200 shadow-2xs">
+                            <i class="fa-solid fa-bolt text-emerald-600 text-xl w-6 text-center"></i>
+                            <span class="font-medium text-sm text-slate-800">Supabase &amp; APIs REST</span>
+                        </div>
+                        <div class="badge bg-white px-4 py-3 rounded-xl flex items-center gap-3 cursor-default border border-slate-200 shadow-2xs">
+                            <i class="fa-brands fa-github text-slate-800 text-xl w-6 text-center"></i>
+                            <span class="font-medium text-sm text-slate-800">Git, GitHub Actions &amp; Cloud</span>
+                        </div>
+                    </div>
                 </div>
-                <div class="badge bg-slate-50 px-6 py-3 rounded-xl flex items-center gap-3 cursor-default border border-slate-200">
-                    <i class="fa-solid fa-chart-bar text-teal-600 text-2xl"></i>
-                    <span class="font-medium text-slate-800">Power BI / DAX</span>
-                </div>
-                <div class="badge bg-slate-50 px-6 py-3 rounded-xl flex items-center gap-3 cursor-default border border-slate-200">
-                    <i class="fa-solid fa-bolt text-emerald-600 text-2xl"></i>
-                    <span class="font-medium text-slate-800">Supabase</span>
-                </div>
-                <div class="badge bg-slate-50 px-6 py-3 rounded-xl flex items-center gap-3 cursor-default border border-slate-200">
-                    <i class="fa-solid fa-diagram-project text-pink-600 text-2xl"></i>
-                    <span class="font-medium text-slate-800">n8n / Power Automate</span>
-                </div>
-                <div class="badge bg-slate-50 px-6 py-3 rounded-xl flex items-center gap-3 cursor-default border border-slate-200">
-                    <i class="fa-solid fa-file-excel text-emerald-600 text-2xl"></i>
-                    <span class="font-medium text-slate-800">Excel, Power Query & VBA</span>
-                </div>
-                <div class="badge bg-slate-50 px-6 py-3 rounded-xl flex items-center gap-3 cursor-default border border-slate-200">
-                    <i class="fa-solid fa-file-pdf text-red-500 text-2xl"></i>
-                    <span class="font-medium text-slate-800">RPA & Leitura de PDFs</span>
-                </div>
-                <div class="badge bg-slate-50 px-6 py-3 rounded-xl flex items-center gap-3 cursor-default border border-slate-200">
-                    <i class="fa-brands fa-github text-slate-800 text-2xl"></i>
-                    <span class="font-medium text-slate-800">Git / GitHub Actions</span>
-                </div>
-                <div class="badge bg-slate-50 px-6 py-3 rounded-xl flex items-center gap-3 cursor-default border border-slate-200">
-                    <i class="fa-solid fa-cloud text-indigo-600 text-2xl"></i>
-                    <span class="font-medium text-slate-800">Cloud Deploy (Render)</span>
-                </div>
-                <div class="badge bg-slate-50 px-6 py-3 rounded-xl flex items-center gap-3 cursor-default border border-slate-200">
-                    <i class="fa-solid fa-chart-line text-sky-600 text-2xl"></i>
-                    <span class="font-medium text-slate-800">Looker Studio & Streamlit</span>
-                </div>
-                <div class="badge bg-slate-50 px-6 py-3 rounded-xl flex items-center gap-3 cursor-default border border-slate-200">
-                    <i class="fa-solid fa-wand-magic-sparkles text-violet-600 text-2xl"></i>
-                    <span class="font-medium text-slate-800">Agentes de IA & Webhooks</span>
-                </div>
-                <div class="badge bg-slate-50 px-6 py-3 rounded-xl flex items-center gap-3 cursor-default border border-slate-200">
-                    <i class="fa-solid fa-table text-emerald-600 text-2xl"></i>
-                    <span class="font-medium text-slate-800">Google Sheets & BigQuery</span>
+
+                <!-- Coluna 3: Automação, RPA & IA -->
+                <div class="bg-slate-50/80 border border-slate-200 rounded-2xl p-6">
+                    <div class="flex items-center gap-2.5 mb-5 pb-3 border-b border-slate-200">
+                        <i class="fa-solid fa-wand-magic-sparkles text-purple-600"></i>
+                        <h3 class="font-bold text-slate-900 text-xs uppercase tracking-wider">Automação &amp; IA</h3>
+                    </div>
+                    <div class="flex flex-col gap-3">
+                        <div class="badge bg-white px-4 py-3 rounded-xl flex items-center gap-3 cursor-default border border-slate-200 shadow-2xs">
+                            <i class="fa-solid fa-diagram-project text-pink-600 text-xl w-6 text-center"></i>
+                            <span class="font-medium text-sm text-slate-800">n8n &amp; Power Automate</span>
+                        </div>
+                        <div class="badge bg-white px-4 py-3 rounded-xl flex items-center gap-3 cursor-default border border-slate-200 shadow-2xs">
+                            <i class="fa-solid fa-wand-magic-sparkles text-violet-600 text-xl w-6 text-center"></i>
+                            <span class="font-medium text-sm text-slate-800">Agentes de IA &amp; Webhooks</span>
+                        </div>
+                        <div class="badge bg-white px-4 py-3 rounded-xl flex items-center gap-3 cursor-default border border-slate-200 shadow-2xs">
+                            <i class="fa-solid fa-file-pdf text-red-500 text-xl w-6 text-center"></i>
+                            <span class="font-medium text-sm text-slate-800">RPA (Playwright) &amp; Parser PDF</span>
+                        </div>
+                        <div class="badge bg-white px-4 py-3 rounded-xl flex items-center gap-3 cursor-default border border-slate-200 shadow-2xs">
+                            <i class="fa-solid fa-cloud text-indigo-600 text-xl w-6 text-center"></i>
+                            <span class="font-medium text-sm text-slate-800">Deploy Serverless (Render / Vercel)</span>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -1268,7 +1302,7 @@
                 © 2026 Welliton Almeida. Todos os direitos reservados.
             </p>
 
-            <div class="mt-4 flex flex-col items-center gap-1.5 text-xs font-mono text-slate-400">
+            <div class="mt-4 flex flex-col items-center gap-1.5 text-xs text-slate-400">
                 <div>
                     Visitas registradas: <span id="contadorVisitasValor" class="text-slate-600 font-semibold">—</span>
                 </div>
@@ -1571,100 +1605,55 @@
         }
 
         // =========================================================================
-        // MENUS SUSPENSOS (DASHBOARDS & AUTOMAÇÕES) E ABERTURA DIRETA
+        // FILTROS RÁPIDOS NAS SEÇÕES (DASHBOARDS & AUTOMAÇÕES)
         // =========================================================================
-        function fecharTodosDropdowns() {
-            document.querySelectorAll('.nav-dropdown-menu').forEach(menu => {
-                menu.classList.add('hidden');
+        function filtrarDashboards(filtro, botao) {
+            document.querySelectorAll('.dash-filter-btn').forEach(btn => {
+                btn.classList.remove('active-teal');
+            });
+            const btnAtivo = botao || document.querySelector(`.dash-filter-btn[data-dash-filter="${filtro}"]`);
+            if (btnAtivo) btnAtivo.classList.add('active-teal');
+
+            const cards = document.querySelectorAll('#biCarousel .bi-slide');
+            cards.forEach(card => {
+                const tags = (card.getAttribute('data-dash-tags') || card.getAttribute('data-dash-tool') || '').split(' ');
+                if (filtro === 'todos' || tags.includes(filtro)) {
+                    card.classList.remove('hidden');
+                    card.classList.remove('card-fade-in');
+                    void card.offsetWidth;
+                    card.classList.add('card-fade-in');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+
+            const carrossel = document.getElementById('biCarousel');
+            if (carrossel) carrossel.scrollTo({ left: 0, behavior: 'smooth' });
+        }
+
+        function filtrarAutomacoes(filtro, botao) {
+            document.querySelectorAll('.auto-filter-btn').forEach(btn => {
+                btn.classList.remove('active-purple');
+            });
+            const btnAtivo = botao || document.querySelector(`.auto-filter-btn[data-auto-filter="${filtro}"]`);
+            if (btnAtivo) btnAtivo.classList.add('active-purple');
+
+            const cards = document.querySelectorAll('.auto-card-item');
+            cards.forEach(card => {
+                const tags = (card.getAttribute('data-auto-tags') || '').split(' ');
+                if (filtro === 'todos' || tags.includes(filtro)) {
+                    card.classList.remove('hidden');
+                    card.classList.remove('card-fade-in');
+                    void card.offsetWidth;
+                    card.classList.add('card-fade-in');
+                } else {
+                    card.classList.add('hidden');
+                }
             });
         }
 
-        function toggleMenuDropdown(event, menuId) {
-            event.stopPropagation();
-            const menuAlvo = document.getElementById(menuId);
-            const estavaOculto = menuAlvo.classList.contains('hidden');
-            fecharTodosDropdowns();
-            if (estavaOculto) {
-                menuAlvo.classList.remove('hidden');
-            }
-        }
-
-        function alternarModoMenu(event, grupo, modo) {
-            event.stopPropagation();
-            const elFerr = document.getElementById(`${grupo}-por-ferramenta`);
-            const elSetor = document.getElementById(`${grupo}-por-setor`);
-            const tabFerr = document.getElementById(`${grupo}-tab-ferramenta`);
-            const tabSetor = document.getElementById(`${grupo}-tab-setor`);
-            const activeText = grupo === 'auto' ? 'text-purple-700' : 'text-teal-700';
-
-            if (!elFerr || !elSetor || !tabFerr || !tabSetor) return;
-
-            if (modo === 'setor') {
-                elFerr.classList.add('hidden');
-                elSetor.classList.remove('hidden');
-
-                tabSetor.classList.add('bg-white', activeText, 'font-semibold', 'shadow-sm');
-                tabSetor.classList.remove('text-slate-500');
-                tabFerr.classList.remove('bg-white', activeText, 'font-semibold', 'shadow-sm');
-                tabFerr.classList.add('text-slate-500');
-            } else {
-                elSetor.classList.add('hidden');
-                elFerr.classList.remove('hidden');
-
-                tabFerr.classList.add('bg-white', activeText, 'font-semibold', 'shadow-sm');
-                tabFerr.classList.remove('text-slate-500');
-                tabSetor.classList.remove('bg-white', activeText, 'font-semibold', 'shadow-sm');
-                tabSetor.classList.add('text-slate-500');
-            }
-        }
-
-        function irParaDashboard(indice) {
-            fecharTodosDropdowns();
-
-            const secao = document.getElementById('dashboards-section');
-            if (secao) {
-                secao.scrollIntoView({ behavior: 'smooth' });
-            }
-
-            const carrossel = document.getElementById('biCarousel');
-            const cards = carrossel ? carrossel.querySelectorAll('.bi-slide') : [];
-            const cardAlvo = cards[indice];
-
-            if (carrossel && cardAlvo) {
-                const posicaoX = cardAlvo.offsetLeft - carrossel.offsetLeft;
-                carrossel.scrollTo({ left: posicaoX, behavior: 'smooth' });
-
-                setTimeout(() => {
-                    const btnAmpliar = cardAlvo.querySelector('button[onclick*="ampliarBI"]');
-                    if (btnAmpliar) {
-                        ampliarBI(btnAmpliar);
-                    }
-                }, 350);
-            }
-        }
-
-        function irParaAutomacao(chave) {
-            fecharTodosDropdowns();
-
-            const secao = document.getElementById('automacoes-section');
-            if (secao) {
-                secao.scrollIntoView({ behavior: 'smooth' });
-            }
-
-            setTimeout(() => {
-                abrirFluxo(chave);
-            }, 350);
-        }
-
-        document.addEventListener('click', function (e) {
-            if (!e.target.closest('.nav-dropdown-wrapper')) {
-                fecharTodosDropdowns();
-            }
-        });
-
         document.addEventListener('keydown', function (e) {
             if (e.key === 'Escape') {
-                fecharTodosDropdowns();
                 fecharBIModal();
                 fecharModal();
             }
@@ -1682,8 +1671,8 @@
 
         function ampliarBI(botao, abaInicial = 'painel') {
             const card = botao.closest('.project-card');
-            const todosCards = Array.from(document.querySelectorAll('#biCarousel .bi-slide'));
-            dashboardAtualIdx = Math.max(0, todosCards.indexOf(card));
+            const attrIdx = parseInt(card.getAttribute('data-dash-idx'), 10);
+            dashboardAtualIdx = Number.isNaN(attrIdx) ? 0 : attrIdx;
 
             const dataIframeUrl = card.getAttribute('data-iframe-url');
             const iframeCapa = card.querySelector('iframe');
@@ -2865,7 +2854,7 @@
                     <span class="text-xs font-mono text-slate-500">Ferramenta: <strong class="text-slate-800">${no.ferramenta}</strong></span>
                 </div>
                 <p class="text-slate-600 text-sm leading-relaxed mb-4">${no.descricao}</p>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-mono">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-medium">
                     <div class="bg-white border border-slate-200 rounded-lg p-3">
                         <span class="text-slate-400 block mb-1">O QUE ENTRA NESSA ETAPA:</span>
                         <span class="text-slate-800">${no.entrada}</span>
